@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
 import { carregarDownload } from "../../scripts/ingestao/gbif.mjs";
-import { destinoPglite, origemPglite, planejar, publicarLote } from "../../scripts/banco/publicar-ocorrencias.mjs";
+import { destinoPglite, origemPglite, planejar, publicarLote, retratoDestino, sincronizarRevisoes } from "../../scripts/banco/publicar-ocorrencias.mjs";
 import { comoPapel, criarBanco, erroDe } from "./apoio.mjs";
 import { BY, dwcaSintetico, REGISTROS } from "./dwca-sintetico.mjs";
 
@@ -106,9 +106,10 @@ describe("publicador — publicação entre bancos descartáveis", () => {
     }
   });
 
-  test("repetir a publicação é recusado e não muda nada", async () => {
+  test("repetir a publicação não duplica nada: sem conjuntos aprovados novos, nada é gravado (idempotente)", async () => {
     const antes = await retrato(destino);
-    assert.match(await erroDe(() => publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE)), /já existe no destino/);
+    const r = await publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE);
+    assert.equal(r.nada_a_publicar, true);
     assert.deepEqual(await retrato(destino), antes);
   });
 
@@ -187,4 +188,90 @@ describe("publicador — falhas desfazem tudo", () => {
       }));
       assert.match(erro, /limite de \d+ MB ultrapassado/);
     }));
+});
+
+// ---------------------------------------------------------------------------------------------
+// Passo 0 da integração: ensaio, trava de sincronia e publicação complementar
+// ---------------------------------------------------------------------------------------------
+const revisar = (db, chave, tipo, licenca, decisao) =>
+  db.query(
+    `insert into protegido.revisao_conjunto (conjunto_id, revisor, tipo, licenca_confirmada, condicoes_de_uso, atribuicao_exigida, decisao, justificativa)
+     select id, '[SINTÉTICO] revisor', $2, $3, '[SINTÉTICO] termos lidos', '[SINTÉTICO] crédito', $4, '[SINTÉTICO] teste'
+     from protegido.conjunto_dados where chave_externa = $1`,
+    [chave, tipo, licenca, decisao],
+  );
+
+describe("publicador — modo de ensaio", () => {
+  let origem;
+  let destino;
+  before(async () => {
+    origem = await criarBanco({ sinteticos: true });
+    destino = await criarBanco({ sinteticos: true });
+    await carregar(origem, CHAVE);
+  });
+  after(async () => {
+    await origem?.close();
+    await destino?.close();
+  });
+
+  test("ensaio executa e confere tudo, desfaz a transação e o destino fica idêntico (inclusive sequências)", async () => {
+    const antes = await retratoDestino(destinoPglite(destino));
+    const r = await publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE, { ensaio: true });
+    assert.deepEqual([r.ensaio, r.destino_inalterado, r.tabelas.ocorrencia.linhas, r.camada_publica.linhas], [true, true, 5, 5]);
+    assert.equal(await retratoDestino(destinoPglite(destino)), antes);
+    assert.equal(await contar(destino, "protegido.ocorrencia where id_externo = 'P1'"), 0);
+  });
+
+  test("falha durante a transação do ensaio: erro informado e destino inalterado", async () => {
+    const antes = await retratoDestino(destinoPglite(destino));
+    const erro = await erroDe(() => publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE, {
+      ensaio: true, aoCopiar: async (tabela) => { if (tabela === "ocorrencia") throw new Error("falha simulada no ensaio"); },
+    }));
+    assert.match(erro, /falha simulada no ensaio/);
+    assert.equal(await retratoDestino(destinoPglite(destino)), antes);
+  });
+
+  test("depois do ensaio, a publicação real funciona e grava", async () => {
+    const r = await publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE);
+    assert.equal(r.ensaio, false);
+    assert.equal(await contar(destino, "protegido.ocorrencia where id_externo = 'P1'"), 1);
+  });
+});
+
+describe("publicador — revisões e publicação complementar", () => {
+  let origem;
+  let destino;
+  before(async () => {
+    origem = await criarBanco({ sinteticos: true });
+    destino = await criarBanco({ sinteticos: true });
+    await carregar(origem, CHAVE);
+    await publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE);
+  });
+  after(async () => {
+    await origem?.close();
+    await destino?.close();
+  });
+
+  test("revisão nova na origem para conjunto publicado: a publicação é recusada até sincronizar", async () => {
+    await revisar(origem, "D1", "humana", "CC-BY-4.0", "aprovado");
+    const antes = await retrato(destino);
+    assert.match(await erroDe(() => publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE)), /revisões fora de sincronia/);
+    assert.deepEqual(await retrato(destino), antes);
+    await sincronizarRevisoes(origemPglite(origem), destinoPglite(destino));
+  });
+
+  test("conjunto aprovado depois (revisão humana): sincronização aponta a pendência e a publicação complementar copia só ele", async () => {
+    await revisar(origem, "D3", "humana", "CC-BY-4.0", "aprovado");
+    const s = await sincronizarRevisoes(origemPglite(origem), destinoPglite(destino));
+    assert.deepEqual(s.pendentes_de_publicacao, [{ download: CHAVE, conjuntos: 1 }]);
+    const d3 = (await origem.query("select id from protegido.conjunto_dados where chave_externa = 'D3'")).rows[0].id;
+    const ensaio = await publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE, { ensaio: true });
+    assert.deepEqual([ensaio.complementar, ensaio.conjuntos_publicados_agora, ensaio.destino_inalterado], [true, [d3], true]);
+    const r = await publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE);
+    assert.deepEqual([r.complementar, r.tabelas.ocorrencia_recebida.copiadas_agora, r.tabelas.lote.copiadas_agora], [true, 1, 0]);
+    assert.equal(await contar(destino, "protegido.ocorrencia where id_externo = 'X1'"), 1);
+    const publicos = (await comoPapel(destino, "bemtevi_leitura", "select count(*)::int as n from publico.ocorrencia_celula where nome_recebido = 'Sinteticus communis' and conjunto = '[SINTÉTICO] Conjunto D3'")).rows[0].n;
+    assert.equal(publicos, 1);
+    assert.equal((await publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE)).nada_a_publicar, true);
+  });
 });

@@ -2,13 +2,20 @@
 
 PostgreSQL + PostGIS. Modelo e decisões: `docs/arquitetura/ADR-0001-arquitetura-do-piloto.md`.
 
-**Situação (Fase 11.3):**
-- as migrações e os testes rodam **localmente**;
-- o projeto Supabase existe (`bem-te-vi`, Free, `sa-east-1`), mas **nenhuma migração foi aplicada nele**; a inspeção remota está pronta e só lê;
-- **dados reais carregados só no banco local:**
-  - malha municipal do IBGE 2025 (142 municípios);
-  - Flora e Funga do Brasil v393.433 (166.251 nomes, 57.960 espécies);
-- **ocorrências do GBIF:** o conector está pronto e testado com dados sintéticos, mas os downloads oficiais ainda não foram solicitados.
+**Situação (17/11/2026, Fase 11.5.1):**
+- **Supabase** (`bem-te-vi`, Free, `sa-east-1`):
+  - migrações 1 a 7 aplicadas;
+  - referências publicadas (malha municipal do IBGE 2025 e Flora e Funga do Brasil v393.433);
+  - **nenhuma ocorrência publicada**;
+  - a migração 8 (views da API) ainda **não** foi aplicada.
+- **Banco local:** referências e os downloads oficiais do GBIF carregados.
+  - flora: 85.843 registros recebidos, dos quais 27.495 em conjuntos aprovados;
+  - fauna: 45.778 registros recebidos, dos quais 10.464 em conjuntos aprovados;
+  - também com as migrações 1 a 7.
+- **API pública** (`/api/v1`): implementada. Em produção responde 503 até existir o papel de leitura do site
+  (`docs/api/API_PUBLICA_V1.md`).
+- **Publicação de ocorrências** (Cenário B: só conjuntos aprovados), ensaio e sincronização de revisões estão
+  prontos e testados localmente, mas **bloqueados** para escrita remota (`docs/operacao/PUBLICACAO_DE_OCORRENCIAS.md`).
 
 ## Estrutura
 
@@ -100,24 +107,22 @@ npm run banco:remoto -- inspecionar   # Supabase: só leitura (exige SUPABASE_DB
 
 Os comandos que acessam a rede usam `--use-system-ca`, para confiar nos certificados do sistema operacional (redes com inspeção TLS institucional). A verificação TLS **nunca** é desligada.
 
-## Aplicar no Supabase (etapa posterior — ainda não executada)
+## Aplicar no Supabase
 
-Depende de ações do proprietário (plano da Fase 11, ações A3 e A4). Nenhum valor de credencial entra no repositório.
+As migrações são aplicadas pelas ferramentas do projeto, nunca pelo painel. A credencial administrativa
+(`SUPABASE_DB_URL`) fica só no `.env.local` da máquina do proprietário.
 
-1. **Criar o projeto** Supabase Free na região `sa-east-1` e conferir os limites atuais do plano.
-2. **Aplicar as migrações** com a CLI do Supabase:
-   ```bash
-   npx supabase@<versão fixada> link --project-ref <ref-do-projeto>
-   npx supabase@<versão fixada> db push
-   ```
-   O `db push` aplica, em ordem, as migrações de `supabase/migrations/` ainda não aplicadas. A CLI pede a senha do banco de forma interativa; ela não é gravada no repositório.
-3. **Ativar o login do papel do site**, uma única vez, no editor SQL do painel, com uma senha forte gerada na hora:
-   ```sql
-   alter role bemtevi_leitura with login password '<senha gerada — não registrar no repositório>';
-   ```
-4. **Configurar o site:** a conexão de leitura usa o *pooler* do Supabase, com o usuário `bemtevi_leitura.<ref-do-projeto>`. A string fica só em variável de servidor da Vercel (ex.: `BANCO_LEITURA_URL`), **nunca** com prefixo `NEXT_PUBLIC_`. A compatibilidade de papéis próprios com o pooler é confirmada nessa etapa.
-5. **Conferir no banco real:**
-   - rodar, sobre o projeto, as consultas de permissão dos testes (o papel do site não lê `protegido`);
-   - confirmar que `protegido` e `publico` **não** estão expostos na Data API (Configurações → API → *Exposed schemas*).
+```bash
+npm run banco:remoto -- inspecionar   # só leitura: versão, extensões, migrações registradas, tamanho
+npm run banco:remoto -- migrar        # aplica, em ordem e cada uma numa transação, as migrações ainda não registradas
+npm run banco:remoto -- validar       # só leitura: estrutura remota × migrações locais e testes de permissão
+```
 
-A chave secreta do Supabase (`service_role` / `sb_secret_…`) não é usada pelo site. A credencial de escrita da ingestão fica só em GitHub Secrets.
+- **Publicação das ocorrências, sincronização de revisões, papel de login do site e variável da Vercel:** a
+  sequência completa, com validações, está em `docs/operacao/PUBLICACAO_DE_OCORRENCIAS.md`.
+- **Papel do site:** o site usa um papel de login próprio (`bemtevi_site`), membro de `bemtevi_leitura`.
+  `bemtevi_leitura` continua sem login.
+- **Data API:** `protegido` e `publico` **não** devem estar expostos na Data API (Configurações → API →
+  *Exposed schemas*).
+
+A chave secreta do Supabase (`service_role` / `sb_secret_…`) não é usada pelo site.
