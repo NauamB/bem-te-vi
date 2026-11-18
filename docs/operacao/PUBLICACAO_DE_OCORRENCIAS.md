@@ -78,7 +78,9 @@ Depois compara o retrato do destino antes e depois. O retrato inclui:
 - valores das sequências.
 
 Qualquer diferença é erro. As sequências não voltam com o rollback no PostgreSQL; por isso o ajuste delas é o
-último passo e o ensaio não o executa. O ensaio também **grava no Supabase** (e desfaz), então exige a mesma
+último passo e o ensaio não o executa. O ensaio também não chama `nextval`: o COPY grava os ids da origem. A
+comparação das sequências serve de detector: se algo avançar uma sequência durante o ensaio, o rollback não desfaz
+esse avanço, o retrato diverge e o ensaio falha com "o destino mudou depois do rollback". O ensaio também **grava no Supabase** (e desfaz), então exige a mesma
 autorização da publicação.
 
 ## Sincronização de revisões (`sincronizar`)

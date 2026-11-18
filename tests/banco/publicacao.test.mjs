@@ -214,12 +214,25 @@ describe("publicador — modo de ensaio", () => {
     await destino?.close();
   });
 
-  test("ensaio executa e confere tudo, desfaz a transação e o destino fica idêntico (inclusive sequências)", async () => {
+  // Valores das sequências de protegido, conferidos um a um (além do retrato, que também os inclui).
+  const sequencias = async () =>
+    (await destino.query("select sequencename as s, coalesce(last_value, 0)::text as v from pg_sequences where schemaname = 'protegido' order by 1")).rows;
+
+  test("ensaio executa e confere tudo, desfaz a transação e o destino fica idêntico: contagens, campos das ocorrências e valores das sequências", async () => {
+    const seqAntes = await sequencias();
     const antes = await retratoDestino(destinoPglite(destino));
     const r = await publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE, { ensaio: true });
     assert.deepEqual([r.ensaio, r.destino_inalterado, r.tabelas.ocorrencia.linhas, r.camada_publica.linhas], [true, true, 5, 5]);
     assert.equal(await retratoDestino(destinoPglite(destino)), antes);
+    assert.deepEqual(await sequencias(), seqAntes, "o ensaio não chama nextval nem setval: COPY com ids explícitos e ajuste pulado");
     assert.equal(await contar(destino, "protegido.ocorrencia where id_externo = 'P1'"), 0);
+  });
+
+  test("ensaio repetido não deixa efeito persistente", async () => {
+    const [seqAntes, antes] = [await sequencias(), await retratoDestino(destinoPglite(destino))];
+    for (let i = 0; i < 2; i++) await publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE, { ensaio: true });
+    assert.deepEqual(await sequencias(), seqAntes);
+    assert.equal(await retratoDestino(destinoPglite(destino)), antes);
   });
 
   test("falha durante a transação do ensaio: erro informado e destino inalterado", async () => {
@@ -229,6 +242,15 @@ describe("publicador — modo de ensaio", () => {
     }));
     assert.match(erro, /falha simulada no ensaio/);
     assert.equal(await retratoDestino(destinoPglite(destino)), antes);
+  });
+
+  test("a comparação do ensaio inclui as sequências: um avanço que o ROLLBACK não desfaz é detectado e o ensaio falha", async () => {
+    // nextval é não transacional no PostgreSQL: sobrevive ao rollback. O ensaio precisa acusar isso, não ignorar.
+    const erro = await erroDe(() => publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE, {
+      ensaio: true, aoCopiar: async (tabela, tx) => { if (tabela === "ocorrencia") await tx.consultar("select nextval(pg_get_serial_sequence('protegido.ocorrencia', 'id'))"); },
+    }));
+    assert.match(erro, /ensaio: o destino mudou depois do rollback/);
+    assert.equal(await contar(destino, "protegido.ocorrencia where id_externo = 'P1'"), 0, "os dados foram desfeitos; só a sequência avançou");
   });
 
   test("depois do ensaio, a publicação real funciona e grava", async () => {
