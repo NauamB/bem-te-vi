@@ -260,6 +260,79 @@ describe("publicador — modo de ensaio", () => {
   });
 });
 
+// pg_sequences.last_value vem NULL sem SELECT/USAGE na sequência. O PGlite aplica as permissões de papéis comuns
+// (SET ROLE), então dá para provar localmente que o retrato falha em vez de comparar NULL com NULL.
+describe("publicador — leitura das sequências no retrato do destino", () => {
+  const PAPEL = "teste_retrato_sequencias"; // NOLOGIN, sem senha, só neste banco descartável em memória
+  let origem;
+  let destino;
+  let alvo; // sequência já chamada no destino (valor não nulo para o dono), da qual o papel perderá a permissão
+  before(async () => {
+    origem = await criarBanco({ sinteticos: true });
+    destino = await criarBanco({ sinteticos: true });
+    await carregar(origem, CHAVE);
+    alvo = (await destino.query("select sequencename as s from pg_sequences where schemaname = 'protegido' and last_value is not null order by 1 limit 1")).rows[0].s;
+    // Lê tudo o que as pré-condições leem (tabelas sem filtro de RLS e o registro de migrações); só a sequência varia.
+    await destino.exec(`create role ${PAPEL} nologin bypassrls;
+      grant usage on schema protegido, bemtevi_local to ${PAPEL};
+      grant select on all tables in schema protegido, bemtevi_local to ${PAPEL};`);
+  });
+  after(async () => {
+    await origem?.close();
+    await destino?.close();
+  });
+  const comoPapelSemPermissao = async (fn) => {
+    await destino.exec(`set role ${PAPEL}`);
+    try {
+      return await fn();
+    } finally {
+      await destino.exec("reset role");
+    }
+  };
+
+  test("leitura normal: todas as sequências de protegido entram no retrato, com valor ou 'nunca_chamada', nunca zero", async () => {
+    const nomes = (await destino.query(
+      "select c.relname as s from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'protegido' and c.relkind = 'S' order by 1")).rows.map((r) => r.s);
+    const itens = JSON.parse(await retratoDestino(destinoPglite(destino))).sequencias.split(",");
+    assert.ok(nomes.length > 0 && alvo);
+    assert.deepEqual(itens.map((i) => i.split("=")[0]), nomes);
+    for (const i of itens) assert.match(i, /=([1-9]\d*|nunca_chamada)$/);
+  });
+
+  test("papel sem superusuário lê o mesmo retrato do dono com SELECT ou só com USAGE nas sequências", async () => {
+    const doDono = await retratoDestino(destinoPglite(destino));
+    await destino.exec(`grant select on all sequences in schema protegido to ${PAPEL}`);
+    assert.equal(await comoPapelSemPermissao(() => retratoDestino(destinoPglite(destino))), doDono);
+    await destino.exec(`revoke select on all sequences in schema protegido from ${PAPEL}; grant usage on all sequences in schema protegido to ${PAPEL}`);
+    assert.equal(await comoPapelSemPermissao(() => retratoDestino(destinoPglite(destino))), doDono);
+  });
+
+  test("sem permissão em uma sequência: o retrato falha e nomeia só essa sequência", async () => {
+    await destino.exec(`revoke all on sequence protegido.${alvo} from ${PAPEL}`);
+    const erro = await erroDe(() => comoPapelSemPermissao(() => retratoDestino(destinoPglite(destino))));
+    assert.equal(erro, `retrato do destino: sem permissão SELECT ou USAGE para ler as sequências ${alvo}; o ensaio não pode conferi-las`);
+  });
+
+  test("a falha não é mascarada por COALESCE: o NULL que o PostgreSQL devolve sem permissão viraria zero", async () => {
+    const consulta = `select last_value::text as v, coalesce(last_value, 0)::text as com_coalesce,
+      has_sequence_privilege('protegido.${alvo}', 'SELECT, USAGE') as legivel from pg_sequences where schemaname = 'protegido' and sequencename = '${alvo}'`;
+    const dono = (await destino.query(consulta)).rows[0];
+    const papel = await comoPapelSemPermissao(async () => (await destino.query(consulta)).rows[0]);
+    assert.equal(dono.legivel, true);
+    assert.notEqual(dono.v, null);
+    assert.deepEqual(papel, { v: null, com_coalesce: "0", legivel: false }, "a consulta antiga teria registrado '=0' sem acusar nada");
+    assert.match(await erroDe(() => comoPapelSemPermissao(() => retratoDestino(destinoPglite(destino)))), /sem permissão SELECT ou USAGE/);
+  });
+
+  test("ensaio com a conexão sem permissão falha antes de gravar e não deixa efeito persistente", async () => {
+    const antes = await retratoDestino(destinoPglite(destino));
+    const erro = await erroDe(() => comoPapelSemPermissao(() => publicarLote(origemPglite(origem), destinoPglite(destino), CHAVE, { ensaio: true })));
+    assert.match(erro, new RegExp(`sem permissão SELECT ou USAGE para ler as sequências ${alvo}`));
+    assert.equal(await retratoDestino(destinoPglite(destino)), antes);
+    assert.equal(await contar(destino, "protegido.ocorrencia where id_externo = 'P1'"), 0);
+  });
+});
+
 describe("publicador — revisões e publicação complementar", () => {
   let origem;
   let destino;

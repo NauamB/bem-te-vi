@@ -201,9 +201,18 @@ export async function retratoDestino(destino) {
   const [{ md5 }] = await destino.consultar(
     `select md5(coalesce(string_agg(id::text || '|' || licenca_efetiva || '|' || removido_na_fonte || '|' || generalizada_na_fonte, ',' order by id), '')) as md5
      from protegido.ocorrencia`);
-  const sequencias = (await destino.consultar(
-    "select sequencename as nome, coalesce(last_value, 0)::text as valor from pg_sequences where schemaname = 'protegido' order by 1"))
-    .map((s) => `${s.nome}=${s.valor}`).join(",");
+  // pg_sequences.last_value é NULL tanto para sequência nunca chamada quanto para quem não tem SELECT ou USAGE nela.
+  // Sem a permissão, o retrato compararia NULL com NULL e não veria mudança alguma: falha explícita, nunca zero.
+  const linhas = await destino.consultar(
+    `select sequencename as nome, last_value::text as valor,
+            has_sequence_privilege(format('%I.%I', schemaname, sequencename), 'SELECT, USAGE') as legivel
+     from pg_sequences where schemaname = 'protegido' order by 1`);
+  if (!linhas.length) throw new Error("retrato do destino: nenhuma sequência encontrada em protegido; a comparação ficaria vazia");
+  const ilegiveis = linhas.filter((s) => !s.legivel).map((s) => s.nome);
+  if (ilegiveis.length) {
+    throw new Error(`retrato do destino: sem permissão SELECT ou USAGE para ler as sequências ${ilegiveis.join(", ")}; o ensaio não pode conferi-las`);
+  }
+  const sequencias = linhas.map((s) => `${s.nome}=${s.valor ?? "nunca_chamada"}`).join(",");
   return JSON.stringify({ contagens, ocorrencias: md5, sequencias });
 }
 

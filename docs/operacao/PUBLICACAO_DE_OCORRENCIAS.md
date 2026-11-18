@@ -80,7 +80,15 @@ Depois compara o retrato do destino antes e depois. O retrato inclui:
 Qualquer diferença é erro. As sequências não voltam com o rollback no PostgreSQL; por isso o ajuste delas é o
 último passo e o ensaio não o executa. O ensaio também não chama `nextval`: o COPY grava os ids da origem. A
 comparação das sequências serve de detector: se algo avançar uma sequência durante o ensaio, o rollback não desfaz
-esse avanço, o retrato diverge e o ensaio falha com "o destino mudou depois do rollback". O ensaio também **grava no Supabase** (e desfaz), então exige a mesma
+esse avanço, o retrato diverge e o ensaio falha com "o destino mudou depois do rollback".
+
+Para ler as sequências, a conexão precisa de `SELECT` ou `USAGE` em cada uma delas. Sem isso, o PostgreSQL devolve
+`last_value` NULL em `pg_sequences`, e a comparação não veria mudança alguma. Por isso o retrato confere a permissão
+com `has_sequence_privilege` e falha, nomeando as sequências ilegíveis, antes de qualquer gravação. Também falha se
+não houver sequência alguma em `protegido`. Uma sequência nunca chamada aparece como `nunca_chamada`, nunca como
+zero.
+
+O ensaio também **grava no Supabase** (e desfaz), então exige a mesma
 autorização da publicação.
 
 ## Sincronização de revisões (`sincronizar`)
