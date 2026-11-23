@@ -12,6 +12,7 @@ Migrações SQL versionadas do banco do Bem-te-vi (PostgreSQL + PostGIS), aplica
 | `20261116220000_protecao_iucn_do_registro.sql` | Categoria IUCN CR/EN/VU do próprio registro também protege a ocorrência (só município), com ou sem conciliação taxonômica |
 | `20261117120000_suspensao_de_revisao_do_conjunto.sql` | Revisão `pendente` sem licença confirmada, para a carga suspender uma aprovação que deixou de cobrir os registros do conjunto |
 | `20261118120000_views_geograficas_da_api.sql` | Views da API pública: `ocorrencia_celula` (célula de 0,1° como inteiros, sem geometria) e `municipio_mapa` (malha simplificada em GeoJSON) |
+| `20261118180000_leitura_sem_schema_extensions.sql` | Retira de `bemtevi_leitura` o `USAGE` no schema `extensions` (no Supabase, ali fica `pg_stat_statements`). Só revoga; nenhuma concessão nova |
 
 Regras:
 - **Uma migração por mudança.** Migração já aplicada não é editada: a correção vem numa migração nova.

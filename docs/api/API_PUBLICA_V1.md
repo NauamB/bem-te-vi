@@ -40,8 +40,8 @@ reutilizador dos dados.
 | Erro inesperado | 500 | `{ erro: { codigo: "erro_interno", … } }`, sem detalhes internos | `no-store` |
 | Outro método HTTP | 405 | — | — |
 
-Os parâmetros são validados **antes** de qualquer consulta. Hoje, sem `BANCO_LEITURA_URL` em produção, toda
-consulta válida responde 503.
+Os parâmetros são validados **antes** de qualquer consulta. Em 18/11/2026, `BANCO_LEITURA_URL` está configurada
+só no `.env.local` local. Em produção (Vercel) ainda não, e lá toda consulta válida responde 503.
 
 ## Rotas
 
@@ -72,10 +72,38 @@ GET /api/v1/ocorrencias?especie=123&limite=2
 ## Dependências no banco
 
 - **Migração 8** (`20261118120000_views_geograficas_da_api.sql`): views `publico.ocorrencia_celula` e
-  `publico.municipio_mapa`. **Sem ela, as rotas de ocorrências, células, municípios, malha, indicadores e fontes
-  falham.**
-- **Papel de login do site:** membro de `bemtevi_leitura`. Ainda não existe; ver
-  `docs/operacao/PUBLICACAO_DE_OCORRENCIAS.md`.
+  `publico.municipio_mapa`. As rotas de ocorrências, células, municípios, malha, indicadores e fontes dependem
+  delas. **Aplicada** no banco local e no Supabase em 18/11/2026.
+- **Migração 9** (`20261118180000_leitura_sem_schema_extensions.sql`): retira de `bemtevi_leitura` o `USAGE` no
+  schema `extensions`. Nenhuma rota depende dele. Aplicada no banco local em 23/11/2026; no Supabase, pendente
+  (ver `docs/operacao/PUBLICACAO_DE_OCORRENCIAS.md`).
+- **Papel de login do site:** `bemtevi_site`, membro de `bemtevi_leitura` (só herda; sem concessão direta).
+  **Criado** em 18/11/2026; ver `docs/operacao/PUBLICACAO_DE_OCORRENCIAS.md`.
+- **Pooler em modo transação (porta 6543):** toda consulta roda em `sql.begin("read only", …)`, dentro de
+  `consultarPublico`. Consultas soltas enfileiradas na mesma conexão travam no pooler. Não crie outro caminho de
+  acesso ao banco.
+
+## Situação com os dados reais (18/11/2026)
+
+Servidor local ligado ao Supabase pela `BANCO_LEITURA_URL`; as 8 rotas responderam com dados reais
+(35 de 35 verificações).
+- **Totais:** 37.959 registros públicos, 5.346 espécies, 137 municípios com registros, 119 conjuntos.
+- **Grupos:** flora 27.495 registros e fauna 10.464.
+- **Proteção:** 252 registros só por município (sensíveis); 1.830 células de 0,1°.
+- **Tempos:** as rotas de distribuição e malha levam de 0,9 a 1,5 s sem cache; com cache, a CDN responde por 1 h.
+
+## Limitações conhecidas dos dados
+
+- **Nomes populares da fauna:** a referência taxonômica da fauna (taxonomia do GBIF, lote 5) não traz nomes
+  populares.
+  - A busca por nome popular cobre hoje só flora (7.640 espécies) e fungos (86), vindos da Flora e Funga do
+    Brasil.
+  - Espécies de fauna são encontradas pelo nome científico (ex.: "Astyanax"). Uma busca como "onça" volta vazia
+    porque esse nome não existe na base, não porque a espécie não ocorra em Mato Grosso.
+- **Espécie não conciliada:** 11.415 registros públicos (cerca de 30%) não estão ligados a uma espécie da
+  referência. Eles contam no total de registros, mas não nas contagens de espécies (`registros_sem_especie` em
+  `/indicadores`).
+- **Ausência de registro não é ausência da espécie:** só entram registros de conjuntos de dados aprovados.
 
 ## Testes
 

@@ -128,8 +128,10 @@ describe("carga de download do GBIF (sintético)", () => {
   });
 
   test("nenhuma coordenada ou localidade precisa vaza para a camada pública", async () => {
-    const { rows } = await comoPapel(db, "bemtevi_leitura", "select *, st_astext(celula) as wkt from publico.ocorrencia");
-    const texto = JSON.stringify(rows);
+    // O papel do site lê as linhas; o WKT da célula vem do dono, porque o site não tem USAGE em extensions (migração 9).
+    const { rows } = await comoPapel(db, "bemtevi_leitura", "select * from publico.ocorrencia");
+    const wkt = (await db.query("select st_astext(celula) as wkt from publico.ocorrencia")).rows;
+    const texto = JSON.stringify([rows, wkt]);
     for (const c of ["0.45", "0.15", "0.55", "0.25", "1.35", "1.55", "0.85"]) assert.ok(!texto.includes(c), `coordenada ${c} vazou`);
     assert.ok(!texto.includes("localidade precisa"));
   });

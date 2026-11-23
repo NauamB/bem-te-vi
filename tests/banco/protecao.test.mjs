@@ -66,8 +66,10 @@ describe("generalização conservadora para todas as ocorrências", () => {
   });
 
   test("nenhum valor público contém a coordenada precisa", async () => {
-    const { rows } = await comoPapel(db, "bemtevi_leitura", "select *, st_astext(celula) as celula_wkt from publico.ocorrencia");
-    const texto = JSON.stringify(rows);
+    // O papel do site lê as linhas; o WKT da célula vem do dono, porque o site não tem USAGE em extensions (migração 9).
+    const { rows } = await comoPapel(db, "bemtevi_leitura", "select * from publico.ocorrencia");
+    const wkt = (await db.query("select st_astext(celula) as celula_wkt from publico.ocorrencia")).rows;
+    const texto = JSON.stringify([rows, wkt]);
     for (const p of publicas.values()) {
       for (const c of [p.decimal_latitude, p.decimal_longitude]) {
         assert.ok(!texto.includes(c), `coordenada ${c} (${p.id_externo}) vazou`);

@@ -45,6 +45,32 @@ describe("papel bemtevi_leitura (site)", () => {
     assert.match(await erroDe(() => comoPapel(db, "bemtevi_leitura", "select protegido.impedir_alteracao()")) ?? "", /permission denied/);
     assert.match(await erroDe(() => comoPapel(db, "bemtevi_leitura", "create view publico.x as select 1")) ?? "", /permission denied/);
   });
+
+  // Migração 9: no Supabase, `extensions` tem pg_stat_statements (estatísticas de consultas de todos os papéis).
+  test("não tem USAGE no schema extensions nem lê objetos dele", async () => {
+    const { rows } = await db.query("select has_schema_privilege('bemtevi_leitura', 'extensions', 'USAGE') as uso");
+    assert.equal(rows[0].uso, false);
+    const erro = await erroDe(() => comoPapel(db, "bemtevi_leitura", "select * from extensions.spatial_ref_sys limit 1"));
+    assert.match(erro ?? "", /permission denied for schema extensions/);
+  });
+
+  test("as views geográficas continuam legíveis sem USAGE em extensions", async () => {
+    const celulas = await comoPapel(db, "bemtevi_leitura", "select count(celula_x10)::int as n from publico.ocorrencia_celula");
+    assert.ok(celulas.rows[0].n > 0);
+    const malha = await comoPapel(db, "bemtevi_leitura", "select geometria->>'type' as tipo from publico.municipio_mapa limit 1");
+    assert.match(malha.rows[0].tipo, /Polygon/);
+  });
+
+  // SET ROLE é conferido contra o usuário da sessão (superusuário no PGlite), então a regra é verificada pelo catálogo.
+  test("não cria schemas nem assume papéis privilegiados", async () => {
+    assert.match(await erroDe(() => comoPapel(db, "bemtevi_leitura", "create schema x")) ?? "", /permission denied/);
+    const { rows } = await db.query(`select rolsuper, rolcreaterole, rolcreatedb, rolbypassrls, rolcanlogin from pg_roles where rolname = 'bemtevi_leitura'`);
+    assert.deepEqual(rows[0], { rolsuper: false, rolcreaterole: false, rolcreatedb: false, rolbypassrls: false, rolcanlogin: false });
+    for (const papel of ["postgres", "anon", "authenticated"]) {
+      const m = await db.query("select pg_has_role('bemtevi_leitura', $1, 'MEMBER') as membro", [papel]);
+      assert.equal(m.rows[0].membro, false, `bemtevi_leitura não pode ser membro de ${papel}`);
+    }
+  });
 });
 
 describe("papéis da API do Supabase (anon, authenticated)", () => {

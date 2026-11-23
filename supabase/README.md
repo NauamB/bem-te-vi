@@ -2,20 +2,18 @@
 
 PostgreSQL + PostGIS. Modelo e decisões: `docs/arquitetura/ADR-0001-arquitetura-do-piloto.md`.
 
-**Situação (17/11/2026, Fase 11.5.1):**
+**Situação (23/11/2026):**
 - **Supabase** (`bem-te-vi`, Free, `sa-east-1`):
-  - migrações 1 a 7 aplicadas;
+  - migrações 1 a 8 aplicadas; a 9 (`leitura_sem_schema_extensions`) ainda não, por bloqueio de rede em 23/11;
   - referências publicadas (malha municipal do IBGE 2025 e Flora e Funga do Brasil v393.433);
-  - **nenhuma ocorrência publicada**;
-  - a migração 8 (views da API) ainda **não** foi aplicada.
-- **Banco local:** referências e os downloads oficiais do GBIF carregados.
-  - flora: 85.843 registros recebidos, dos quais 27.495 em conjuntos aprovados;
-  - fauna: 45.778 registros recebidos, dos quais 10.464 em conjuntos aprovados;
-  - também com as migrações 1 a 7.
-- **API pública** (`/api/v1`): implementada. Em produção responde 503 até existir o papel de leitura do site
-  (`docs/api/API_PUBLICA_V1.md`).
-- **Publicação de ocorrências** (Cenário B: só conjuntos aprovados), ensaio e sincronização de revisões estão
-  prontos e testados localmente, mas **bloqueados** para escrita remota (`docs/operacao/PUBLICACAO_DE_OCORRENCIAS.md`).
+  - ocorrências publicadas em 18/11/2026 (Cenário B, só conjuntos aprovados): 119 conjuntos, 37.959 registros
+    públicos (flora 27.495, fauna 10.464); cerca de 281 MB de 500 MB;
+  - papel de login do site `bemtevi_site` (só herda `bemtevi_leitura`, somente leitura).
+- **Banco local:** arquivo completo (originais, rejeitados e pendentes), com as migrações 1 a 9.
+- **API pública** (`/api/v1`): validada com os dados reais pelo servidor local em 18/11/2026. Em produção (Vercel)
+  responde 503 até `BANCO_LEITURA_URL` ser configurada lá (`docs/api/API_PUBLICA_V1.md`).
+- **Publicação de ocorrências:** escrita remota de novo bloqueada no código (`PUBLICACAO_REMOTA_LIBERADA = false`);
+  ver `docs/operacao/PUBLICACAO_DE_OCORRENCIAS.md`.
 
 ## Estrutura
 
@@ -35,7 +33,7 @@ Principais tabelas de `protegido`:
 | Ocorrências | `ocorrencia` (ponto preciso), `ocorrencia_municipio` (derivado) |
 | Proteção | `lista_referencia`, `taxon_sensivel`, `politica_protecao` |
 
-Views de `publico`: `ocorrencia`, `especie`, `nome_cientifico`, `municipio`, `conjunto_dados`, `fonte`, `lote`.
+Views de `publico` (13): `busca`, `conjunto_dados`, `distribuicao`, `especie`, `fonte`, `lote`, `municipio`, `municipio_mapa`, `nome_cientifico`, `nome_popular`, `ocorrencia`, `ocorrencia_celula`, `perfil`.
 
 **Proteção de coordenadas (estado atual):**
 - **toda** ocorrência pública aparece como a célula de 0,1° (cerca de 11 km) que a contém;

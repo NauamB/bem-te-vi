@@ -3,7 +3,8 @@
 // - Conexão: BANCO_LEITURA_URL (variável de servidor; nunca NEXT_PUBLIC_), com o papel de login do site,
 //   membro de bemtevi_leitura, que só lê as views do schema publico. Usuário administrador é recusado.
 // - TLS com verificação completa pela raiz do Supabase (certificado-supabase.ts) e nome do servidor conferido.
-// - Toda consulta roda numa transação READ ONLY, com tempo máximo. O pooler em modo transação exige prepare: false.
+// - Toda consulta roda numa transação READ ONLY, com tempo máximo. O pooler em modo transação exige prepare: false
+//   e a transação: consultas soltas enfileiradas na mesma conexão travam nele. Não crie outro caminho de acesso.
 import "server-only";
 import { X509Certificate } from "node:crypto";
 import postgres from "postgres";
