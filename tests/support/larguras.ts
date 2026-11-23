@@ -13,4 +13,4 @@ export const ALTURA_PADRAO = 900;
 export const ALVO_MINIMO_ALTURA = 44;
 export const ALVO_MINIMO_LARGURA = 24;
 
-export const ROTAS_PUBLICAS = ["/", "/explorar", "/acesso"] as const;
+export const ROTAS_PUBLICAS = ["/", "/explorar", "/mapa", "/indicadores", "/acesso"] as const;

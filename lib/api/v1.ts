@@ -44,7 +44,7 @@ export const rotaEspecies = (busca: URLSearchParams, consultar: Consultar) =>
     const r = await buscarEspecies(consultar, { termo, grupo: grupo(p.get("grupo")), limite: tamanho, apos: decodificarCursor(p.get("apos"), ehCursorEspecie) });
     const fontes = await citarReferencias(consultar, [...new Set(r.especies.map((e) => e.referencia))]);
     return respostaOk({
-      dados: { termo: r.termo_normalizado, especies: r.especies },
+      dados: { termo: r.termo_normalizado, total: r.total, especies: r.especies },
       paginacao: { limite: tamanho, proximo: r.proximo ? codificarCursor(r.proximo) : null },
       metadados: metadados({
         natureza: ["normalizado", "derivado"],

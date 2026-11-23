@@ -14,7 +14,8 @@ type Medicao = {
 for (const largura of LARGURAS) {
   test.describe(`${largura} px`, () => {
     const celular = largura < LARGURA_TABLET;
-    test.use({ viewport: { width: largura, height: ALTURA_PADRAO }, isMobile: celular, hasTouch: celular });
+    // Sem banco (playwright.config.ts), o mapa e os indicadores recebem 503 da API e mostram o aviso de indisponibilidade.
+    test.use({ viewport: { width: largura, height: ALTURA_PADRAO }, isMobile: celular, hasTouch: celular, respostasPermitidas: [/\/api\/v1\//] });
 
     for (const rota of ROTAS_PUBLICAS) {
       test(`${rota}: sem rolagem horizontal, sem elementos fora da tela, sem sobreposição e com alvos utilizáveis`, async ({ page }) => {
@@ -68,7 +69,7 @@ for (const largura of LARGURAS) {
         // O cabeçalho do observatório alterna entre menu móvel e navegação completa em 1024 px.
         if (rota !== "/acesso") {
           const menu = page.getByRole("banner").locator("button[aria-expanded]");
-          const navegacao = page.getByRole("navigation", { name: "Navegação institucional" });
+          const navegacao = page.getByRole("navigation", { name: "Navegação principal" });
           if (largura < LARGURA_MENU_COMPLETO) {
             await expect(menu).toBeVisible();
             await expect(navegacao).toBeHidden();

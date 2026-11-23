@@ -40,6 +40,18 @@ export async function buscarEspecies(consultar: Consultar, f: FiltroBusca) {
     nome_encontrado: String(l.nome_encontrado),
     tipo_encontrado: String(l.tipo_encontrado) as "cientifico" | "sinonimo" | "popular",
   }));
+  // Total de espécies encontradas (todas as páginas), só na primeira página: as seguintes reaproveitam o número.
+  const total = f.apos
+    ? null
+    : numero(
+        (
+          await consultar(
+            `select count(distinct b.especie_id)::int as n from publico.busca b join publico.especie e on e.id = b.especie_id
+             where b.chave like $1 escape '\\' and ($2::text is null or e.grupo = $2)`,
+            [prefixoLike(termo), f.grupo ?? null],
+          )
+        )[0]?.n ?? 0,
+      );
   const ultimo = pagina.at(-1);
-  return { termo_normalizado: termo, especies: pagina, proximo: linhas.length > f.limite && ultimo ? ([ultimo.nome, ultimo.id] as [string, number]) : null };
+  return { termo_normalizado: termo, total, especies: pagina, proximo: linhas.length > f.limite && ultimo ? ([ultimo.nome, ultimo.id] as [string, number]) : null };
 }

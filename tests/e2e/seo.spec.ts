@@ -37,7 +37,7 @@ test.describe("SEO e metadados", () => {
   test("Explorar: título e descrição próprios, indexável", async ({ page }) => {
     await page.goto("/explorar");
     await expect(page).toHaveTitle("Explorar biodiversidade · Bem-te-vi");
-    await expect(page.locator("meta[name='description']")).toHaveAttribute("content", "Área de exploração pública do Bem-te-vi. Os dados de biodiversidade ainda estão sendo preparados.");
+    await expect(page.locator("meta[name='description']")).toHaveAttribute("content", "Busca de espécies de Mato Grosso no Bem-te-vi, com perfis, registros públicos, fontes e licenças.");
     await expect(page.locator("meta[name='robots']")).toHaveCount(0);
   });
 
@@ -55,7 +55,7 @@ test.describe("SEO e metadados", () => {
     expect(resposta.headers()["content-type"]).toContain("application/xml");
     const xml = await resposta.text();
     const enderecos = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(enderecos).toEqual([site.url, `${site.url}/explorar`]);
+    expect(enderecos).toEqual([site.url, `${site.url}/explorar`, `${site.url}/mapa`, `${site.url}/indicadores`]);
     expect(site.url).toBe("https://bem-te-vi-zeta.vercel.app");
     expect(xml).not.toContain("/acesso");
     // Cada página do sitemap existe localmente.

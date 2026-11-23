@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navegacaoInstitucional, rotas, site } from "@/lib/config/site";
+import { navegacaoPrincipal, rotas, site } from "@/lib/config/site";
 import { MenuMovel } from "@/components/navigation/menu-movel";
 import { BotaoLink } from "@/components/ui/botao-link";
 import { Logotipo } from "./marca";
@@ -12,9 +12,9 @@ export function Cabecalho() {
           <Logotipo idRecorte="marca-cabecalho" />
         </Link>
 
-        <nav aria-label="Navegação institucional" className="hidden lg:block">
+        <nav aria-label="Navegação principal" className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {navegacaoInstitucional.map((item) => (
+            {navegacaoPrincipal.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -34,7 +34,7 @@ export function Cabecalho() {
           <BotaoLink href={rotas.explorar}>Explorar biodiversidade</BotaoLink>
         </div>
 
-        <MenuMovel itens={navegacaoInstitucional} />
+        <MenuMovel itens={navegacaoPrincipal} />
       </div>
     </header>
   );

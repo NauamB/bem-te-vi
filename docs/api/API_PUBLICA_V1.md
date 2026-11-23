@@ -47,13 +47,13 @@ só no `.env.local` local. Em produção (Vercel) ainda não, e lá toda consult
 
 | Rota | Parâmetros | Devolve | Natureza |
 |---|---|---|---|
-| `GET /api/v1/especies` | `q` (obrigatório, mínimo 3 letras; busca por início do nome, sem acento nem maiúsculas), `grupo` (`flora`, `fauna`, `fungos`, `outros`), `limite` (1–50, padrão 20), `apos` (cursor) | espécies com o nome encontrado (científico, sinônimo ou popular), grupo, família, `sensivel` e registros públicos | tratado, derivado |
+| `GET /api/v1/especies` | `q` (obrigatório, mínimo 3 letras; busca por início do nome, sem acento nem maiúsculas), `grupo` (`flora`, `fauna`, `fungos`, `outros`), `limite` (1–50, padrão 20), `apos` (cursor) | espécies com o nome encontrado (científico, sinônimo ou popular), grupo, família, `sensivel` e registros públicos; `total` de espécies encontradas (só na primeira página; `null` nas seguintes) | tratado, derivado |
 | `GET /api/v1/especies/{id}` | — | classificação, nomes científicos e populares, distribuição, perfil e a referência taxonômica (Flora e Funga ou GBIF Backbone, provisória), com aviso para espécie sensível | original, tratado, derivado |
 | `GET /api/v1/ocorrencias` | `especie`, `grupo`, `municipio` (código IBGE de 7 dígitos), `ano_de`, `ano_ate`, `conjunto`, `limite` (1–100, padrão 50), `apos` | registros públicos: espécie, nome recebido, ano, data (não sensíveis), município, `protecao`, célula (`id` e limites em graus), licença, conjunto e link de origem (não sensíveis) | tratado, derivado |
 | `GET /api/v1/distribuicao/celulas` | mesmos filtros de ocorrências | GeoJSON com uma feição por célula de 0,1° (registros e espécies) e `registros_so_por_municipio` | derivado |
 | `GET /api/v1/distribuicao/municipios` | mesmos filtros | contagem por município, inclusive dos sensíveis, e `registros_sem_municipio` | derivado |
 | `GET /api/v1/territorio/municipios` | — | GeoJSON da malha municipal simplificada (0,005°), só para desenho | derivado |
-| `GET /api/v1/indicadores` | — | totais da camada pública: registros, espécies, municípios, conjuntos, por grupo, por licença e anos | derivado |
+| `GET /api/v1/indicadores` | — | totais da camada pública: registros, espécies, municípios, conjuntos, por grupo, por licença e anos; `por_ano` (ano do evento × grupo) e `registros_sem_ano` | derivado |
 | `GET /api/v1/fontes` | — | conjuntos aprovados (publicador, licença confirmada, citação, registros públicos), fontes e downloads (DOI) | original |
 
 **Paginação:** o cursor `apos` é opaco. Para obter a página seguinte, envie o valor de

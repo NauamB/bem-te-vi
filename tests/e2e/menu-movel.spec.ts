@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "../support/fixtures";
 
-const DESTINOS = ["A plataforma", "Princípios", "Mato Grosso", "Estado do projeto", "Explorar biodiversidade", "Acesso interno"];
+const DESTINOS = ["A plataforma", "Mapa", "Indicadores", "Princípios", "Explorar biodiversidade", "Acesso interno"];
 
 const botaoMenu = (page: Page) => page.getByRole("banner").locator("button[aria-expanded]");
 async function painel(page: Page) {
@@ -19,7 +19,7 @@ test.describe("menu móvel (390 px)", () => {
     await expect(botaoMenu(page)).toHaveText("Menu");
     await expect(botaoMenu(page)).toHaveAttribute("aria-expanded", "false");
     await expect(await painel(page)).toBeHidden();
-    await expect(page.getByRole("navigation", { name: "Navegação institucional" })).toBeHidden();
+    await expect(page.getByRole("navigation", { name: "Navegação principal" })).toBeHidden();
   });
 
   test("abre e fecha pelo botão, informando o estado em aria-expanded", async ({ page }) => {

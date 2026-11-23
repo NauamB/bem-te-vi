@@ -17,7 +17,7 @@ export function Rodape() {
         <nav aria-label="Links do rodapé" className="lg:col-span-4">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-verde-300">Navegação</p>
           <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
-            {[...navegacaoInstitucional, { rotulo: "Explorar biodiversidade", href: rotas.explorar }, { rotulo: "Acesso interno", href: rotas.acessoInterno }].map((item) => (
+            {[...navegacaoInstitucional, { rotulo: "Explorar biodiversidade", href: rotas.explorar }, { rotulo: "Mapa", href: rotas.mapa }, { rotulo: "Indicadores", href: rotas.indicadores }, { rotulo: "Acesso interno", href: rotas.acessoInterno }].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="inline-flex min-h-11 items-center text-verde-100 transition-colors hover:text-laranja-300">
                   {item.rotulo}

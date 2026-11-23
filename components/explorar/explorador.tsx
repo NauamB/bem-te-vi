@@ -1,11 +1,13 @@
 "use client";
 
 // Explorador de espécies: busca por nome (científico, sinônimo ou popular), filtro por grupo biológico, resultados
-// paginados e perfil da espécie. Usa SOMENTE a API pública (/api/v1/especies). Sem dados publicados, a API responde
-// 503 e o explorador diz isso claramente: nenhum resultado é simulado.
+// paginados com o total encontrado e link para o perfil de cada espécie. Usa SOMENTE a API pública
+// (/api/v1/especies). Com o banco indisponível, a API responde 503 e o explorador diz isso: nada é simulado.
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { type FormEvent, useCallback, useEffect, useId, useRef, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { IconeBusca } from "@/components/ui/icones";
+import { formatoNumero, MENSAGEM_INDISPONIVEL, obterApi, ROTULO_GRUPO } from "@/lib/cliente/api-publica";
 
 type Especie = {
   id: number;
@@ -17,26 +19,12 @@ type Especie = {
   nome_encontrado: string;
   tipo_encontrado: "cientifico" | "sinonimo" | "popular";
 };
-type Perfil = {
-  especie: {
-    id: number;
-    nome: string;
-    grupo: string;
-    sensivel: boolean;
-    ocorrencias_publicas: number;
-    municipios_com_registro: number;
-    classificacao: Record<string, string | null>;
-    nomes_cientificos: { nome: string; autoria: string | null; status: string }[];
-    nomes_populares: { nome: string }[];
-  };
-  referencia: { nome: string | null; versao: string | null; nota: string | null; citacao: string | null };
-};
 type Estado =
   | { tipo: "inicial" }
   | { tipo: "carregando" }
   | { tipo: "indisponivel" }
   | { tipo: "erro"; mensagem: string }
-  | { tipo: "resultados"; termo: string; especies: Especie[]; proximo: string | null };
+  | { tipo: "resultados"; termo: string; total: number; especies: Especie[]; proximo: string | null; carregandoMais?: boolean };
 
 const GRUPOS = [
   { valor: "", rotulo: "Todos" },
@@ -45,18 +33,8 @@ const GRUPOS = [
   { valor: "fungos", rotulo: "Fungos" },
 ] as const;
 const TIPO_NOME = { cientifico: "nome científico", sinonimo: "sinônimo", popular: "nome popular" } as const;
-const numero = new Intl.NumberFormat("pt-BR");
-
-async function obter<T>(url: string): Promise<{ ok: true; corpo: T } | { ok: false; status: number; mensagem: string }> {
-  try {
-    const r = await fetch(url, { headers: { accept: "application/json" } });
-    const corpo = await r.json().catch(() => null);
-    if (r.ok) return { ok: true, corpo: corpo as T };
-    return { ok: false, status: r.status, mensagem: corpo?.erro?.mensagem ?? "Não foi possível consultar os dados." };
-  } catch {
-    return { ok: false, status: 0, mensagem: "Sem conexão com o servidor." };
-  }
-}
+// Exemplo de fauna que existe na base pública (taxonomia do GBIF, sem nome popular).
+const EXEMPLO_FAUNA = "Astyanax bimaculatus";
 
 export function Explorador() {
   const parametros = useSearchParams();
@@ -65,9 +43,6 @@ export function Explorador() {
   const [grupo, setGrupo] = useState(parametros.get("grupo") ?? "");
   const [aviso, setAviso] = useState<string | null>(null);
   const [resposta, setResposta] = useState<{ chave: string; estado: Estado } | null>(null);
-  const [perfil, setPerfil] = useState<{ carregando: boolean; dados?: Perfil; erro?: string } | null>(null);
-  const idResultados = useId();
-  const perfilRef = useRef<HTMLDivElement>(null);
 
   // A consulta vem da URL (/explorar?q=…&grupo=…): a página inicial e o formulário escrevem nela.
   const q = parametros.get("q")?.trim() ?? "";
@@ -78,9 +53,11 @@ export function Explorador() {
     const p = new URLSearchParams({ q: termoBusca });
     if (grupoBusca) p.set("grupo", grupoBusca);
     if (apos) p.set("apos", apos);
-    const r = await obter<{ dados: { termo: string; especies: Especie[] }; paginacao: { proximo: string | null } }>(`/api/v1/especies?${p}`);
-    if (!r.ok) return r.status === 503 ? { tipo: "indisponivel" } : { tipo: "erro", mensagem: r.mensagem };
-    return { tipo: "resultados", termo: r.corpo.dados.termo, especies: r.corpo.dados.especies, proximo: r.corpo.paginacao.proximo };
+    const r = await obterApi<{ termo: string; total: number | null; especies: Especie[] }>(`/api/v1/especies?${p}`);
+    if (r.tipo === "indisponivel") return { tipo: "indisponivel" };
+    if (r.tipo !== "ok") return { tipo: "erro", mensagem: r.mensagem };
+    const { dados, paginacao } = r.resposta;
+    return { tipo: "resultados", termo: dados.termo, total: dados.total ?? 0, especies: dados.especies, proximo: paginacao?.proximo ?? null };
   }, []);
 
   // O estado só é gravado quando a resposta chega; "carregando" é derivado (consulta atual ainda sem resposta).
@@ -103,9 +80,13 @@ export function Explorador() {
 
   const mais = async (apos: string) => {
     if (!chave || resposta?.estado.tipo !== "resultados") return;
-    const anteriores = resposta.estado.especies;
+    const atual = resposta.estado;
+    setResposta({ chave, estado: { ...atual, carregandoMais: true } });
     const novo = await consultar(q, g, apos);
-    setResposta({ chave, estado: novo.tipo === "resultados" ? { ...novo, especies: [...anteriores, ...novo.especies] } : novo });
+    setResposta({
+      chave,
+      estado: novo.tipo === "resultados" ? { ...novo, total: atual.total, especies: [...atual.especies, ...novo.especies] } : novo,
+    });
   };
 
   const enviar = (e: FormEvent) => {
@@ -116,22 +97,14 @@ export function Explorador() {
       return;
     }
     setAviso(null);
-    setPerfil(null);
     const p = new URLSearchParams({ q: termoLimpo });
     if (grupo) p.set("grupo", grupo);
     router.replace(`/explorar?${p}`, { scroll: false });
   };
 
-  const abrirPerfil = async (id: number) => {
-    setPerfil({ carregando: true });
-    const r = await obter<{ dados: Perfil }>(`/api/v1/especies/${id}`);
-    setPerfil(r.ok ? { carregando: false, dados: r.corpo.dados } : { carregando: false, erro: r.status === 503 ? "A base pública ainda não está disponível." : r.mensagem });
-    requestAnimationFrame(() => perfilRef.current?.focus());
-  };
-
   return (
     <div className="grid gap-8 lg:grid-cols-12">
-      <div className="lg:col-span-7">
+      <div className="lg:col-span-8">
         <form onSubmit={enviar} role="search" aria-label="Buscar espécies" className="rounded-painel border border-linha bg-white p-5 shadow-cartao sm:p-7">
           <label htmlFor="termo-busca" className="font-display text-lg font-bold text-verde-950">
             Buscar espécie
@@ -146,7 +119,7 @@ export function Explorador() {
                 value={termo}
                 onChange={(e) => setTermo(e.target.value)}
                 autoComplete="off"
-                placeholder="Ex.: jatobá, Hymenaea courbaril"
+                placeholder={`Ex.: jatobá, Hymenaea, ${EXEMPLO_FAUNA}`}
                 className="h-12 w-full rounded-xl border border-linha bg-papel-50 pl-12 pr-4 text-base text-tinta-950 placeholder:text-tinta-500"
               />
             </div>
@@ -168,62 +141,82 @@ export function Explorador() {
               ))}
             </div>
           </fieldset>
-
-          <div className="mt-6 grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] sm:items-center">
-            <label htmlFor="filtro-municipio" className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-tinta-500">
-              Filtro geográfico
-            </label>
-            <select id="filtro-municipio" disabled className="h-12 w-full min-w-0 rounded-xl border border-linha bg-papel-100 px-4 text-sm text-tinta-500" defaultValue="">
-              <option value="">Município (após a publicação)</option>
-            </select>
-          </div>
+          {grupo === "fauna" && (
+            <p className="mt-4 rounded-xl bg-agua-50 px-4 py-3 text-sm text-tinta-800">
+              A base taxonômica atual da fauna não traz nomes populares. Busque animais pelo nome científico, por exemplo <i>{EXEMPLO_FAUNA}</i>.
+            </p>
+          )}
         </form>
 
-        <div id={idResultados} aria-live="polite" className="mt-8">
-          <Resultados estado={estado} onPerfil={abrirPerfil} onMais={mais} />
+        <div aria-live="polite" className="mt-8">
+          <Resultados estado={estado} grupo={g} onMais={mais} />
         </div>
       </div>
 
-      <aside className="space-y-6 lg:col-span-5" aria-label="Perfil e mapa">
-        <div ref={perfilRef} tabIndex={-1} className="rounded-painel border border-linha bg-white p-6 shadow-cartao focus:outline-none">
-          <PainelPerfil perfil={perfil} />
+      <aside className="space-y-6 lg:col-span-4" aria-label="Sobre a busca">
+        <div className="rounded-painel border border-linha bg-white p-6 shadow-cartao">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-verde-600">Cobertura dos nomes</p>
+          <ul className="mt-3 space-y-3 text-sm leading-relaxed text-tinta-600">
+            <li>
+              <strong className="text-tinta-800">Plantas e fungos:</strong> nome científico, sinônimos e nomes populares da Flora e Funga do Brasil.
+            </li>
+            <li>
+              <strong className="text-tinta-800">Animais:</strong> só nome científico e sinônimos. A base taxonômica atual da fauna não fornece nomes populares; tente, por
+              exemplo, <i>{EXEMPLO_FAUNA}</i>.
+            </li>
+            <li>Não encontrar uma espécie não significa que ela não ocorra em Mato Grosso: só entram os nomes das referências e os registros de conjuntos aprovados.</li>
+          </ul>
         </div>
         <div className="superficie-escura relative overflow-hidden rounded-painel bg-verde-950 p-6 text-white">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-laranja-300">Mapa de distribuição</p>
-          <p className="mt-3 font-display text-xl font-bold">Em preparação</p>
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-laranja-300">Território</p>
+          <p className="mt-3 font-display text-xl font-bold">Mapa da biodiversidade</p>
           <p className="mt-2 text-sm leading-relaxed text-verde-100/85">
-            Quando os registros forem publicados, a distribuição aparecerá em células de cerca de 11 km e, para espécies sensíveis, só por município.
-            Coordenadas precisas nunca são exibidas.
+            Registros por município e por célula de cerca de 11 km. Espécies sensíveis aparecem só por município; coordenadas exatas nunca são exibidas.
           </p>
+          <Link href="/mapa" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-verde-900 hover:bg-verde-50">
+            Abrir o mapa
+          </Link>
         </div>
       </aside>
     </div>
   );
 }
 
-function Resultados({ estado, onPerfil, onMais }: { estado: Estado; onPerfil: (id: number) => void; onMais: (apos: string) => void }) {
+function Resultados({ estado, grupo, onMais }: { estado: Estado; grupo: string; onMais: (apos: string) => void }) {
   if (estado.tipo === "inicial") {
     return <p className="rounded-cartao border border-dashed border-linha p-6 text-sm text-tinta-600">Os resultados da busca aparecem aqui.</p>;
   }
-  if (estado.tipo === "carregando") return <p className="p-6 text-sm text-tinta-600">Consultando a base pública…</p>;
+  if (estado.tipo === "carregando") return <p className="p-6 text-sm text-tinta-600" role="status">Consultando a base pública…</p>;
   if (estado.tipo === "indisponivel") {
     return (
-      <div className="rounded-cartao border border-laranja-300 bg-laranja-50 p-6">
-        <p className="font-display text-lg font-bold text-verde-950">A base pública ainda não está disponível.</p>
-        <p className="mt-2 text-sm leading-relaxed text-tinta-600">
-          A busca usa a API pública do Bem-te-vi, que só responde depois que os dados aprovados forem publicados. Nenhum resultado é simulado.
+      <div role="status" className="rounded-cartao border border-laranja-300 bg-laranja-50 p-6">
+        <p className="font-display text-lg font-bold text-verde-950">A base pública está temporariamente indisponível.</p>
+        <p className="mt-2 text-sm leading-relaxed text-tinta-600">{MENSAGEM_INDISPONIVEL}</p>
+      </div>
+    );
+  }
+  if (estado.tipo === "erro") return <p role="alert" className="rounded-cartao border border-linha bg-papel-50 p-6 text-sm text-tinta-800">{estado.mensagem}</p>;
+  if (!estado.especies.length) {
+    return (
+      <div className="rounded-cartao border border-linha bg-papel-50 p-6 text-sm leading-relaxed text-tinta-800">
+        <p className="font-semibold">Nenhuma espécie encontrada para “{estado.termo}”{grupo ? ` em ${ROTULO_GRUPO[grupo]?.toLowerCase()}` : ""}.</p>
+        <p className="mt-2 text-tinta-600">
+          Isso não significa que a espécie não ocorra em Mato Grosso. Nomes populares existem só para plantas e fungos; para animais, tente o nome científico
+          (ex.: <i>{EXEMPLO_FAUNA}</i>).
         </p>
       </div>
     );
   }
-  if (estado.tipo === "erro") return <p className="rounded-cartao border border-linha bg-papel-50 p-6 text-sm text-tinta-800">{estado.mensagem}</p>;
-  if (!estado.especies.length) return <p className="rounded-cartao border border-linha bg-papel-50 p-6 text-sm text-tinta-800">Nenhuma espécie encontrada para “{estado.termo}”.</p>;
   return (
     <div>
+      <p className="mb-3 text-sm text-tinta-600">
+        {formatoNumero.format(estado.total)} {estado.total === 1 ? "espécie encontrada" : "espécies encontradas"}
+        {estado.total > estado.especies.length && ` · mostrando ${formatoNumero.format(estado.especies.length)}`}
+      </p>
       <ul className="divide-y divide-linha overflow-hidden rounded-cartao border border-linha bg-white">
         {estado.especies.map((e) => (
           <li key={e.id}>
-            <button type="button" onClick={() => onPerfil(e.id)} className="flex min-h-11 w-full flex-col gap-1 px-5 py-4 text-left transition-colors hover:bg-verde-50 sm:flex-row sm:items-center sm:justify-between">
+            <Link href={`/especies/${e.id}`} className="flex min-h-11 w-full flex-col gap-1 px-5 py-4 text-left transition-colors hover:bg-verde-50 sm:flex-row sm:items-center sm:justify-between">
               <span>
                 <span className="block font-display text-base font-bold italic text-verde-950">{e.nome}</span>
                 <span className="mt-0.5 block text-xs text-tinta-500">
@@ -232,77 +225,24 @@ function Resultados({ estado, onPerfil, onMais }: { estado: Estado; onPerfil: (i
                 </span>
               </span>
               <span className="flex shrink-0 items-center gap-2 font-mono text-xs text-tinta-600">
-                <span className="rounded-full bg-verde-50 px-2.5 py-1 text-verde-800">{e.grupo}</span>
+                <span className="rounded-full bg-verde-50 px-2.5 py-1 text-verde-800">{ROTULO_GRUPO[e.grupo] ?? e.grupo}</span>
                 {e.sensivel && <span className="rounded-full bg-laranja-50 px-2.5 py-1 text-laranja-600">sensível</span>}
-                {numero.format(e.ocorrencias_publicas)} reg.
+                {formatoNumero.format(e.ocorrencias_publicas)} {e.ocorrencias_publicas === 1 ? "registro" : "registros"}
               </span>
-            </button>
+            </Link>
           </li>
         ))}
       </ul>
       {estado.proximo && (
-        <button type="button" onClick={() => onMais(estado.proximo as string)} className="mt-4 inline-flex min-h-11 items-center rounded-full border border-verde-800/25 px-5 text-sm font-semibold text-verde-900 hover:bg-verde-50">
-          Mostrar mais resultados
+        <button
+          type="button"
+          disabled={estado.carregandoMais}
+          onClick={() => onMais(estado.proximo as string)}
+          className="mt-4 inline-flex min-h-11 items-center rounded-full border border-verde-800/25 px-5 text-sm font-semibold text-verde-900 hover:bg-verde-50 disabled:opacity-60"
+        >
+          {estado.carregandoMais ? "Carregando…" : "Mostrar mais resultados"}
         </button>
       )}
     </div>
-  );
-}
-
-function PainelPerfil({ perfil }: { perfil: { carregando: boolean; dados?: Perfil; erro?: string } | null }) {
-  if (!perfil) {
-    return (
-      <>
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-verde-600">Perfil da espécie</p>
-        <p className="mt-3 text-sm leading-relaxed text-tinta-600">Escolha uma espécie nos resultados para ver nomes, classificação, referência taxonômica e registros públicos.</p>
-      </>
-    );
-  }
-  if (perfil.carregando) return <p className="text-sm text-tinta-600">Carregando o perfil…</p>;
-  if (perfil.erro || !perfil.dados) return <p className="text-sm text-tinta-800">{perfil.erro}</p>;
-  const { especie, referencia } = perfil.dados;
-  const sinonimos = especie.nomes_cientificos.filter((n) => n.status === "sinonimo");
-  return (
-    <>
-      <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-verde-600">Perfil da espécie · {especie.grupo}</p>
-      <h2 className="mt-2 font-display text-2xl font-bold italic tracking-[-0.01em] text-verde-950">{especie.nome}</h2>
-      {especie.sensivel && (
-        <p className="mt-3 rounded-xl bg-laranja-50 px-4 py-3 text-sm text-tinta-800">Espécie sensível: os registros públicos aparecem só por município.</p>
-      )}
-      <dl className="mt-5 grid grid-cols-2 gap-4 text-sm">
-        {(["familia", "ordem", "classe", "filo"] as const).map((k) =>
-          especie.classificacao[k] ? (
-            <div key={k}>
-              <dt className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-tinta-500">{k === "familia" ? "família" : k}</dt>
-              <dd className="mt-0.5 text-tinta-800">{especie.classificacao[k]}</dd>
-            </div>
-          ) : null,
-        )}
-        <div>
-          <dt className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-tinta-500">registros públicos</dt>
-          <dd className="mt-0.5 text-tinta-800">{numero.format(especie.ocorrencias_publicas)}</dd>
-        </div>
-        <div>
-          <dt className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-tinta-500">municípios</dt>
-          <dd className="mt-0.5 text-tinta-800">{numero.format(especie.municipios_com_registro)}</dd>
-        </div>
-      </dl>
-      {especie.nomes_populares.length > 0 && (
-        <p className="mt-5 text-sm text-tinta-600">
-          <span className="font-semibold text-tinta-800">Nomes populares: </span>
-          {especie.nomes_populares.slice(0, 8).map((n) => n.nome).join(", ")}
-        </p>
-      )}
-      {sinonimos.length > 0 && (
-        <p className="mt-2 text-sm text-tinta-600">
-          <span className="font-semibold text-tinta-800">Sinônimos: </span>
-          {sinonimos.slice(0, 6).map((n) => n.nome).join(", ")}
-        </p>
-      )}
-      <p className="mt-5 border-t border-linha pt-4 text-xs leading-relaxed text-tinta-500">
-        Referência: {referencia.nome ?? "não informada"}
-        {referencia.versao ? ` (${referencia.versao})` : ""}. {referencia.nota ?? ""}
-      </p>
-    </>
   );
 }

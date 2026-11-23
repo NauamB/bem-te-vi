@@ -154,6 +154,9 @@ describe("API v1 — busca, perfil, paginação e filtros", () => {
     const pagina2 = await obter(await v1.rotaEspecies(u(`q=sint&limite=1&apos=${pagina1.paginacao.proximo}`), consultar));
     assert.deepEqual([pagina1.dados.especies[0].nome, pagina2.dados.especies[0].nome], ["Sinteticus communis", "Sinteticus rarus"]);
     assert.equal(pagina2.paginacao.proximo, null);
+    // Total de todas as páginas só na primeira; curinga do LIKE continua literal na contagem.
+    assert.deepEqual([pagina1.dados.total, pagina2.dados.total], [2, null]);
+    assert.equal((await obter(await v1.rotaEspecies(u("q=sin%25"), consultar))).dados.total, 0);
   });
 
   test("perfil: nomes, distribuição, perfil, referência e aviso de espécie sensível", async () => {
@@ -192,6 +195,14 @@ describe("API v1 — busca, perfil, paginação e filtros", () => {
       [c.dados.registros, c.dados.especies, c.dados.conjuntos, c.dados.registros_so_por_municipio, c.dados.por_licenca],
       [6, 2, 2, 3, [{ licenca: "CC-BY-4.0", registros: 5 }, { licenca: "CC-BY-NC-4.0", registros: 1 }]],
     );
+    // Evolução temporal: anos dentro do intervalo, por grupo, e tudo somado com os sem ano dá o total.
+    const somaAnos = c.dados.por_ano.reduce((s, a) => s + a.registros, 0);
+    assert.equal(somaAnos + c.dados.registros_sem_ano, c.dados.registros);
+    assert.ok(c.dados.por_ano.length > 0);
+    for (const a of c.dados.por_ano) {
+      assert.ok(a.ano >= c.dados.anos.minimo && a.ano <= c.dados.anos.maximo, `ano ${a.ano}`);
+      assert.ok(["flora", "fauna", "fungos", "outros"].includes(a.grupo));
+    }
   });
 });
 

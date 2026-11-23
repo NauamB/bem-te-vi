@@ -12,7 +12,7 @@ test.describe("explorador de espécies (sem dados publicados)", () => {
     await page.getByRole("radio", { name: "Flora" }).check({ force: true });
     await page.getByRole("button", { name: "Buscar", exact: true }).click();
     await expect(page).toHaveURL(/\/explorar\?q=jatoba&grupo=flora$/);
-    await expect(page.getByText("A base pública ainda não está disponível.")).toBeVisible();
+    await expect(page.getByText("A base pública está temporariamente indisponível.")).toBeVisible();
     await expect(page.locator("main li button")).toHaveCount(0);
   });
 
@@ -31,13 +31,16 @@ test.describe("explorador de espécies (sem dados publicados)", () => {
   test("busca vinda da página inicial já consulta a API pelo termo da URL", async ({ page }) => {
     await page.goto("/explorar?q=hymenaea");
     await expect(page.getByRole("searchbox", { name: "Buscar espécie" })).toHaveValue("hymenaea");
-    await expect(page.getByText("A base pública ainda não está disponível.")).toBeVisible();
+    await expect(page.getByText("A base pública está temporariamente indisponível.")).toBeVisible();
   });
 
-  test("filtro geográfico aparece como em preparação, sem opções inventadas", async ({ page }) => {
+  test("avisos de cobertura: nomes populares só para plantas e fungos; fauna pelo nome científico", async ({ page }) => {
     await page.goto("/explorar");
-    const filtro = page.getByRole("combobox", { name: "Filtro geográfico" });
-    await expect(filtro).toBeDisabled();
-    await expect(filtro.locator("option")).toHaveCount(1);
+    const sobre = page.getByRole("complementary", { name: "Sobre a busca" });
+    await expect(sobre).toContainText("A base taxonômica atual da fauna não fornece nomes populares");
+    await expect(sobre).toContainText("Astyanax bimaculatus");
+    await expect(sobre).toContainText("Não encontrar uma espécie não significa que ela não ocorra em Mato Grosso");
+    await page.getByRole("radio", { name: "Fauna" }).check({ force: true });
+    await expect(page.getByText("Busque animais pelo nome científico")).toBeVisible();
   });
 });

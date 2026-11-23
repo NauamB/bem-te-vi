@@ -28,14 +28,46 @@ test.describe("navegação entre páginas (computador)", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Em construção");
   });
 
-  test("âncoras da navegação institucional levam às seções", async ({ page }) => {
+  test("âncoras da navegação principal levam às seções", async ({ page }) => {
     await page.goto("/");
-    const nav = page.getByRole("navigation", { name: "Navegação institucional" });
-    for (const [rotulo, id] of [["A plataforma", "plataforma"], ["Princípios", "principios"], ["Mato Grosso", "mato-grosso"], ["Estado do projeto", "estado"]]) {
+    const nav = page.getByRole("navigation", { name: "Navegação principal" });
+    for (const [rotulo, id] of [["A plataforma", "plataforma"], ["Princípios", "principios"]]) {
       await nav.getByRole("link", { name: rotulo }).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       await expect(page.locator(`#${id}`)).toBeInViewport();
     }
+  });
+
+  test("rodapé leva às seções Mato Grosso e Estado do projeto", async ({ page }) => {
+    await page.goto("/");
+    const rodape = page.getByRole("navigation", { name: "Links do rodapé" });
+    for (const [rotulo, id] of [["Mato Grosso", "mato-grosso"], ["Estado do projeto", "estado"]]) {
+      await rodape.getByRole("link", { name: rotulo }).click();
+      await expect(page).toHaveURL(new RegExp(`#${id}$`));
+      await expect(page.locator(`#${id}`)).toBeInViewport();
+    }
+  });
+
+  test.describe("páginas de dados (sem banco, a API responde 503)", () => {
+    test.use({ respostasPermitidas: [/\/api\/v1\//] });
+
+    test("cabeçalho leva ao mapa e aos indicadores", async ({ page }) => {
+      await page.goto("/");
+      await page.getByRole("navigation", { name: "Navegação principal" }).getByRole("link", { name: "Mapa" }).click();
+      await expect(page).toHaveURL(/\/mapa$/);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mapa da biodiversidade");
+      await page.getByRole("navigation", { name: "Navegação principal" }).getByRole("link", { name: "Indicadores" }).click();
+      await expect(page).toHaveURL(/\/indicadores$/);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Indicadores");
+    });
+
+    test("Explorar: módulos disponíveis e previstos, e link para o mapa", async ({ page }) => {
+      await page.goto("/explorar");
+      await expect(page.getByText("Disponível", { exact: true })).toHaveCount(4);
+      await expect(page.getByText("Previsto", { exact: true })).toHaveCount(1);
+      await page.getByRole("main").getByRole("link", { name: "Abrir o mapa" }).click();
+      await expect(page).toHaveURL(/\/mapa$/);
+    });
   });
 
   test("Conhecer a plataforma leva à seção correspondente", async ({ page }) => {
@@ -53,17 +85,6 @@ test.describe("navegação entre páginas (computador)", () => {
     await page.goto("/");
     await page.getByRole("navigation", { name: "Links do rodapé" }).getByRole("link", { name: "Acesso interno" }).click();
     await expect(page).toHaveURL(/\/acesso$/);
-  });
-
-  test("Explorar: estado de dados em preparação e retorno", async ({ page }) => {
-    await page.goto("/explorar");
-    await expect(page.getByRole("status")).toContainText("Os dados ainda estão sendo preparados.");
-    await expect(page.getByText("Previsto", { exact: true })).toHaveCount(5);
-    await page.getByRole("main").getByRole("link", { name: "Conhecer os princípios" }).click();
-    await expect(page).toHaveURL(/\/#principios$/);
-    await page.goto("/explorar");
-    await page.getByRole("main").getByRole("link", { name: "Voltar à apresentação" }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Conhecer a biodiversidade é compreender o território.");
   });
 
   test("Acesso: marca e botão voltam ao início", async ({ page }) => {

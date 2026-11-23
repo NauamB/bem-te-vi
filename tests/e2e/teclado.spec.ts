@@ -25,9 +25,9 @@ test.describe("teclado no computador (1366 px)", () => {
       "Ir para o conteúdo",
       "Bem-te-vi — página inicial",
       "A plataforma",
+      "Mapa",
+      "Indicadores",
       "Princípios",
-      "Mato Grosso",
-      "Estado do projeto",
       "Acesso interno",
       "Explorar biodiversidade",
       "Explorar biodiversidade",
@@ -88,7 +88,7 @@ test.describe("teclado no celular (390 px)", () => {
     await expect(botao).toHaveAttribute("aria-expanded", "true");
     await expect(botao).toBeFocused();
     // Tab percorre os 6 destinos do painel e depois sai para o conteúdo da página.
-    for (const nome of ["A plataforma", "Princípios", "Mato Grosso", "Estado do projeto", "Explorar biodiversidade", "Acesso interno"]) {
+    for (const nome of ["A plataforma", "Mapa", "Indicadores", "Princípios", "Explorar biodiversidade", "Acesso interno"]) {
       await page.keyboard.press("Tab");
       expect((await emFoco(page)).nome).toBe(nome);
     }

@@ -14,7 +14,7 @@ const PADRAO_CREDENCIAL = /(sb_secret_[A-Za-z0-9]|sb_publishable_[A-Za-z0-9]{6}|
 
 test.describe("segurança", () => {
   test("cabeçalhos de segurança em páginas, metadados, recursos e 404", async ({ request }) => {
-    const caminhos = ["/", "/explorar", "/acesso", "/robots.txt", "/sitemap.xml", "/icon.svg", "/decoracao/curvas-hero.svg", "/inexistente-seguranca"];
+    const caminhos = ["/", "/explorar", "/mapa", "/indicadores", "/especies/1", "/acesso", "/robots.txt", "/sitemap.xml", "/icon.svg", "/decoracao/curvas-hero.svg", "/inexistente-seguranca"];
     for (const caminho of caminhos) {
       const cabecalhos = (await request.get(caminho)).headers();
       for (const [nome, valor] of Object.entries(CABECALHOS)) expect(cabecalhos[nome], `${nome} em ${caminho}`).toBe(valor);

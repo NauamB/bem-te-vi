@@ -93,6 +93,6 @@ test.describe("busca do início", () => {
     await page.getByRole("button", { name: "Buscar" }).click();
     await expect(page).toHaveURL(/\/explorar\?q=jatoba$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Explorar biodiversidade");
-    await expect(page.getByText("A base pública ainda não está disponível.")).toBeVisible();
+    await expect(page.getByText("A base pública está temporariamente indisponível.")).toBeVisible();
   });
 });

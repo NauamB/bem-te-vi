@@ -11,7 +11,7 @@ export const site = {
   versao: "0.1.0",
   fase: "Projeto piloto em desenvolvimento — Mato Grosso",
   aviso:
-    "Projeto independente em desenvolvimento. Não é serviço oficial de órgão público ou instituição, e ainda não publica dados de biodiversidade.",
+    "Projeto independente em desenvolvimento. Não é serviço oficial de órgão público ou instituição. Os registros publicados vêm de fontes abertas citadas em cada página.",
 } as const;
 
 export type ItemNavegacao = { rotulo: string; href: string };
@@ -23,12 +23,23 @@ export const navegacaoInstitucional: ItemNavegacao[] = [
   { rotulo: "Estado do projeto", href: "/#estado" },
 ];
 
+// Cabeçalho e menu móvel: as páginas de dados e as duas seções principais da apresentação.
+export const navegacaoPrincipal: ItemNavegacao[] = [
+  { rotulo: "A plataforma", href: "/#plataforma" },
+  { rotulo: "Mapa", href: "/mapa" },
+  { rotulo: "Indicadores", href: "/indicadores" },
+  { rotulo: "Princípios", href: "/#principios" },
+];
+
 export const rotas = {
   inicio: "/",
   explorar: "/explorar",
+  mapa: "/mapa",
+  indicadores: "/indicadores",
   acessoInterno: "/acesso",
   plataforma: "/#plataforma",
 } as const;
 
-// Únicas páginas públicas e indexáveis que existem hoje. /acesso fica de fora (noindex). Não incluir rotas futuras.
-export const rotasIndexaveis = [rotas.inicio, rotas.explorar] as const;
+// Páginas públicas e indexáveis que existem hoje. /acesso fica de fora (noindex); os perfis de espécie são
+// alcançados pela busca. Não incluir rotas futuras.
+export const rotasIndexaveis = [rotas.inicio, rotas.explorar, rotas.mapa, rotas.indicadores] as const;
