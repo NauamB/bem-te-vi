@@ -51,8 +51,8 @@ describe("código do site e acesso ao banco", () => {
     }
   });
 
-  test("rotas da API: só GET, finas, com a consulta de produção", () => {
-    const rotas = arquivos("app/api");
+  test("rotas da API pública: só GET, finas, com a consulta de produção", () => {
+    const rotas = arquivos("app/api").filter((a) => a.replace(/\\/g, "/").startsWith("app/api/v1/"));
     assert.equal(rotas.length, 8, rotas.join(", "));
     for (const a of rotas) {
       const texto = ler(a);
@@ -60,6 +60,14 @@ describe("código do site e acesso ao banco", () => {
       assert.deepEqual([...texto.matchAll(/export\s+(?:async\s+)?(?:function|const)\s+(\w+)/g)].map((m) => m[1]), ["GET"], a);
       assert.deepEqual([...texto.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1]).sort(), ["@/lib/api/v1", "@/lib/banco/leitura"], a);
     }
+  });
+
+  test("única rota fora da API pública: o Assistente (só POST, fina, com a consulta de produção, que é só leitura)", () => {
+    const outras = arquivos("app/api").map((a) => a.replace(/\\/g, "/")).filter((a) => !a.startsWith("app/api/v1/"));
+    assert.deepEqual(outras, ["app/api/assistente/route.ts"]);
+    const texto = ler(outras[0]);
+    assert.deepEqual([...texto.matchAll(/export\s+(?:async\s+)?(?:function|const)\s+(\w+)/g)].map((m) => m[1]), ["POST"]);
+    assert.deepEqual([...texto.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1]).sort(), ["@/lib/api/assistente", "@/lib/assistente/gemini", "@/lib/assistente/limite", "@/lib/banco/leitura"]);
   });
 
   test("os módulos de dados não abrem conexão: recebem a função de consulta", () => {

@@ -11,7 +11,7 @@ import { X509Certificate } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import postgres from "postgres";
-import { listarMigracoes } from "./local.mjs";
+import { listarMigracoes, planejarLotes } from "./local.mjs";
 
 const RAIZ = join(import.meta.dirname, "..", "..");
 // Impressão digital da "Supabase Root 2021 CA", conferida em 16/11/2026 contra a cadeia apresentada pelo pooler
@@ -92,20 +92,24 @@ export async function migrar(sql, { aoAplicar = () => {} } = {}) {
   });
   const registradas = new Set((await sql`select version from supabase_migrations.schema_migrations`).map((r) => r.version));
   const aplicadas = [];
-  for (const m of await listarMigracoes()) {
-    const { version, name } = separarNome(m.nome);
-    if (registradas.has(version)) continue;
+  // Lotes: cada migração sozinha, ou um grupo atômico inteiro (GRUPOS_ATOMICOS, local.mjs) numa só transação.
+  for (const lote of planejarLotes(await listarMigracoes(), (m) => registradas.has(separarNome(m.nome).version))) {
     try {
       await sql.begin(async (tx) => {
         await tx.unsafe("set local statement_timeout = '5min'");
-        await tx.unsafe(m.sql);
-        await tx`insert into supabase_migrations.schema_migrations (version, name, statements) values (${version}, ${name}, ${[m.sql]})`;
+        for (const m of lote) {
+          const { version, name } = separarNome(m.nome);
+          await tx.unsafe(m.sql);
+          await tx`insert into supabase_migrations.schema_migrations (version, name, statements) values (${version}, ${name}, ${[m.sql]})`;
+        }
       });
     } catch (erro) {
-      throw new Error(`migração ${m.nome} falhou e foi desfeita; nenhuma migração seguinte foi aplicada: ${erro.message}`);
+      throw new Error(`lote ${lote.map((m) => m.nome).join(" + ")} falhou e foi desfeito por inteiro; nenhuma migração seguinte foi aplicada: ${erro.message}`);
     }
-    aplicadas.push({ nome: m.nome, sha256: m.sha256 });
-    aoAplicar(m);
+    for (const m of lote) {
+      aplicadas.push({ nome: m.nome, sha256: m.sha256 });
+      aoAplicar(m);
+    }
   }
   return aplicadas;
 }

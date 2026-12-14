@@ -1,0 +1,34 @@
+id	lifeForm	habitat
+343	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Floresta Estacional Semidecidual","Floresta Ombrófila (= Floresta Pluvial)"]}	
+6777	{"lifeForm":["Liana/volúvel/trepadeira"],"habitat":["Terrícola"],"vegetationType":["Floresta Estacional Semidecidual","Floresta Ombrófila (= Floresta Pluvial)"]}	
+6688	{"lifeForm":["Arbusto","Árvore","Subarbusto"],"habitat":["Terrícola"],"vegetationType":["Cerrado (lato sensu)"]}	
+6871	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Restinga","Vegetação Sobre Afloramentos Rochosos"]}	
+7095	{"lifeForm":["Liana/volúvel/trepadeira"],"habitat":["Terrícola"],"vegetationType":["Área Antrópica","Caatinga (stricto sensu)","Campo rupestre","Cerrado (lato sensu)","Floresta Ciliar ou Galeria","Floresta Ombrófila (= Floresta Pluvial)"]}	
+6917	{"lifeForm":["Arbusto","Árvore"],"habitat":["Terrícola"],"vegetationType":["Caatinga (stricto sensu)","Cerrado (lato sensu)","Floresta Ciliar ou Galeria","Floresta Estacional Decidual","Floresta Estacional Semidecidual"]}	
+6920	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Caatinga (stricto sensu)","Floresta Estacional Semidecidual","Floresta Ombrófila (= Floresta Pluvial)"]}	
+8360	{"lifeForm":["Erva"],"habitat":["Terrícola"],"vegetationType":["Área Antrópica"]}	
+17062	{"lifeForm":["Liana/volúvel/trepadeira"],"habitat":["Terrícola"],"vegetationType":["Caatinga (stricto sensu)","Floresta Ciliar ou Galeria","Floresta Ombrófila (= Floresta Pluvial)","Restinga"]}	
+16719	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Cerrado (lato sensu)"]}	
+16721	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Floresta de Terra Firme"]}	
+21701	{"lifeForm":["Arbusto"],"habitat":["Terrícola"],"vegetationType":["Área Antrópica","Floresta Ombrófila (= Floresta Pluvial)"]}	
+22409	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Floresta de Terra Firme"]}	
+86838	{"lifeForm":["Bambu"],"habitat":["Terrícola"],"vegetationType":["Floresta Ciliar ou Galeria"]}	
+92728	{"lifeForm":["Saprobio"],"habitat":["Tronco em decomposição"],"vegetationType":["Cerrado (lato sensu)","Floresta Estacional Semidecidual","Floresta Ombrófila (= Floresta Pluvial)","Restinga"]}	
+92784	{"lifeForm":["Saprobio"],"habitat":["Folhedo","Planta viva - córtex do caule","Planta viva - inflorescência","Tronco em decomposição"],"vegetationType":["Área Antrópica","Caatinga (stricto sensu)","Campo rupestre","Floresta Ciliar ou Galeria","Floresta Estacional Decidual","Floresta Estacional Semidecidual","Floresta Ombrófila (= Floresta Pluvial)","Restinga"]}	
+95358	{"lifeForm":["Saprobio"],"habitat":["Folhedo","Planta viva - folha","Solo","Tronco em decomposição"],"vegetationType":["Área Antrópica","Caatinga (stricto sensu)","Floresta Ciliar ou Galeria","Floresta Estacional Decidual","Floresta Estacional Semidecidual","Manguezal"]}	
+114085	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Floresta Estacional Semidecidual","Floresta Ombrófila (= Floresta Pluvial)"]}	
+114086	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Área Antrópica","Carrasco","Cerrado (lato sensu)","Floresta Estacional Decidual","Floresta Ombrófila (= Floresta Pluvial)","Floresta Ombrófila Mista","Savana Amazônica","Vegetação Sobre Afloramentos Rochosos"]}	
+114285		
+114290		
+123098	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Floresta Ombrófila (= Floresta Pluvial)"]}	
+126861	{"lifeForm":["Erva"],"habitat":["Rupícola","Terrícola"],"vegetationType":["Área Antrópica","Floresta Ciliar ou Galeria","Floresta de Terra Firme","Floresta Estacional Decidual","Floresta Estacional Semidecidual","Floresta Ombrófila (= Floresta Pluvial)","Floresta Ombrófila Mista"]}	
+603595	{"lifeForm":["Liana/volúvel/trepadeira"],"habitat":["Terrícola"],"vegetationType":["Área Antrópica","Caatinga (stricto sensu)","Campo rupestre","Cerrado (lato sensu)"]}	
+611882	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Floresta Ombrófila (= Floresta Pluvial)"]}	
+611638	{"lifeForm":["Arbusto","Subarbusto"],"habitat":["Terrícola"],"vegetationType":["Floresta Ombrófila (= Floresta Pluvial)"]}	
+611641	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Floresta Ombrófila (= Floresta Pluvial)"]}	
+614472	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Área Antrópica"]}	
+614478	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Área Antrópica"]}	
+614479	{"lifeForm":["Árvore"],"habitat":["Terrícola"],"vegetationType":["Área Antrópica"]}	
+624126	{"lifeForm":["Arbusto","Árvore"],"habitat":["Terrícola"],"vegetationType":["Floresta Estacional Semidecidual"]}	
+623952	{"lifeForm":["Arbusto","Árvore"],"habitat":["Terrícola"],"vegetationType":["Floresta Estacional Semidecidual","Floresta Ombrófila (= Floresta Pluvial)","Floresta Ombrófila Mista","Restinga"]}	
+633784	{"lifeForm":["Saprobio"],"habitat":["Folhedo","Planta viva - córtex do caule","Planta viva - inflorescência","Tronco em decomposição"],"vegetationType":["Área Antrópica","Caatinga (stricto sensu)","Floresta Ciliar ou Galeria","Floresta Estacional Decidual","Floresta Estacional Semidecidual","Floresta Ombrófila (= Floresta Pluvial)","Restinga"]}	

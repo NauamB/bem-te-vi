@@ -10,6 +10,7 @@
     "decoracao:gerar": "node scripts/gerar-decoracao.mjs",
     "decoracao:verificar": "node scripts/gerar-decoracao.mjs --verificar",
     "test:banco": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/banco/*.test.mjs\"",
+    "test:postgres": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-concurrency=1 \"tests/postgres/*.test.mjs\"",
     "test:e2e": "next build && playwright test",
     "test:e2e:report": "playwright show-report",
     "test:e2e:instalar": "playwright install chromium",
@@ -18,6 +19,8 @@
     "territorio:carregar": "node scripts/ingestao/ibge-malha.mjs carregar",
     "taxonomia:baixar": "node --use-system-ca scripts/ingestao/flora-funga.mjs baixar",
     "taxonomia:carregar": "node scripts/ingestao/flora-funga.mjs carregar",
+    "fauna-nomes:baixar": "node --use-system-ca scripts/ingestao/ctfb.mjs baixar",
+    "fauna-nomes:carregar": "node scripts/ingestao/ctfb.mjs carregar",
     "gbif": "node --use-system-ca scripts/ingestao/gbif.mjs",
     "banco:remoto": "node --use-system-ca scripts/banco/remoto.mjs",
     "banco:publicar": "node --use-system-ca scripts/banco/publicar.mjs"

@@ -1,0 +1,184 @@
+{
+  "roteiro": "tests/postgres/restauracao-etapa4.test.mjs",
+  "iniciado_em": "2026-12-11T19:21:27.082Z",
+  "natureza": "ensaio local com dados SINTÉTICOS; só contagens, hashes e tempos",
+  "etapas": {
+    "B1": {
+      "ms": 307,
+      "tabelas": 19,
+      "linhas": 68,
+      "migracoes": 8,
+      "sha256_manifesto": "d894e47d435b2959a50f79d09c0609ae041e5781668903a08c8a4b4907b0f241",
+      "V1_arquivos_integros": 19
+    },
+    "B2": {
+      "ms": 377,
+      "pg_dump": "pg_dump (PostgreSQL) 17.11",
+      "servidor": "17.11 / PostGIS 3.6.2",
+      "bytes_dump": 109021,
+      "sha256_dump": "81beb0c04ed6061542d06218ada95c4505dd5c601dc8000deea531f5ac9fcc7c",
+      "sha256_papeis": "109d505df685ebd0aabb2c67cfa4ae2ec9ceedde8d53da9620dc369434a1833b",
+      "objetos_no_indice": {
+        "SCHEMA": 3,
+        "COMMENT": 37,
+        "ACL": 16,
+        "FUNCTION": 2,
+        "TABLE": 20,
+        "SEQUENCE": 13,
+        "VIEW": 14,
+        "TABLE DATA": 20,
+        "SEQUENCE SET": 13,
+        "CONSTRAINT": 30,
+        "INDEX": 16,
+        "TRIGGER": 7,
+        "FK CONSTRAINT": 28,
+        "ROW SECURITY": 19
+      },
+      "papeis_sem_senha": true,
+      "tls": "verify-full"
+    },
+    "B3": {
+      "ms": 9561,
+      "tabelas": 19,
+      "linhas": 68,
+      "chaves_estrangeiras": 28,
+      "problemas": []
+    },
+    "B4_B5": {
+      "ms_restauracao": 230,
+      "V3_restauracao": "ok (--exit-on-error --single-transaction)",
+      "V4_tabelas_iguais_ao_B1": 19,
+      "V5_estrutura_igual": true,
+      "sequencias_iguais": true,
+      "V6_contagens_publicas": {
+        "busca": 5,
+        "conjunto_dados": 2,
+        "distribuicao": 1,
+        "especie": 4,
+        "fonte": 4,
+        "lote": 4,
+        "municipio": 2,
+        "municipio_mapa": 2,
+        "nome_cientifico": 4,
+        "nome_popular": 1,
+        "ocorrencia": 6,
+        "ocorrencia_celula": 6,
+        "perfil": 1
+      },
+      "V7_rotas": {
+        "busca": 500,
+        "perfil": 500,
+        "municipios": 200,
+        "celulas": 200,
+        "ocorrencias": 200,
+        "malha": 200,
+        "fontes": 200
+      },
+      "estado": {
+        "migracoes": 8,
+        "objetos": 91,
+        "tem_busca_palavra": false,
+        "tem_indice_busca": false,
+        "leitura_usa_extensions": true,
+        "iucn_legivel": false
+      },
+      "geometrias": [
+        "municipio",
+        "ocorrencia",
+        "uf"
+      ]
+    },
+    "B6": {
+      "ms_migracoes_9_19": 231,
+      "ms_publicacao": 259,
+      "linhas_publicadas": 32,
+      "estado": {
+        "migracoes": 19,
+        "objetos": 155,
+        "tem_busca_palavra": true,
+        "tem_indice_busca": true,
+        "leitura_usa_extensions": false,
+        "iucn_legivel": false
+      },
+      "rotas": {
+        "busca": 200,
+        "perfil": 200,
+        "municipios": 200,
+        "celulas": 200,
+        "ocorrencias": 200,
+        "malha": 200,
+        "fontes": 200
+      }
+    },
+    "B7a": {
+      "concluiu": false,
+      "motivo": "pg_restore: error: could not execute query: ERROR:  cannot drop constraint nome_popular_recebido_pkey on table protegido.nome_popular_recebido because other objects depend on it",
+      "estado_depois": {
+        "migracoes": 19,
+        "objetos": 155,
+        "tem_busca_palavra": true,
+        "tem_indice_busca": true,
+        "leitura_usa_extensions": false,
+        "iucn_legivel": false
+      },
+      "suficiente": false
+    },
+    "B7b": {
+      "ms": 270,
+      "sha256_reversao_9": "0084c18824af6764aad39d6ee9201c2179a8252db203dd185f6b19616cd6fcc2",
+      "tabelas_iguais_ao_B1": 19,
+      "estrutura_igual": true,
+      "sequencias_iguais": true,
+      "estado": {
+        "migracoes": 8,
+        "objetos": 91,
+        "tem_busca_palavra": false,
+        "tem_indice_busca": false,
+        "leitura_usa_extensions": true,
+        "iucn_legivel": false
+      },
+      "contagens_publicas_iguais": true,
+      "rotas_iguais": true
+    },
+    "cifragem_gpg": {
+      "gpg": "gpg (GnuPG) 2.4.9",
+      "algoritmo": "AES256 (simétrico)",
+      "bytes_cifrado": 31084,
+      "sha256_ida_e_volta_igual": true,
+      "texto_aberto_no_cifrado": false
+    }
+  },
+  "origem": {
+    "migracoes": 8,
+    "objetos": 91,
+    "tem_busca_palavra": false,
+    "tem_indice_busca": false,
+    "leitura_usa_extensions": true,
+    "iucn_legivel": false,
+    "rotas": {
+      "busca": 500,
+      "perfil": 500,
+      "municipios": 200,
+      "celulas": 200,
+      "ocorrencias": 200,
+      "malha": 200,
+      "fontes": 200
+    },
+    "contagens_publicas": {
+      "busca": 5,
+      "conjunto_dados": 2,
+      "distribuicao": 1,
+      "especie": 4,
+      "fonte": 4,
+      "lote": 4,
+      "municipio": 2,
+      "municipio_mapa": 2,
+      "nome_cientifico": 4,
+      "nome_popular": 1,
+      "ocorrencia": 6,
+      "ocorrencia_celula": 6,
+      "perfil": 1
+    }
+  },
+  "terminado_em": "2026-12-11T19:21:43.552Z"
+}

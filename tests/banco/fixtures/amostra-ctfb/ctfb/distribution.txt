@@ -1,0 +1,1 @@
+id	locationID	countryCode	establishmentMeans

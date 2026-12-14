@@ -24,10 +24,14 @@ const nextConfig: NextConfig = {
     },
   },
   headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  // Busca e mapa passaram a ser uma só ferramenta, na página inicial. Os endereços antigos continuam valendo: os
+  // parâmetros (?q=, ?especie=, ?municipio=…) seguem para o destino. Temporário (307) enquanto o piloto evolui.
+  redirects() {
     return [
-      { source: "/:path*", headers: securityHeaders },
-      // O acesso interno não deve ser indexado (reforça a meta robots da página; vale também para robôs que ignoram o HTML).
-      { source: "/acesso", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/explorar", destination: "/", permanent: false },
+      { source: "/mapa", destination: "/", permanent: false },
     ];
   },
 };

@@ -10,13 +10,19 @@ import { aplicarMigracoes } from "../../scripts/banco/local.mjs";
 export { listarMigracoes } from "../../scripts/banco/local.mjs";
 const ARQUIVO_SINTETICOS = join(import.meta.dirname, "fixtures", "sinteticos.sql");
 
+// Dados sintéticos e o índice de busca derivado deles (como os carregadores fazem ao fim de cada carga).
+async function carregarSinteticos(db) {
+  await db.exec(await readFile(ARQUIVO_SINTETICOS, "utf8"));
+  await db.exec("select protegido.reconstruir_indice_busca()");
+}
+
 // Banco novo em memória, com os papéis da API do Supabase emulados (anon, authenticated), como no projeto real.
 // As migrações são aplicadas pelo mesmo código do banco local (scripts/banco/local.mjs).
 export async function criarBanco({ sinteticos = false } = {}) {
   const db = await PGlite.create({ extensions: { postgis } });
   await db.exec("create role anon nologin; create role authenticated nologin;");
   await aplicarMigracoes(db);
-  if (sinteticos) await db.exec(await readFile(ARQUIVO_SINTETICOS, "utf8"));
+  if (sinteticos) await carregarSinteticos(db);
   return db;
 }
 
@@ -28,7 +34,7 @@ export async function criarBancoEmSessaoNova({ sinteticos = false } = {}) {
   const preparo = await PGlite.create({ dataDir: pasta, extensions: { postgis } });
   await preparo.exec("create role anon nologin; create role authenticated nologin;");
   await aplicarMigracoes(preparo);
-  if (sinteticos) await preparo.exec(await readFile(ARQUIVO_SINTETICOS, "utf8"));
+  if (sinteticos) await carregarSinteticos(preparo);
   await preparo.close();
   const db = await PGlite.create({ dataDir: pasta, extensions: { postgis } });
   const fechar = db.close.bind(db);

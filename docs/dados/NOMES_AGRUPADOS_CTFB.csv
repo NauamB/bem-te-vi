@@ -1,0 +1,84 @@
+taxon,nome,idioma,localidade,separador,partes,partes_no_mesmo_taxon,partes_usadas_isoladas_no_catalogo,localidade_em_lista,evidencia_interna,proposta
+66300,"Aracu cabeça gorda, Piau cabeça gorda",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+25381,"Aracu, Piau- flamengo",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+80514,"Aracu, piau-de-loca, piau-boca-fina",Portuguese,,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+41167,"Aracu, piau-de-loca, piau-boca-fina e casca-seca",Portuguese,,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+61465,"bagrinho, bagre-morcego, bagre-das-lagoas",Portuguese,Brasil,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+75609,"bagrinho, chum-chum, mandi-chorão",Portuguese,Brasil,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+241235,"bagrinho, chum-chum, mandi, mandizinho",Portuguese,Brasil,vírgula,4,0,3,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+241376,"bagrinho, chum-chum, mandizinho",Portuguese,Brasil,vírgula,3,0,2,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+37451,"bagrinho, lobó",Portuguese,Brasil,vírgula,2,0,2,false,completa,"candidato a separação, com decisão humana registrada"
+241350,"bagrinho, mandi",Portuguese,,vírgula,2,0,2,false,completa,"candidato a separação, com decisão humana registrada"
+241352,"bagrinho, mandi",Portuguese,Brasil,vírgula,2,0,2,false,completa,"candidato a separação, com decisão humana registrada"
+37479,"bagrinho, mandi-chorão",Portuguese,Brasil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+77788,"bagrinho, mandi-chorão",Portuguese,Brasil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+73056,"Bananinha, Piau-banana, Piava-banana",Portuguese,Brazil,vírgula,3,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+76610,"Bananinha, Piau-banana, Piava-banana",Portuguese,Brazil,vírgula,3,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+35914,"Bicuda, Boitiaboia, Cipó, Cobra-Bicuda",Portuguese,,vírgula,4,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+86204,"Boicipó, Caçadora, Cobra-Cipó",Portuguese,GIOVANNA GONDIM MONTINGELLI,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+57626,"Branquinha, Cascudinha,",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+158246,"Cacchorra, Pirantera",Portuguese,Brazil,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+242052,"Cachorra, Pirandirá",Portuguese,,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+60551,"Cachorra, Pirandirá",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+44692,"Cachorrinho, Ueua",Portuguese,Brazil,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+50349,"Cachorrinho, Ueua",Portuguese,Brazil,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+262568,"Caninana, Papa-Ovo, Papa-Pinto",Portuguese,,vírgula,3,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+192638,"Canivete, charuto",Portuguese,,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+54570,"Canivete, charuto",Portuguese,,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+66778,"Canivete, charuto",Portuguese,,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+76877,"Canivete, charuto",Portuguese,,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+175319,"Canivete, Charuto",Portuguese,Brasil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+82742,"Caranha, Pacu, Pacu caranha",Portuguese,Brazil,vírgula,3,0,2,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+55363,"Catirina, Pacu-piranha",Portuguese,Brazil,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+68677,"Catirina, Pirambeba, Piranha",Portuguese,,vírgula,3,0,2,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+42597,"Chafalote, Dentudo, Peixe-cachorro",Portuguese,Brazil,vírgula,3,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+73744,"Charuto, Flexeira, Jatuarana",Portuguese,Brazil,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+82573,"Charuto, Flexeira, Jatuarana",Portuguese,Brazil,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+38929,"Charuto, Flexeira, Jatuarana, Orana",Portuguese,Brazil,vírgula,4,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+64834,"chum-chum, mandi-chorão",Portuguese,Brasil,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+66824,"chum-chum, mandi-chorão",Portuguese,Brasil,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+47983,"Cobra-Bicuda, Cobra-Papagaio, Cobra-Cipó",Portuguese,,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+77004,"Cobra-Cipó, Corredeira, Papa-Rato, Rateira",English,GIOVANNA GONDIM MONTINGELLI,vírgula,4,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+44362,"Cobra-Coral, Coral, Coral-Cabeça-Preta-de-Rabo-Pre",Portuguese,Brasil,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+22895,"Cobra-Coral, Coral, Falsa-Coral",Portuguese,,vírgula,3,0,2,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+90824,"Cobra-da-Terra, Coral-Falsa, Falsa-Cabeça-Preta",Portuguese,,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+31663,"cobra-de-duas-cabeças, Cobra-cega",Portuguese,Brasil,vírgula,2,0,2,false,completa,"candidato a separação, com decisão humana registrada"
+33924,"Cobra-de-duas-cabeças, cobra-cega",Portuguese,Sudeste,vírgula,2,0,2,false,completa,"candidato a separação, com decisão humana registrada"
+66692,"Cobra-de-duas-cabeças, cobra-cega",Portuguese,Centro-Oeste,vírgula,2,0,2,false,completa,"candidato a separação, com decisão humana registrada"
+76037,"Cobra-de-duas-cabeças, cobra-cega",Portuguese,"Norte, Nordeste, Centro-oeste, Sudeste, Sul",vírgula,2,0,2,true,completa,manter como recebido: a localidade também é lista e não pode ser repartida entre os nomes
+86526,"Cobra-de-duas-cabeças, cobra-cega",Portuguese,"Centro-oeste, Sudeste",vírgula,2,0,2,true,completa,manter como recebido: a localidade também é lista e não pode ser repartida entre os nomes
+45898,"Cobra-de-Ferrão, Cobra-Rainha, Falsa-Coral",Portuguese,Brasil,vírgula,3,0,2,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+60575,"Corimbatá, Curimba, Grumatã",Portuguese,Brazil,vírgula,3,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+84951,"Curimatá, Corimbatá, Grumatã",Portuguese,Brazil,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+58504,"Dorme-dorme, Lobó, Traíra, Trairitinga",Portuguese,Brazil,vírgula,4,0,3,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+58957,"Fidalgo, Mandubé",Portuguese,Amazônia,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+30377,"giant trahira, giant woffish",English,EUA,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+64490,"Icanga, Peixe-Cachorro",Portuguese,Brazil,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+49924,"Jaraqui, Jaraqui escama grossa",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+66992,"Jararaca do banhado; jararacuçú do brejo",Portuguese,,ponto e vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+54992,"Jeju, Iuiu",Portuguese,Brazil,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+62792,"Jeju, Marobá, Iuiu",Portuguese,Brazil,vírgula,3,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+61465,"mandi-chorão, mandi-moela, nhandiá, jandiá",Portuguese,Brasil,vírgula,4,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+244420,"mandi-chorão, mandizinho",Portuguese,Brasil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+175656,"Pacu, Pacu cadete, Pacu jumento",Portuguese,Brazil,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+23591,"Pacu, Pacu-marreca",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+37439,"Pacu, Pacu-marreca",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+43362,"Pacu, Pacu-marreca",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+59926,"Pacu, Pacu-marreca",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+90810,"Pacu, Pacu-marreca",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+39123,"Peixe cachorro, Ueua",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+52031,"Peixe cachorro, Ueua",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+56646,"Peixe cachorro, Ueua",Portuguese,,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+76391,"Peixe cachorro, Ueua",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+28228,"Piraíba, filhote",Portuguese,Brasil,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+34701,"Piranambu, barbado",Portuguese,,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+34668,"Piranha caju, Piranha vermelha",Portuguese,Brazil,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+84177,"Piranha comprida, Piranha mucura",Portuguese,Brazil,vírgula,2,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+35509,"Piranha, Pirambeba, Piranha amarela",Portuguese,,vírgula,3,0,2,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+58789,"Piranha, Piranha branca",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+77468,"Sardinha, Sardinha chata",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+66658,"Tabarana, Tuburana",Portuguese,Brazil,vírgula,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+85043,"Tambaqui, Caaranha, Pirapitinga",Portuguese,Brazil,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+45678,"Tambaqui, Ruelo, Bocó",Portuguese,Brazil,vírgula,3,0,0,false,nenhuma,manter como recebido até haver documento que mostre os nomes separados
+47981,"Tariputanga, Trairaçu, Trairão",Portuguese,Brazil,vírgula,3,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"
+68359,Zigzag Pyrrhulina/Pencilfish,English,EUA,barra,2,0,1,false,parcial,"revisar com documento externo; separar só as partes documentadas"

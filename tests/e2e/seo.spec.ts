@@ -2,6 +2,9 @@ import { site } from "@/lib/config/site";
 import { expect, test } from "../support/fixtures";
 
 test.describe("SEO e metadados", () => {
+  // A exploração (página inicial) consulta a API do mapa ao carregar: sem banco nos testes, 503 esperado.
+  test.use({ respostasPermitidas: [/\/api\/v1\//] });
+
   test("página inicial: título, descrição, idioma, Open Graph e ícone", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(site.titulo);
@@ -34,11 +37,12 @@ test.describe("SEO e metadados", () => {
     await expect(page.locator("meta[property='og:image:alt']")).toHaveAttribute("content", /Bem-te-vi/);
   });
 
-  test("Explorar: título e descrição próprios, indexável", async ({ page }) => {
-    await page.goto("/explorar");
-    await expect(page).toHaveTitle("Explorar biodiversidade · Bem-te-vi");
-    await expect(page.locator("meta[name='description']")).toHaveAttribute("content", "Busca de espécies de Mato Grosso no Bem-te-vi, com perfis, registros públicos, fontes e licenças.");
-    await expect(page.locator("meta[name='robots']")).toHaveCount(0);
+  test("/explorar e /mapa redirecionam (307) para a exploração, com os parâmetros", async ({ request }) => {
+    for (const [origem, destino] of [["/explorar?q=pequi&grupo=flora", "/?q=pequi&grupo=flora"], ["/mapa?especie=1&camada=celulas", "/?especie=1&camada=celulas"]]) {
+      const resposta = await request.get(origem, { maxRedirects: 0 });
+      expect(resposta.status(), origem).toBe(307);
+      expect(resposta.headers()["location"], origem).toBe(destino);
+    }
   });
 
   test("robots.txt permite indexação e aponta o sitemap do domínio oficial", async ({ request }) => {
@@ -55,9 +59,12 @@ test.describe("SEO e metadados", () => {
     expect(resposta.headers()["content-type"]).toContain("application/xml");
     const xml = await resposta.text();
     const enderecos = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(enderecos).toEqual([site.url, `${site.url}/explorar`, `${site.url}/mapa`, `${site.url}/indicadores`]);
+    // Página única: só a página inicial (os perfis de espécie são alcançados pela busca).
+    expect(enderecos).toEqual([site.url]);
     expect(site.url).toBe("https://bem-te-vi-zeta.vercel.app");
     expect(xml).not.toContain("/acesso");
+    expect(xml).not.toContain("/indicadores");
+    expect(xml).not.toContain("/dados");
     // Cada página do sitemap existe localmente.
     for (const endereco of enderecos) {
       const caminho = endereco.replace(site.url, "") || "/";

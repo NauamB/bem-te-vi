@@ -1,80 +1,25 @@
-import type { Page } from "@playwright/test";
 import { expect, test } from "../support/fixtures";
 
-const DESTINOS = ["A plataforma", "Mapa", "Indicadores", "Princípios", "Explorar biodiversidade", "Acesso interno"];
-
-const botaoMenu = (page: Page) => page.getByRole("banner").locator("button[aria-expanded]");
-async function painel(page: Page) {
-  const id = await botaoMenu(page).getAttribute("aria-controls");
-  expect(id, "o botão deve apontar o painel em aria-controls").toBeTruthy();
-  return page.locator(`[id="${id}"]`);
-}
-
-test.describe("menu móvel (390 px)", () => {
+// Página única: o cabeçalho só tem a marca. Sem menu móvel nem links de navegação; a exploração é alcançada pelo
+// atalho da abertura ou rolando a página.
+test.describe("cabeçalho no celular (390 px)", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  // A exploração (página inicial) consulta a API do mapa ao carregar: sem banco nos testes, 503 esperado.
+  test.use({ respostasPermitidas: [/\/api\/v1\//] });
 
-  test("começa fechado e a navegação completa fica oculta", async ({ page }) => {
+  test("só a marca: sem botão de menu e sem navegação", async ({ page }) => {
     await page.goto("/");
-    await expect(botaoMenu(page)).toBeVisible();
-    await expect(botaoMenu(page)).toHaveText("Menu");
-    await expect(botaoMenu(page)).toHaveAttribute("aria-expanded", "false");
-    await expect(await painel(page)).toBeHidden();
-    await expect(page.getByRole("navigation", { name: "Navegação principal" })).toBeHidden();
+    const cabecalho = page.getByRole("banner");
+    await expect(cabecalho.locator("button")).toHaveCount(0);
+    await expect(cabecalho.getByRole("navigation")).toHaveCount(0);
+    await expect(cabecalho.getByRole("link")).toHaveCount(1);
+    await expect(cabecalho.getByRole("link", { name: "Bem-te-vi — página inicial" })).toBeVisible();
   });
 
-  test("abre e fecha pelo botão, informando o estado em aria-expanded", async ({ page }) => {
+  test("o atalho da abertura leva à exploração na mesma página", async ({ page }) => {
     await page.goto("/");
-    await botaoMenu(page).click();
-    await expect(botaoMenu(page)).toHaveAttribute("aria-expanded", "true");
-    await expect(botaoMenu(page)).toHaveText("Fechar");
-    const p = await painel(page);
-    await expect(p).toBeVisible();
-    await expect(p.getByRole("link")).toHaveText(DESTINOS);
-    await botaoMenu(page).click();
-    await expect(botaoMenu(page)).toHaveAttribute("aria-expanded", "false");
-    await expect(p).toBeHidden();
-  });
-
-  test("Escape fecha o menu e devolve o foco ao botão", async ({ page }) => {
-    await page.goto("/");
-    await botaoMenu(page).click();
-    const p = await painel(page);
-    await page.keyboard.press("Tab");
-    await expect(p.getByRole("link", { name: "A plataforma" })).toBeFocused();
-    await page.keyboard.press("Escape");
-    await expect(p).toBeHidden();
-    await expect(botaoMenu(page)).toHaveAttribute("aria-expanded", "false");
-    await expect(botaoMenu(page)).toBeFocused();
-  });
-
-  test("âncora fecha o menu e leva o foco à seção de destino", async ({ page }) => {
-    await page.goto("/");
-    await botaoMenu(page).click();
-    await (await painel(page)).getByRole("link", { name: "Princípios" }).click();
-    await expect(page).toHaveURL(/#principios$/);
-    await expect(botaoMenu(page)).toHaveAttribute("aria-expanded", "false");
-    await expect(page.locator("#principios")).toBeFocused();
-    await expect(page.locator("#principios")).toBeInViewport();
-  });
-
-  test("troca de página fecha o menu e leva o foco ao conteúdo principal", async ({ page }) => {
-    await page.goto("/");
-    await botaoMenu(page).click();
-    await (await painel(page)).getByRole("link", { name: "Explorar biodiversidade" }).click();
-    await expect(page).toHaveURL(/\/explorar$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Explorar biodiversidade");
-    await expect(botaoMenu(page)).toHaveAttribute("aria-expanded", "false");
-    await expect(page.locator("main#conteudo")).toBeFocused();
-  });
-
-  test("ir ao acesso interno (outro layout) leva o foco ao conteúdo principal", async ({ page }) => {
-    await page.goto("/");
-    await botaoMenu(page).click();
-    await (await painel(page)).getByRole("link", { name: "Acesso interno" }).click();
-    await expect(page).toHaveURL(/\/acesso$/);
-    // O Next.js 16 mantém a rota anterior no DOM, oculta (display: none), com o seu próprio main#conteudo.
-    // O alvo é o main visível, que é também o primeiro no documento (o que getElementById devolve).
-    await expect(page.locator("main#conteudo:visible")).toBeFocused();
-    await expect(page.locator("main#conteudo").first()).toBeVisible();
+    await page.getByRole("region", { name: "A biodiversidade de Mato Grosso, espécie por espécie." }).getByRole("link", { name: "Explorar espécies" }).click();
+    await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/#exploracao$/);
+    await expect(page.getByRole("searchbox", { name: "Pesquisar espécie" })).toBeInViewport();
   });
 });

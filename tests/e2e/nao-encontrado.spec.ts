@@ -1,8 +1,8 @@
 import { expect, test } from "../support/fixtures";
 
 test.describe("página não encontrada", () => {
-  // O 404 do documento é o próprio objeto do teste.
-  test.use({ respostasPermitidas: [/\/rota-inexistente-e2e$/] });
+  // O 404 do documento é o próprio objeto do teste; ao voltar, a exploração consulta a API (503 sem banco).
+  test.use({ respostasPermitidas: [/\/rota-inexistente-e2e$|\/api\/v1\//] });
 
   test("responde 404 real, com título próprio e uma única meta robots", async ({ page }) => {
     const resposta = await page.goto("/rota-inexistente-e2e");
@@ -16,13 +16,14 @@ test.describe("página não encontrada", () => {
 
   test("oferece retorno à página inicial", async ({ page }) => {
     await page.goto("/rota-inexistente-e2e");
-    await page.getByRole("link", { name: "Voltar à apresentação" }).click();
+    await page.getByRole("link", { name: "Voltar à exploração" }).click();
     await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Conhecer a biodiversidade é compreender o território.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("A biodiversidade de Mato Grosso, espécie por espécie.");
   });
 
   test("outros caminhos inexistentes também respondem 404", async ({ request }) => {
-    for (const caminho of ["/explorar/inexistente", "/acesso/painel", "/especies"]) {
+    // /acesso (login) e /indicadores (painel) saíram do projeto na Fase 14; /dados (página institucional), com a página única.
+    for (const caminho of ["/explorar/inexistente", "/acesso", "/acesso/painel", "/indicadores", "/dados", "/especies"]) {
       expect((await request.get(caminho)).status(), caminho).toBe(404);
     }
   });

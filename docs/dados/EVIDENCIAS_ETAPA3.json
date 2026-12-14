@@ -1,0 +1,425 @@
+{
+  "gerado_em": "2026-12-07T20:28:13.717Z",
+  "banco": "dados/banco-local (persistente), papel bemtevi_leitura, transação só de leitura",
+  "buscas": {
+    "onça-pintada": [
+      {
+        "id": 63133,
+        "nome": "Panthera onca",
+        "encontrado": "popular: Onça-pintada",
+        "origem": {
+          "fonte": "ctfb",
+          "versao": "v1.59"
+        },
+        "registros": 0
+      }
+    ],
+    "onca pintada": [
+      {
+        "id": 63133,
+        "nome": "Panthera onca",
+        "encontrado": "popular: Onça-pintada",
+        "origem": {
+          "fonte": "ctfb",
+          "versao": "v1.59"
+        },
+        "registros": 0
+      }
+    ],
+    "ONÇA PINTADA": [
+      {
+        "id": 63133,
+        "nome": "Panthera onca",
+        "encontrado": "popular: Onça-pintada",
+        "origem": {
+          "fonte": "ctfb",
+          "versao": "v1.59"
+        },
+        "registros": 0
+      }
+    ],
+    "Panthera onca": [
+      {
+        "id": 63133,
+        "nome": "Panthera onca",
+        "encontrado": "cientifico: Panthera onca",
+        "origem": {
+          "fonte": "ctfb",
+          "versao": "v1.59"
+        },
+        "registros": 0
+      }
+    ],
+    "lobo guara": [
+      {
+        "id": 64214,
+        "nome": "Chrysocyon brachyurus",
+        "encontrado": "popular: lobo-guará",
+        "origem": {
+          "fonte": "ctfb",
+          "versao": "v1.59"
+        },
+        "registros": 0
+      }
+    ],
+    "traíra": [
+      {
+        "id": 58724,
+        "nome": "Hoplias misionera",
+        "encontrado": "popular: traíra",
+        "origem": {
+          "fonte": "ctfb",
+          "versao": "v1.59"
+        },
+        "registros": 1
+      },
+      {
+        "id": 58104,
+        "nome": "Hoplias argentinensis",
+        "encontrado": "popular: traíra",
+        "origem": {
+          "fonte": "ctfb",
+          "versao": "v1.59"
+        },
+        "registros": 0
+      },
+      {
+        "id": 59090,
+        "nome": "Hoplias curupira",
+        "encontrado": "popular: traíra",
+        "origem": {
+          "fonte": "ctfb",
+          "versao": "v1.59"
+        },
+        "registros": 0
+      },
+      {
+        "id": 58908,
+        "nome": "Hoplias aimara",
+        "encontrado": "popular: trairão",
+        "origem": {
+          "fonte": "ctfb",
+          "versao": "v1.59"
+        },
+        "registros": 20
+      },
+      {
+        "id": 57974,
+        "nome": "Hoplias malabaricus",
+        "encontrado": "popular: Dorme-dorme, Lobó, Traíra, Trairitinga",
+        "origem": {
+          "fonte": "ctfb",
+          "versao": "v1.59"
+        },
+        "registros": 65
+      }
+    ],
+    "Pleurophora anomala (nome substituído)": [
+      {
+        "id": 70194,
+        "nome": "Discarpella anomala",
+        "encontrado": "sinonimo: Pleurophora anomala",
+        "origem": {
+          "fonte": "flora-funga-brasil",
+          "versao": "v393.434"
+        },
+        "registros": 0
+      }
+    ],
+    "Moenkhausia cosmops (nome antigo do GBIF, candidato pendente)": [
+      {
+        "id": 58920,
+        "nome": "Moenkhausia cosmops",
+        "encontrado": "cientifico: Moenkhausia cosmops",
+        "origem": {
+          "fonte": "gbif-taxonomia",
+          "versao": "2023-08-28"
+        },
+        "registros": 19
+      }
+    ],
+    "Bario cosmops (aceito do CTFB, candidata não efetivada)": [],
+    "Acanthia ventralis (sinônimo do CTFB)": [
+      {
+        "id": 60219,
+        "nome": "Rupisalda ventralis",
+        "encontrado": "sinonimo: Acanthia ventralis",
+        "origem": {
+          "fonte": "ctfb",
+          "versao": "v1.59"
+        },
+        "registros": 0
+      }
+    ]
+  },
+  "fichas": {
+    "Panthera onca (nova do CTFB, sem registro, VU nacional)": {
+      "id": 63133,
+      "nome": "Panthera onca",
+      "grupo": "fauna",
+      "classificacao_vigente": {
+        "referencia": "ctfb",
+        "versao": "v1.59",
+        "provisoria": false,
+        "familia": "Felidae",
+        "familia_anterior": null,
+        "autoria": "(Linnaeus, 1758)"
+      },
+      "sinonimos": 0,
+      "nomes_populares": [
+        "Canguçu (ctfb v1.59)",
+        "Jaguar (ctfb v1.59)",
+        "Jaguaretê (ctfb v1.59)",
+        "Onça-pintada (ctfb v1.59)",
+        "Onça-verdadeira (ctfb v1.59)",
+        "Yaguar (ctfb v1.59)",
+        "Yaguareté (ctfb v1.59)"
+      ],
+      "registros_publicos": 0,
+      "mapa": {
+        "municipios_com_registro": 0,
+        "celulas": 0,
+        "so_por_municipio": 0
+      },
+      "distribuicao_declarada": [
+        "BR-MT (declarada, ctfb v1.59)"
+      ],
+      "conservacao": {
+        "nacional": [
+          "VU (Portaria MMA nº 1.704, de 16 de junho de 2026 (Anexo I; altera a Portaria MMA nº 444/2014))"
+        ],
+        "global_publicada": 0
+      },
+      "sensivel": true,
+      "protecao": [
+        "nacional VU → municipio"
+      ],
+      "substituicao": null,
+      "assistente_onde": [
+        "Registros de ocorrência: Não há registro público desta espécie nos conjuntos de dados aprovados. Ausência de registro não significa ausência da espécie no estado.",
+        "Distribuição declarada: o Catálogo Taxonômico da Fauna do Brasil (JBRJ) (v1.59) declara a espécie em Mato Grosso. É declaração do catálogo, não registro de ocorrência: não entra nas contagens nem no mapa."
+      ]
+    },
+    "Caryocar brasiliense (pequi, com registros)": {
+      "id": 2371,
+      "nome": "Caryocar brasiliense",
+      "grupo": "flora",
+      "classificacao_vigente": {
+        "referencia": "flora-funga-brasil",
+        "versao": "v393.433",
+        "provisoria": false,
+        "familia": "Caryocaraceae",
+        "familia_anterior": null,
+        "autoria": null
+      },
+      "sinonimos": 2,
+      "nomes_populares": [
+        "pequi (flora-funga-brasil v393.433)"
+      ],
+      "registros_publicos": 4,
+      "mapa": {
+        "municipios_com_registro": 3,
+        "celulas": 0,
+        "so_por_municipio": 4
+      },
+      "distribuicao_declarada": [],
+      "conservacao": {
+        "nacional": [
+          "EN (Portaria GM/MMA nº 1.783, de 26 de outubro de 2026 (altera a Portaria MMA nº 443/2014 e revoga a Portaria MMA nº 148/2022))"
+        ],
+        "global_publicada": 0
+      },
+      "sensivel": true,
+      "protecao": [
+        "nacional EN → municipio"
+      ],
+      "substituicao": null,
+      "assistente_onde": [
+        "Registros de ocorrência: Há 4 registros públicos em 3 municípios. Os municípios com mais registros são Colíder (2), Rondonópolis (1), Tabaporã (1).",
+        "A Flora e Funga do Brasil — Lista Oficial (Instituto de Pesquisas Jardim Botânico do Rio de Janeiro) declara a espécie nos domínios fitogeográficos: Amazônia, Caatinga, Cerrado, Mata Atlântica, Pantanal. É a distribuição declarada para o Brasil, não uma contagem de registros em Mato Grosso."
+      ]
+    },
+    "Hoplias malabaricus (fauna, correspondência exata no CTFB)": {
+      "id": 57974,
+      "nome": "Hoplias malabaricus",
+      "grupo": "fauna",
+      "classificacao_vigente": {
+        "referencia": "ctfb",
+        "versao": "v1.59",
+        "provisoria": false,
+        "familia": "Erythrinidae",
+        "familia_anterior": null,
+        "autoria": "(Bloch, 1794)"
+      },
+      "sinonimos": 0,
+      "nomes_populares": [
+        "Dorme-dorme, Lobó, Traíra, Trairitinga (ctfb v1.59)"
+      ],
+      "registros_publicos": 65,
+      "mapa": {
+        "municipios_com_registro": 34,
+        "celulas": 50,
+        "so_por_municipio": 0
+      },
+      "distribuicao_declarada": [
+        "BR-MT (declarada, ctfb v1.59)"
+      ],
+      "conservacao": {
+        "nacional": [],
+        "global_publicada": 0
+      },
+      "sensivel": false,
+      "protecao": [],
+      "substituicao": null,
+      "assistente_onde": [
+        "Registros de ocorrência: Há 65 registros públicos em 34 municípios. Os municípios com mais registros são Campinápolis (8), Canarana (7), Guarantã do Norte (4).",
+        "Distribuição declarada: o Catálogo Taxonômico da Fauna do Brasil (JBRJ) (v1.59) declara a espécie em Mato Grosso. É declaração do catálogo, não registro de ocorrência: não entra nas contagens nem no mapa."
+      ]
+    },
+    "Moenkhausia cosmops (GBIF provisória; candidata pendente)": {
+      "id": 58920,
+      "nome": "Moenkhausia cosmops",
+      "grupo": "fauna",
+      "classificacao_vigente": {
+        "referencia": "gbif-taxonomia",
+        "versao": "2023-08-28",
+        "provisoria": true,
+        "familia": "Characidae",
+        "familia_anterior": null,
+        "autoria": null
+      },
+      "sinonimos": 0,
+      "nomes_populares": [],
+      "registros_publicos": 19,
+      "mapa": {
+        "municipios_com_registro": 6,
+        "celulas": 9,
+        "so_por_municipio": 0
+      },
+      "distribuicao_declarada": [],
+      "conservacao": {
+        "nacional": [],
+        "global_publicada": 0
+      },
+      "sensivel": false,
+      "protecao": [],
+      "substituicao": null,
+      "assistente_onde": [
+        "Registros de ocorrência: Há 19 registros públicos em 6 municípios. Os municípios com mais registros são Sapezal (8), Tangará da Serra (5), Campo Novo do Parecis (2).",
+        "Distribuição declarada: o Catálogo Taxonômico da Fauna do Brasil carregado não declara a espécie em Mato Grosso (ou ela não tem correspondência nele). Isso não indica ausência."
+      ]
+    },
+    "Pleurophora anomala (substituída)": {
+      "id": 3852,
+      "nome": "Pleurophora anomala",
+      "grupo": "flora",
+      "classificacao_vigente": {
+        "referencia": "flora-funga-brasil",
+        "versao": "v393.433",
+        "provisoria": false,
+        "familia": "Lythraceae",
+        "familia_anterior": null,
+        "autoria": null
+      },
+      "sinonimos": 0,
+      "nomes_populares": [],
+      "registros_publicos": 0,
+      "mapa": {
+        "municipios_com_registro": 0,
+        "celulas": 0,
+        "so_por_municipio": 0
+      },
+      "distribuicao_declarada": [],
+      "conservacao": {
+        "nacional": [],
+        "global_publicada": 0
+      },
+      "sensivel": false,
+      "protecao": [],
+      "substituicao": {
+        "substituta_id": 70194,
+        "substituta_nome": "Discarpella anomala",
+        "fonte": "flora-funga-brasil",
+        "fonte_nome": "Flora e Funga do Brasil (JBRJ)",
+        "versao_fonte": "v393.434"
+      },
+      "assistente_onde": [
+        "Registros de ocorrência: Não há registro público desta espécie nos conjuntos de dados aprovados. Ausência de registro não significa ausência da espécie no estado."
+      ]
+    },
+    "Astyanax xavante (candidata pendente: segue provisória)": {
+      "id": 58094,
+      "nome": "Astyanax xavante",
+      "grupo": "fauna",
+      "classificacao_vigente": {
+        "referencia": "gbif-taxonomia",
+        "versao": "2023-08-28",
+        "provisoria": true,
+        "familia": "Characidae",
+        "familia_anterior": null,
+        "autoria": null
+      },
+      "sinonimos": 0,
+      "nomes_populares": [],
+      "registros_publicos": 28,
+      "mapa": {
+        "municipios_com_registro": 3,
+        "celulas": 9,
+        "so_por_municipio": 0
+      },
+      "distribuicao_declarada": [],
+      "conservacao": {
+        "nacional": [],
+        "global_publicada": 0
+      },
+      "sensivel": false,
+      "protecao": [],
+      "substituicao": null,
+      "assistente_onde": [
+        "Registros de ocorrência: Há 28 registros públicos em 3 municípios. Os municípios com mais registros são Alto Araguaia (19), Barra do Garças (7), Alto Taquari (2).",
+        "Distribuição declarada: o Catálogo Taxonômico da Fauna do Brasil carregado não declara a espécie em Mato Grosso (ou ela não tem correspondência nele). Isso não indica ausência."
+      ]
+    },
+    "protegida só pela lista nacional (a com mais registros)": {
+      "id": 11449,
+      "nome": "Dipteryx odorata",
+      "grupo": "flora",
+      "classificacao_vigente": {
+        "referencia": "flora-funga-brasil",
+        "versao": "v393.433",
+        "provisoria": false,
+        "familia": "Fabaceae",
+        "familia_anterior": null,
+        "autoria": null
+      },
+      "sinonimos": 2,
+      "nomes_populares": [
+        "cumaru (flora-funga-brasil v393.433)",
+        "sarrapia (flora-funga-brasil v393.433)",
+        "tonka (flora-funga-brasil v393.433)"
+      ],
+      "registros_publicos": 19,
+      "mapa": {
+        "municipios_com_registro": 8,
+        "celulas": 0,
+        "so_por_municipio": 19
+      },
+      "distribuicao_declarada": [],
+      "conservacao": {
+        "nacional": [
+          "VU (Portaria GM/MMA nº 1.783, de 26 de outubro de 2026 (altera a Portaria MMA nº 443/2014 e revoga a Portaria MMA nº 148/2022))"
+        ],
+        "global_publicada": 0
+      },
+      "sensivel": true,
+      "protecao": [
+        "nacional VU → municipio"
+      ],
+      "substituicao": null,
+      "assistente_onde": [
+        "Registros de ocorrência: Há 19 registros públicos em 8 municípios. Os municípios com mais registros são Colíder (5), Aripuanã (3), Cotriguaçu (3).",
+        "A Flora e Funga do Brasil — Lista Oficial (Instituto de Pesquisas Jardim Botânico do Rio de Janeiro) declara a espécie nos domínios fitogeográficos: Amazônia. É a distribuição declarada para o Brasil, não uma contagem de registros em Mato Grosso."
+      ]
+    }
+  }
+}

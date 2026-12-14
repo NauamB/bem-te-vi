@@ -30,11 +30,14 @@ const CONSULTAS = {
         case when has_table_privilege(p.papel, c.oid, 'DELETE') then 'delete' end) as valor
     from pg_class c join pg_namespace n on n.oid = c.relnamespace
     cross join (values ('anon'), ('authenticated'), ('bemtevi_leitura')) as p(papel)
+    -- Só papéis que existem no banco (o banco local de desenvolvimento não tem anon nem authenticated).
+    join pg_roles papel_existente on papel_existente.rolname = p.papel
     where n.nspname in ('protegido', 'publico') and c.relkind in ('r', 'v')`,
   schemas: `select p.papel || ' ' || s.nspname as chave,
       concat_ws(',', case when has_schema_privilege(p.papel, s.oid, 'USAGE') then 'usage' end,
         case when has_schema_privilege(p.papel, s.oid, 'CREATE') then 'create' end) as valor
     from pg_namespace s cross join (values ('anon'), ('authenticated'), ('bemtevi_leitura')) as p(papel)
+    join pg_roles papel_existente on papel_existente.rolname = p.papel
     where s.nspname in ('protegido', 'publico')`,
 };
 

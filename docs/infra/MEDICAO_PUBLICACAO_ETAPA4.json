@@ -1,0 +1,1575 @@
+{
+  "natureza": "só contagens, bytes e tempos; sem linhas de dados, coordenadas ou credenciais",
+  "iniciado_em": "2026-12-11T18:34:12.873Z",
+  "servidor": "PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit",
+  "recorte_lote10": "ligados",
+  "limites_publicacao": {
+    "lock_timeout": "3s",
+    "statement_timeout": "60s",
+    "transaction_timeout": "90s",
+    "idle_in_transaction_session_timeout": "5s"
+  },
+  "bloco_linhas": 5000,
+  "rodadas": [
+    {
+      "rodada": 1,
+      "plano_ms": 1344,
+      "simulacao_ms": 735,
+      "execucao_ms": 9695,
+      "relatorio": [
+        {
+          "tabela": "fonte",
+          "antes": 4,
+          "inseridas": 2,
+          "depois": 6
+        },
+        {
+          "tabela": "lote",
+          "antes": 5,
+          "inseridas": 7,
+          "depois": 12
+        },
+        {
+          "tabela": "arquivo_original",
+          "antes": 5,
+          "inseridas": 7,
+          "depois": 12
+        },
+        {
+          "tabela": "licenca_do_lote",
+          "antes": 0,
+          "inseridas": 8,
+          "depois": 8
+        },
+        {
+          "tabela": "avaliacao_nacional_recebida",
+          "antes": 0,
+          "inseridas": 5034,
+          "depois": 5034
+        },
+        {
+          "tabela": "nome_recebido",
+          "antes": 168445,
+          "inseridas": 17601,
+          "depois": 186046
+        },
+        {
+          "tabela": "nome_popular_recebido",
+          "antes": 19017,
+          "inseridas": 3589,
+          "depois": 22606
+        },
+        {
+          "tabela": "regra_nome_popular",
+          "antes": 0,
+          "inseridas": 1,
+          "depois": 1
+        },
+        {
+          "tabela": "decisao_regra_nome_popular",
+          "antes": 0,
+          "inseridas": 1,
+          "depois": 1
+        },
+        {
+          "tabela": "tratamento_nome_popular",
+          "antes": 0,
+          "inseridas": 3,
+          "depois": 3
+        },
+        {
+          "tabela": "nome_popular_tratado",
+          "antes": 0,
+          "inseridas": 3,
+          "depois": 3
+        },
+        {
+          "tabela": "decisao_tratamento_nome_popular",
+          "antes": 0,
+          "inseridas": 3,
+          "depois": 3
+        },
+        {
+          "tabela": "especie",
+          "antes": 60154,
+          "inseridas": 10056,
+          "depois": 70210
+        },
+        {
+          "tabela": "nome_cientifico",
+          "antes": 168445,
+          "inseridas": 13874,
+          "depois": 182319
+        },
+        {
+          "tabela": "associacao_por_nome_cientifico",
+          "antes": 0,
+          "inseridas": 1890,
+          "depois": 1890
+        },
+        {
+          "tabela": "correspondencia_taxonomica",
+          "antes": 0,
+          "inseridas": 11900,
+          "depois": 11900
+        },
+        {
+          "tabela": "distribuicao_declarada",
+          "antes": 0,
+          "inseridas": 11207,
+          "depois": 11207
+        },
+        {
+          "tabela": "atualizacao_referencia",
+          "antes": 0,
+          "inseridas": 19,
+          "depois": 19
+        },
+        {
+          "tabela": "especie_substituida",
+          "antes": 0,
+          "inseridas": 6,
+          "depois": 6
+        },
+        {
+          "tabela": "nome_cientifico",
+          "operacao": "alteracao",
+          "antes": 182319,
+          "inseridas": 0,
+          "atualizadas": 16,
+          "depois": 182319
+        },
+        {
+          "tabela": "especie",
+          "operacao": "alteracao",
+          "antes": 70210,
+          "inseridas": 0,
+          "atualizadas": 2,
+          "depois": 70210
+        },
+        {
+          "tabela": "regra_divulgacao",
+          "antes": 0,
+          "inseridas": 2,
+          "depois": 2
+        },
+        {
+          "tabela": "lista_referencia",
+          "antes": 2,
+          "inseridas": 4,
+          "depois": 6
+        },
+        {
+          "tabela": "taxon_sensivel",
+          "antes": 143,
+          "inseridas": 3827,
+          "depois": 3970
+        },
+        {
+          "tabela": "(conferências finais)",
+          "operacao": "conferencia",
+          "antes": 0,
+          "inseridas": 0,
+          "depois": 0,
+          "marcas_nacionais": 3827,
+          "iucn_publica": false,
+          "tamanho_antes_bytes": 317175475,
+          "tamanho_depois_bytes": 404125363,
+          "limite_bytes": 450000000
+        }
+      ],
+      "plano": {
+        "transacao_escrita": null,
+        "transacoes": 53,
+        "transacoes_escrita": 0,
+        "duracao_transacao_escrita_ms": 0,
+        "chamadas": 318,
+        "ms_no_banco": 275,
+        "bytes_enviados": 276489,
+        "bytes_recebidos": 6252,
+        "consultas_origem": 32,
+        "ms_origem": 914,
+        "por_tipo": {
+          "preambulo": {
+            "chamadas": 265,
+            "ms": 21,
+            "bytes_enviados": 9434,
+            "bytes_recebidos": 0,
+            "linhas_afetadas": 0
+          },
+          "catalogo": {
+            "chamadas": 27,
+            "ms": 5,
+            "bytes_enviados": 1903,
+            "bytes_recebidos": 347,
+            "linhas_afetadas": 27
+          },
+          "leitura": {
+            "chamadas": 26,
+            "ms": 249,
+            "bytes_enviados": 265152,
+            "bytes_recebidos": 5905,
+            "linhas_afetadas": 27
+          }
+        }
+      },
+      "simulacao": {
+        "transacao_escrita": null,
+        "transacoes": 53,
+        "transacoes_escrita": 0,
+        "duracao_transacao_escrita_ms": 0,
+        "chamadas": 318,
+        "ms_no_banco": 69,
+        "bytes_enviados": 276489,
+        "bytes_recebidos": 6252,
+        "consultas_origem": 32,
+        "ms_origem": 560,
+        "por_tipo": {
+          "preambulo": {
+            "chamadas": 265,
+            "ms": 17,
+            "bytes_enviados": 9434,
+            "bytes_recebidos": 0,
+            "linhas_afetadas": 0
+          },
+          "catalogo": {
+            "chamadas": 27,
+            "ms": 3,
+            "bytes_enviados": 1903,
+            "bytes_recebidos": 347,
+            "linhas_afetadas": 27
+          },
+          "leitura": {
+            "chamadas": 26,
+            "ms": 49,
+            "bytes_enviados": 265152,
+            "bytes_recebidos": 5905,
+            "linhas_afetadas": 27
+          }
+        }
+      },
+      "execucao": {
+        "transacao_escrita": {
+          "duracao_ms": 8995,
+          "chamadas": 154,
+          "ms_no_banco": 8563,
+          "consultas_origem": 24,
+          "ms_origem": 392,
+          "ms_cliente": 40,
+          "bytes_enviados": 22838486,
+          "bytes_recebidos": 3557,
+          "por_tipo": {
+            "preambulo": {
+              "chamadas": 5,
+              "ms": 0,
+              "bytes_enviados": 178,
+              "bytes_recebidos": 0,
+              "linhas_afetadas": 0
+            },
+            "tamanho": {
+              "chamadas": 2,
+              "ms": 155,
+              "bytes_enviados": 116,
+              "bytes_recebidos": 46,
+              "linhas_afetadas": 2
+            },
+            "contagem": {
+              "chamadas": 46,
+              "ms": 178,
+              "bytes_enviados": 2720,
+              "bytes_recebidos": 481,
+              "linhas_afetadas": 46
+            },
+            "insercao": {
+              "chamadas": 34,
+              "ms": 1372,
+              "bytes_enviados": 22547112,
+              "bytes_recebidos": 0,
+              "linhas_afetadas": 79044
+            },
+            "catalogo": {
+              "chamadas": 23,
+              "ms": 17,
+              "bytes_enviados": 7128,
+              "bytes_recebidos": 1024,
+              "linhas_afetadas": 17
+            },
+            "conferencia_md5": {
+              "chamadas": 24,
+              "ms": 424,
+              "bytes_enviados": 267048,
+              "bytes_recebidos": 1354,
+              "linhas_afetadas": 24
+            },
+            "setval": {
+              "chamadas": 16,
+              "ms": 7,
+              "bytes_enviados": 1722,
+              "bytes_recebidos": 291,
+              "linhas_afetadas": 16
+            },
+            "alteracao": {
+              "chamadas": 2,
+              "ms": 3,
+              "bytes_enviados": 11288,
+              "bytes_recebidos": 274,
+              "linhas_afetadas": 18
+            },
+            "conferencia_marcas": {
+              "chamadas": 1,
+              "ms": 74,
+              "bytes_enviados": 1131,
+              "bytes_recebidos": 52,
+              "linhas_afetadas": 1
+            },
+            "refresh_indice": {
+              "chamadas": 1,
+              "ms": 6332,
+              "bytes_enviados": 43,
+              "bytes_recebidos": 35,
+              "linhas_afetadas": 1
+            }
+          }
+        },
+        "transacoes": 54,
+        "transacoes_escrita": 1,
+        "duracao_transacao_escrita_ms": 8995,
+        "chamadas": 472,
+        "ms_no_banco": 8629,
+        "bytes_enviados": 23114975,
+        "bytes_recebidos": 9809,
+        "consultas_origem": 56,
+        "ms_origem": 937,
+        "por_tipo": {
+          "preambulo": {
+            "chamadas": 270,
+            "ms": 16,
+            "bytes_enviados": 9612,
+            "bytes_recebidos": 0,
+            "linhas_afetadas": 0
+          },
+          "catalogo": {
+            "chamadas": 50,
+            "ms": 21,
+            "bytes_enviados": 9031,
+            "bytes_recebidos": 1371,
+            "linhas_afetadas": 44
+          },
+          "leitura": {
+            "chamadas": 26,
+            "ms": 47,
+            "bytes_enviados": 265152,
+            "bytes_recebidos": 5905,
+            "linhas_afetadas": 27
+          },
+          "tamanho": {
+            "chamadas": 2,
+            "ms": 155,
+            "bytes_enviados": 116,
+            "bytes_recebidos": 46,
+            "linhas_afetadas": 2
+          },
+          "contagem": {
+            "chamadas": 46,
+            "ms": 178,
+            "bytes_enviados": 2720,
+            "bytes_recebidos": 481,
+            "linhas_afetadas": 46
+          },
+          "insercao": {
+            "chamadas": 34,
+            "ms": 1372,
+            "bytes_enviados": 22547112,
+            "bytes_recebidos": 0,
+            "linhas_afetadas": 79044
+          },
+          "conferencia_md5": {
+            "chamadas": 24,
+            "ms": 424,
+            "bytes_enviados": 267048,
+            "bytes_recebidos": 1354,
+            "linhas_afetadas": 24
+          },
+          "setval": {
+            "chamadas": 16,
+            "ms": 7,
+            "bytes_enviados": 1722,
+            "bytes_recebidos": 291,
+            "linhas_afetadas": 16
+          },
+          "alteracao": {
+            "chamadas": 2,
+            "ms": 3,
+            "bytes_enviados": 11288,
+            "bytes_recebidos": 274,
+            "linhas_afetadas": 18
+          },
+          "conferencia_marcas": {
+            "chamadas": 1,
+            "ms": 74,
+            "bytes_enviados": 1131,
+            "bytes_recebidos": 52,
+            "linhas_afetadas": 1
+          },
+          "refresh_indice": {
+            "chamadas": 1,
+            "ms": 6332,
+            "bytes_enviados": 43,
+            "bytes_recebidos": 35,
+            "linhas_afetadas": 1
+          }
+        }
+      },
+      "testes": {
+        "reconciliacao_completa": true,
+        "views_iguais": 7,
+        "views": 7,
+        "idempotencia_a_inserir": 0,
+        "idempotencia_a_alterar": 0
+      }
+    },
+    {
+      "rodada": 2,
+      "plano_ms": 1061,
+      "simulacao_ms": 702,
+      "execucao_ms": 9607,
+      "relatorio": [
+        {
+          "tabela": "fonte",
+          "antes": 4,
+          "inseridas": 2,
+          "depois": 6
+        },
+        {
+          "tabela": "lote",
+          "antes": 5,
+          "inseridas": 7,
+          "depois": 12
+        },
+        {
+          "tabela": "arquivo_original",
+          "antes": 5,
+          "inseridas": 7,
+          "depois": 12
+        },
+        {
+          "tabela": "licenca_do_lote",
+          "antes": 0,
+          "inseridas": 8,
+          "depois": 8
+        },
+        {
+          "tabela": "avaliacao_nacional_recebida",
+          "antes": 0,
+          "inseridas": 5034,
+          "depois": 5034
+        },
+        {
+          "tabela": "nome_recebido",
+          "antes": 168445,
+          "inseridas": 17601,
+          "depois": 186046
+        },
+        {
+          "tabela": "nome_popular_recebido",
+          "antes": 19017,
+          "inseridas": 3589,
+          "depois": 22606
+        },
+        {
+          "tabela": "regra_nome_popular",
+          "antes": 0,
+          "inseridas": 1,
+          "depois": 1
+        },
+        {
+          "tabela": "decisao_regra_nome_popular",
+          "antes": 0,
+          "inseridas": 1,
+          "depois": 1
+        },
+        {
+          "tabela": "tratamento_nome_popular",
+          "antes": 0,
+          "inseridas": 3,
+          "depois": 3
+        },
+        {
+          "tabela": "nome_popular_tratado",
+          "antes": 0,
+          "inseridas": 3,
+          "depois": 3
+        },
+        {
+          "tabela": "decisao_tratamento_nome_popular",
+          "antes": 0,
+          "inseridas": 3,
+          "depois": 3
+        },
+        {
+          "tabela": "especie",
+          "antes": 60154,
+          "inseridas": 10056,
+          "depois": 70210
+        },
+        {
+          "tabela": "nome_cientifico",
+          "antes": 168445,
+          "inseridas": 13874,
+          "depois": 182319
+        },
+        {
+          "tabela": "associacao_por_nome_cientifico",
+          "antes": 0,
+          "inseridas": 1890,
+          "depois": 1890
+        },
+        {
+          "tabela": "correspondencia_taxonomica",
+          "antes": 0,
+          "inseridas": 11900,
+          "depois": 11900
+        },
+        {
+          "tabela": "distribuicao_declarada",
+          "antes": 0,
+          "inseridas": 11207,
+          "depois": 11207
+        },
+        {
+          "tabela": "atualizacao_referencia",
+          "antes": 0,
+          "inseridas": 19,
+          "depois": 19
+        },
+        {
+          "tabela": "especie_substituida",
+          "antes": 0,
+          "inseridas": 6,
+          "depois": 6
+        },
+        {
+          "tabela": "nome_cientifico",
+          "operacao": "alteracao",
+          "antes": 182319,
+          "inseridas": 0,
+          "atualizadas": 16,
+          "depois": 182319
+        },
+        {
+          "tabela": "especie",
+          "operacao": "alteracao",
+          "antes": 70210,
+          "inseridas": 0,
+          "atualizadas": 2,
+          "depois": 70210
+        },
+        {
+          "tabela": "regra_divulgacao",
+          "antes": 0,
+          "inseridas": 2,
+          "depois": 2
+        },
+        {
+          "tabela": "lista_referencia",
+          "antes": 2,
+          "inseridas": 4,
+          "depois": 6
+        },
+        {
+          "tabela": "taxon_sensivel",
+          "antes": 143,
+          "inseridas": 3827,
+          "depois": 3970
+        },
+        {
+          "tabela": "(conferências finais)",
+          "operacao": "conferencia",
+          "antes": 0,
+          "inseridas": 0,
+          "depois": 0,
+          "marcas_nacionais": 3827,
+          "iucn_publica": false,
+          "tamanho_antes_bytes": 317175475,
+          "tamanho_depois_bytes": 404125363,
+          "limite_bytes": 450000000
+        }
+      ],
+      "plano": {
+        "transacao_escrita": null,
+        "transacoes": 53,
+        "transacoes_escrita": 0,
+        "duracao_transacao_escrita_ms": 0,
+        "chamadas": 318,
+        "ms_no_banco": 334,
+        "bytes_enviados": 276489,
+        "bytes_recebidos": 6252,
+        "consultas_origem": 32,
+        "ms_origem": 562,
+        "por_tipo": {
+          "preambulo": {
+            "chamadas": 265,
+            "ms": 19,
+            "bytes_enviados": 9434,
+            "bytes_recebidos": 0,
+            "linhas_afetadas": 0
+          },
+          "catalogo": {
+            "chamadas": 27,
+            "ms": 7,
+            "bytes_enviados": 1903,
+            "bytes_recebidos": 347,
+            "linhas_afetadas": 27
+          },
+          "leitura": {
+            "chamadas": 26,
+            "ms": 308,
+            "bytes_enviados": 265152,
+            "bytes_recebidos": 5905,
+            "linhas_afetadas": 27
+          }
+        }
+      },
+      "simulacao": {
+        "transacao_escrita": null,
+        "transacoes": 53,
+        "transacoes_escrita": 0,
+        "duracao_transacao_escrita_ms": 0,
+        "chamadas": 318,
+        "ms_no_banco": 68,
+        "bytes_enviados": 276489,
+        "bytes_recebidos": 6252,
+        "consultas_origem": 32,
+        "ms_origem": 546,
+        "por_tipo": {
+          "preambulo": {
+            "chamadas": 265,
+            "ms": 17,
+            "bytes_enviados": 9434,
+            "bytes_recebidos": 0,
+            "linhas_afetadas": 0
+          },
+          "catalogo": {
+            "chamadas": 27,
+            "ms": 3,
+            "bytes_enviados": 1903,
+            "bytes_recebidos": 347,
+            "linhas_afetadas": 27
+          },
+          "leitura": {
+            "chamadas": 26,
+            "ms": 49,
+            "bytes_enviados": 265152,
+            "bytes_recebidos": 5905,
+            "linhas_afetadas": 27
+          }
+        }
+      },
+      "execucao": {
+        "transacao_escrita": {
+          "duracao_ms": 8914,
+          "chamadas": 154,
+          "ms_no_banco": 8495,
+          "consultas_origem": 24,
+          "ms_origem": 380,
+          "ms_cliente": 40,
+          "bytes_enviados": 22838486,
+          "bytes_recebidos": 3557,
+          "por_tipo": {
+            "preambulo": {
+              "chamadas": 5,
+              "ms": 0,
+              "bytes_enviados": 178,
+              "bytes_recebidos": 0,
+              "linhas_afetadas": 0
+            },
+            "tamanho": {
+              "chamadas": 2,
+              "ms": 138,
+              "bytes_enviados": 116,
+              "bytes_recebidos": 46,
+              "linhas_afetadas": 2
+            },
+            "contagem": {
+              "chamadas": 46,
+              "ms": 279,
+              "bytes_enviados": 2720,
+              "bytes_recebidos": 481,
+              "linhas_afetadas": 46
+            },
+            "insercao": {
+              "chamadas": 34,
+              "ms": 1287,
+              "bytes_enviados": 22547112,
+              "bytes_recebidos": 0,
+              "linhas_afetadas": 79044
+            },
+            "catalogo": {
+              "chamadas": 23,
+              "ms": 18,
+              "bytes_enviados": 7128,
+              "bytes_recebidos": 1024,
+              "linhas_afetadas": 17
+            },
+            "conferencia_md5": {
+              "chamadas": 24,
+              "ms": 428,
+              "bytes_enviados": 267048,
+              "bytes_recebidos": 1354,
+              "linhas_afetadas": 24
+            },
+            "setval": {
+              "chamadas": 16,
+              "ms": 7,
+              "bytes_enviados": 1722,
+              "bytes_recebidos": 291,
+              "linhas_afetadas": 16
+            },
+            "alteracao": {
+              "chamadas": 2,
+              "ms": 4,
+              "bytes_enviados": 11288,
+              "bytes_recebidos": 274,
+              "linhas_afetadas": 18
+            },
+            "conferencia_marcas": {
+              "chamadas": 1,
+              "ms": 73,
+              "bytes_enviados": 1131,
+              "bytes_recebidos": 52,
+              "linhas_afetadas": 1
+            },
+            "refresh_indice": {
+              "chamadas": 1,
+              "ms": 6262,
+              "bytes_enviados": 43,
+              "bytes_recebidos": 35,
+              "linhas_afetadas": 1
+            }
+          }
+        },
+        "transacoes": 54,
+        "transacoes_escrita": 1,
+        "duracao_transacao_escrita_ms": 8914,
+        "chamadas": 472,
+        "ms_no_banco": 8561,
+        "bytes_enviados": 23114975,
+        "bytes_recebidos": 9809,
+        "consultas_origem": 56,
+        "ms_origem": 922,
+        "por_tipo": {
+          "preambulo": {
+            "chamadas": 270,
+            "ms": 16,
+            "bytes_enviados": 9612,
+            "bytes_recebidos": 0,
+            "linhas_afetadas": 0
+          },
+          "catalogo": {
+            "chamadas": 50,
+            "ms": 21,
+            "bytes_enviados": 9031,
+            "bytes_recebidos": 1371,
+            "linhas_afetadas": 44
+          },
+          "leitura": {
+            "chamadas": 26,
+            "ms": 46,
+            "bytes_enviados": 265152,
+            "bytes_recebidos": 5905,
+            "linhas_afetadas": 27
+          },
+          "tamanho": {
+            "chamadas": 2,
+            "ms": 138,
+            "bytes_enviados": 116,
+            "bytes_recebidos": 46,
+            "linhas_afetadas": 2
+          },
+          "contagem": {
+            "chamadas": 46,
+            "ms": 279,
+            "bytes_enviados": 2720,
+            "bytes_recebidos": 481,
+            "linhas_afetadas": 46
+          },
+          "insercao": {
+            "chamadas": 34,
+            "ms": 1287,
+            "bytes_enviados": 22547112,
+            "bytes_recebidos": 0,
+            "linhas_afetadas": 79044
+          },
+          "conferencia_md5": {
+            "chamadas": 24,
+            "ms": 428,
+            "bytes_enviados": 267048,
+            "bytes_recebidos": 1354,
+            "linhas_afetadas": 24
+          },
+          "setval": {
+            "chamadas": 16,
+            "ms": 7,
+            "bytes_enviados": 1722,
+            "bytes_recebidos": 291,
+            "linhas_afetadas": 16
+          },
+          "alteracao": {
+            "chamadas": 2,
+            "ms": 4,
+            "bytes_enviados": 11288,
+            "bytes_recebidos": 274,
+            "linhas_afetadas": 18
+          },
+          "conferencia_marcas": {
+            "chamadas": 1,
+            "ms": 73,
+            "bytes_enviados": 1131,
+            "bytes_recebidos": 52,
+            "linhas_afetadas": 1
+          },
+          "refresh_indice": {
+            "chamadas": 1,
+            "ms": 6262,
+            "bytes_enviados": 43,
+            "bytes_recebidos": 35,
+            "linhas_afetadas": 1
+          }
+        }
+      },
+      "testes": {
+        "reconciliacao_completa": true,
+        "views_iguais": 7,
+        "views": 7,
+        "idempotencia_a_inserir": 0,
+        "idempotencia_a_alterar": 0
+      }
+    },
+    {
+      "rodada": 3,
+      "plano_ms": 1005,
+      "simulacao_ms": 707,
+      "execucao_ms": 9814,
+      "relatorio": [
+        {
+          "tabela": "fonte",
+          "antes": 4,
+          "inseridas": 2,
+          "depois": 6
+        },
+        {
+          "tabela": "lote",
+          "antes": 5,
+          "inseridas": 7,
+          "depois": 12
+        },
+        {
+          "tabela": "arquivo_original",
+          "antes": 5,
+          "inseridas": 7,
+          "depois": 12
+        },
+        {
+          "tabela": "licenca_do_lote",
+          "antes": 0,
+          "inseridas": 8,
+          "depois": 8
+        },
+        {
+          "tabela": "avaliacao_nacional_recebida",
+          "antes": 0,
+          "inseridas": 5034,
+          "depois": 5034
+        },
+        {
+          "tabela": "nome_recebido",
+          "antes": 168445,
+          "inseridas": 17601,
+          "depois": 186046
+        },
+        {
+          "tabela": "nome_popular_recebido",
+          "antes": 19017,
+          "inseridas": 3589,
+          "depois": 22606
+        },
+        {
+          "tabela": "regra_nome_popular",
+          "antes": 0,
+          "inseridas": 1,
+          "depois": 1
+        },
+        {
+          "tabela": "decisao_regra_nome_popular",
+          "antes": 0,
+          "inseridas": 1,
+          "depois": 1
+        },
+        {
+          "tabela": "tratamento_nome_popular",
+          "antes": 0,
+          "inseridas": 3,
+          "depois": 3
+        },
+        {
+          "tabela": "nome_popular_tratado",
+          "antes": 0,
+          "inseridas": 3,
+          "depois": 3
+        },
+        {
+          "tabela": "decisao_tratamento_nome_popular",
+          "antes": 0,
+          "inseridas": 3,
+          "depois": 3
+        },
+        {
+          "tabela": "especie",
+          "antes": 60154,
+          "inseridas": 10056,
+          "depois": 70210
+        },
+        {
+          "tabela": "nome_cientifico",
+          "antes": 168445,
+          "inseridas": 13874,
+          "depois": 182319
+        },
+        {
+          "tabela": "associacao_por_nome_cientifico",
+          "antes": 0,
+          "inseridas": 1890,
+          "depois": 1890
+        },
+        {
+          "tabela": "correspondencia_taxonomica",
+          "antes": 0,
+          "inseridas": 11900,
+          "depois": 11900
+        },
+        {
+          "tabela": "distribuicao_declarada",
+          "antes": 0,
+          "inseridas": 11207,
+          "depois": 11207
+        },
+        {
+          "tabela": "atualizacao_referencia",
+          "antes": 0,
+          "inseridas": 19,
+          "depois": 19
+        },
+        {
+          "tabela": "especie_substituida",
+          "antes": 0,
+          "inseridas": 6,
+          "depois": 6
+        },
+        {
+          "tabela": "nome_cientifico",
+          "operacao": "alteracao",
+          "antes": 182319,
+          "inseridas": 0,
+          "atualizadas": 16,
+          "depois": 182319
+        },
+        {
+          "tabela": "especie",
+          "operacao": "alteracao",
+          "antes": 70210,
+          "inseridas": 0,
+          "atualizadas": 2,
+          "depois": 70210
+        },
+        {
+          "tabela": "regra_divulgacao",
+          "antes": 0,
+          "inseridas": 2,
+          "depois": 2
+        },
+        {
+          "tabela": "lista_referencia",
+          "antes": 2,
+          "inseridas": 4,
+          "depois": 6
+        },
+        {
+          "tabela": "taxon_sensivel",
+          "antes": 143,
+          "inseridas": 3827,
+          "depois": 3970
+        },
+        {
+          "tabela": "(conferências finais)",
+          "operacao": "conferencia",
+          "antes": 0,
+          "inseridas": 0,
+          "depois": 0,
+          "marcas_nacionais": 3827,
+          "iucn_publica": false,
+          "tamanho_antes_bytes": 317175475,
+          "tamanho_depois_bytes": 404125363,
+          "limite_bytes": 450000000
+        }
+      ],
+      "plano": {
+        "transacao_escrita": null,
+        "transacoes": 53,
+        "transacoes_escrita": 0,
+        "duracao_transacao_escrita_ms": 0,
+        "chamadas": 318,
+        "ms_no_banco": 297,
+        "bytes_enviados": 276489,
+        "bytes_recebidos": 6252,
+        "consultas_origem": 32,
+        "ms_origem": 562,
+        "por_tipo": {
+          "preambulo": {
+            "chamadas": 265,
+            "ms": 17,
+            "bytes_enviados": 9434,
+            "bytes_recebidos": 0,
+            "linhas_afetadas": 0
+          },
+          "catalogo": {
+            "chamadas": 27,
+            "ms": 4,
+            "bytes_enviados": 1903,
+            "bytes_recebidos": 347,
+            "linhas_afetadas": 27
+          },
+          "leitura": {
+            "chamadas": 26,
+            "ms": 276,
+            "bytes_enviados": 265152,
+            "bytes_recebidos": 5905,
+            "linhas_afetadas": 27
+          }
+        }
+      },
+      "simulacao": {
+        "transacao_escrita": null,
+        "transacoes": 53,
+        "transacoes_escrita": 0,
+        "duracao_transacao_escrita_ms": 0,
+        "chamadas": 318,
+        "ms_no_banco": 67,
+        "bytes_enviados": 276489,
+        "bytes_recebidos": 6252,
+        "consultas_origem": 32,
+        "ms_origem": 548,
+        "por_tipo": {
+          "preambulo": {
+            "chamadas": 265,
+            "ms": 16,
+            "bytes_enviados": 9434,
+            "bytes_recebidos": 0,
+            "linhas_afetadas": 0
+          },
+          "catalogo": {
+            "chamadas": 27,
+            "ms": 3,
+            "bytes_enviados": 1903,
+            "bytes_recebidos": 347,
+            "linhas_afetadas": 27
+          },
+          "leitura": {
+            "chamadas": 26,
+            "ms": 48,
+            "bytes_enviados": 265152,
+            "bytes_recebidos": 5905,
+            "linhas_afetadas": 27
+          }
+        }
+      },
+      "execucao": {
+        "transacao_escrita": {
+          "duracao_ms": 9101,
+          "chamadas": 154,
+          "ms_no_banco": 8671,
+          "consultas_origem": 24,
+          "ms_origem": 387,
+          "ms_cliente": 42,
+          "bytes_enviados": 22838486,
+          "bytes_recebidos": 3557,
+          "por_tipo": {
+            "preambulo": {
+              "chamadas": 5,
+              "ms": 0,
+              "bytes_enviados": 178,
+              "bytes_recebidos": 0,
+              "linhas_afetadas": 0
+            },
+            "tamanho": {
+              "chamadas": 2,
+              "ms": 238,
+              "bytes_enviados": 116,
+              "bytes_recebidos": 46,
+              "linhas_afetadas": 2
+            },
+            "contagem": {
+              "chamadas": 46,
+              "ms": 375,
+              "bytes_enviados": 2720,
+              "bytes_recebidos": 481,
+              "linhas_afetadas": 46
+            },
+            "insercao": {
+              "chamadas": 34,
+              "ms": 1259,
+              "bytes_enviados": 22547112,
+              "bytes_recebidos": 0,
+              "linhas_afetadas": 79044
+            },
+            "catalogo": {
+              "chamadas": 23,
+              "ms": 17,
+              "bytes_enviados": 7128,
+              "bytes_recebidos": 1024,
+              "linhas_afetadas": 17
+            },
+            "conferencia_md5": {
+              "chamadas": 24,
+              "ms": 431,
+              "bytes_enviados": 267048,
+              "bytes_recebidos": 1354,
+              "linhas_afetadas": 24
+            },
+            "setval": {
+              "chamadas": 16,
+              "ms": 7,
+              "bytes_enviados": 1722,
+              "bytes_recebidos": 291,
+              "linhas_afetadas": 16
+            },
+            "alteracao": {
+              "chamadas": 2,
+              "ms": 3,
+              "bytes_enviados": 11288,
+              "bytes_recebidos": 274,
+              "linhas_afetadas": 18
+            },
+            "conferencia_marcas": {
+              "chamadas": 1,
+              "ms": 73,
+              "bytes_enviados": 1131,
+              "bytes_recebidos": 52,
+              "linhas_afetadas": 1
+            },
+            "refresh_indice": {
+              "chamadas": 1,
+              "ms": 6268,
+              "bytes_enviados": 43,
+              "bytes_recebidos": 35,
+              "linhas_afetadas": 1
+            }
+          }
+        },
+        "transacoes": 54,
+        "transacoes_escrita": 1,
+        "duracao_transacao_escrita_ms": 9101,
+        "chamadas": 472,
+        "ms_no_banco": 8739,
+        "bytes_enviados": 23114975,
+        "bytes_recebidos": 9809,
+        "consultas_origem": 56,
+        "ms_origem": 938,
+        "por_tipo": {
+          "preambulo": {
+            "chamadas": 270,
+            "ms": 16,
+            "bytes_enviados": 9612,
+            "bytes_recebidos": 0,
+            "linhas_afetadas": 0
+          },
+          "catalogo": {
+            "chamadas": 50,
+            "ms": 20,
+            "bytes_enviados": 9031,
+            "bytes_recebidos": 1371,
+            "linhas_afetadas": 44
+          },
+          "leitura": {
+            "chamadas": 26,
+            "ms": 49,
+            "bytes_enviados": 265152,
+            "bytes_recebidos": 5905,
+            "linhas_afetadas": 27
+          },
+          "tamanho": {
+            "chamadas": 2,
+            "ms": 238,
+            "bytes_enviados": 116,
+            "bytes_recebidos": 46,
+            "linhas_afetadas": 2
+          },
+          "contagem": {
+            "chamadas": 46,
+            "ms": 375,
+            "bytes_enviados": 2720,
+            "bytes_recebidos": 481,
+            "linhas_afetadas": 46
+          },
+          "insercao": {
+            "chamadas": 34,
+            "ms": 1259,
+            "bytes_enviados": 22547112,
+            "bytes_recebidos": 0,
+            "linhas_afetadas": 79044
+          },
+          "conferencia_md5": {
+            "chamadas": 24,
+            "ms": 431,
+            "bytes_enviados": 267048,
+            "bytes_recebidos": 1354,
+            "linhas_afetadas": 24
+          },
+          "setval": {
+            "chamadas": 16,
+            "ms": 7,
+            "bytes_enviados": 1722,
+            "bytes_recebidos": 291,
+            "linhas_afetadas": 16
+          },
+          "alteracao": {
+            "chamadas": 2,
+            "ms": 3,
+            "bytes_enviados": 11288,
+            "bytes_recebidos": 274,
+            "linhas_afetadas": 18
+          },
+          "conferencia_marcas": {
+            "chamadas": 1,
+            "ms": 73,
+            "bytes_enviados": 1131,
+            "bytes_recebidos": 52,
+            "linhas_afetadas": 1
+          },
+          "refresh_indice": {
+            "chamadas": 1,
+            "ms": 6268,
+            "bytes_enviados": 43,
+            "bytes_recebidos": 35,
+            "linhas_afetadas": 1
+          }
+        }
+      },
+      "testes": {
+        "reconciliacao_completa": true,
+        "views_iguais": 7,
+        "views": 7,
+        "idempotencia_a_inserir": 0,
+        "idempotencia_a_alterar": 0
+      }
+    }
+  ],
+  "destino_antes": {
+    "bytes": "317175475",
+    "migracoes": 19
+  },
+  "volume": {
+    "tabelas": [
+      {
+        "tabela": "fonte",
+        "linhas_na_origem": 3,
+        "inserir": 2,
+        "blocos": 1,
+        "bytes_json": 1509,
+        "maior_bloco_bytes": 1509,
+        "bytes_por_linha": 755,
+        "serializacao_ms_mediana": 0
+      },
+      {
+        "tabela": "lote",
+        "linhas_na_origem": 7,
+        "inserir": 7,
+        "blocos": 1,
+        "bytes_json": 10021,
+        "maior_bloco_bytes": 10021,
+        "bytes_por_linha": 1432,
+        "serializacao_ms_mediana": 0
+      },
+      {
+        "tabela": "arquivo_original",
+        "linhas_na_origem": 7,
+        "inserir": 7,
+        "blocos": 1,
+        "bytes_json": 2398,
+        "maior_bloco_bytes": 2398,
+        "bytes_por_linha": 343,
+        "serializacao_ms_mediana": 0,
+        "por_lote": {
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        }
+      },
+      {
+        "tabela": "licenca_do_lote",
+        "linhas_na_origem": 8,
+        "inserir": 8,
+        "blocos": 1,
+        "bytes_json": 3837,
+        "maior_bloco_bytes": 3837,
+        "bytes_por_linha": 480,
+        "serializacao_ms_mediana": 0,
+        "por_lote": {
+          "2": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1,
+          "11": 1,
+          "12": 1
+        }
+      },
+      {
+        "tabela": "avaliacao_nacional_recebida",
+        "linhas_na_origem": 5034,
+        "inserir": 5034,
+        "blocos": 2,
+        "bytes_json": 2133333,
+        "maior_bloco_bytes": 2120570,
+        "bytes_por_linha": 424,
+        "serializacao_ms_mediana": 1.2,
+        "por_lote": {
+          "6": 490,
+          "7": 790,
+          "8": 3730,
+          "9": 24
+        }
+      },
+      {
+        "tabela": "nome_recebido",
+        "linhas_na_origem": 17601,
+        "inserir": 17601,
+        "blocos": 4,
+        "bytes_json": 8299584,
+        "maior_bloco_bytes": 2373684,
+        "bytes_por_linha": 472,
+        "serializacao_ms_mediana": 9.8,
+        "por_lote": {
+          "10": 3711,
+          "11": 13434,
+          "12": 456
+        }
+      },
+      {
+        "tabela": "nome_popular_recebido",
+        "linhas_na_origem": 3589,
+        "inserir": 3589,
+        "blocos": 1,
+        "bytes_json": 498810,
+        "maior_bloco_bytes": 498810,
+        "bytes_por_linha": 139,
+        "serializacao_ms_mediana": 0.6,
+        "por_lote": {
+          "10": 3563,
+          "12": 26
+        }
+      },
+      {
+        "tabela": "regra_nome_popular",
+        "linhas_na_origem": 1,
+        "inserir": 1,
+        "blocos": 1,
+        "bytes_json": 487,
+        "maior_bloco_bytes": 487,
+        "bytes_por_linha": 487,
+        "serializacao_ms_mediana": 0
+      },
+      {
+        "tabela": "decisao_regra_nome_popular",
+        "linhas_na_origem": 1,
+        "inserir": 1,
+        "blocos": 1,
+        "bytes_json": 621,
+        "maior_bloco_bytes": 621,
+        "bytes_por_linha": 621,
+        "serializacao_ms_mediana": 0
+      },
+      {
+        "tabela": "tratamento_nome_popular",
+        "linhas_na_origem": 3,
+        "inserir": 3,
+        "blocos": 1,
+        "bytes_json": 3058,
+        "maior_bloco_bytes": 3058,
+        "bytes_por_linha": 1019,
+        "serializacao_ms_mediana": 0
+      },
+      {
+        "tabela": "nome_popular_tratado",
+        "linhas_na_origem": 3,
+        "inserir": 3,
+        "blocos": 1,
+        "bytes_json": 446,
+        "maior_bloco_bytes": 446,
+        "bytes_por_linha": 149,
+        "serializacao_ms_mediana": 0
+      },
+      {
+        "tabela": "decisao_tratamento_nome_popular",
+        "linhas_na_origem": 3,
+        "inserir": 3,
+        "blocos": 1,
+        "bytes_json": 893,
+        "maior_bloco_bytes": 893,
+        "bytes_por_linha": 298,
+        "serializacao_ms_mediana": 0
+      },
+      {
+        "tabela": "especie",
+        "linhas_na_origem": 10056,
+        "inserir": 10056,
+        "blocos": 3,
+        "bytes_json": 2012019,
+        "maior_bloco_bytes": 1007048,
+        "bytes_por_linha": 200,
+        "serializacao_ms_mediana": 1.9,
+        "por_lote": {
+          "11": 10010,
+          "12": 46
+        }
+      },
+      {
+        "tabela": "nome_cientifico",
+        "linhas_na_origem": 13874,
+        "inserir": 13874,
+        "blocos": 3,
+        "bytes_json": 4111222,
+        "maior_bloco_bytes": 1497347,
+        "bytes_por_linha": 296,
+        "serializacao_ms_mediana": 5.6,
+        "por_lote": {
+          "11": 13434,
+          "12": 440
+        }
+      },
+      {
+        "tabela": "associacao_por_nome_cientifico",
+        "linhas_na_origem": 1890,
+        "inserir": 1890,
+        "blocos": 1,
+        "bytes_json": 650010,
+        "maior_bloco_bytes": 650010,
+        "bytes_por_linha": 344,
+        "serializacao_ms_mediana": 0.8,
+        "por_lote": {
+          "10": 1890
+        }
+      },
+      {
+        "tabela": "correspondencia_taxonomica",
+        "linhas_na_origem": 11900,
+        "inserir": 11900,
+        "blocos": 3,
+        "bytes_json": 3657145,
+        "maior_bloco_bytes": 1678544,
+        "bytes_por_linha": 307,
+        "serializacao_ms_mediana": 5
+      },
+      {
+        "tabela": "distribuicao_declarada",
+        "linhas_na_origem": 11207,
+        "inserir": 11207,
+        "blocos": 3,
+        "bytes_json": 944463,
+        "maior_bloco_bytes": 421907,
+        "bytes_por_linha": 84,
+        "serializacao_ms_mediana": 0.6,
+        "por_lote": {
+          "11": 11207
+        }
+      },
+      {
+        "tabela": "atualizacao_referencia",
+        "linhas_na_origem": 19,
+        "inserir": 19,
+        "blocos": 1,
+        "bytes_json": 15322,
+        "maior_bloco_bytes": 15322,
+        "bytes_por_linha": 806,
+        "serializacao_ms_mediana": 0,
+        "por_lote": {
+          "12": 19
+        }
+      },
+      {
+        "tabela": "especie_substituida",
+        "linhas_na_origem": 6,
+        "inserir": 6,
+        "blocos": 1,
+        "bytes_json": 837,
+        "maior_bloco_bytes": 837,
+        "bytes_por_linha": 140,
+        "serializacao_ms_mediana": 0,
+        "por_lote": {
+          "12": 6
+        }
+      },
+      {
+        "tabela": "regra_divulgacao",
+        "linhas_na_origem": 2,
+        "inserir": 2,
+        "blocos": 1,
+        "bytes_json": 1159,
+        "maior_bloco_bytes": 1159,
+        "bytes_por_linha": 580,
+        "serializacao_ms_mediana": 0
+      },
+      {
+        "tabela": "lista_referencia",
+        "linhas_na_origem": 4,
+        "inserir": 4,
+        "blocos": 1,
+        "bytes_json": 955,
+        "maior_bloco_bytes": 955,
+        "bytes_por_linha": 239,
+        "serializacao_ms_mediana": 0,
+        "por_lote": {
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        }
+      },
+      {
+        "tabela": "taxon_sensivel",
+        "linhas_na_origem": 3827,
+        "inserir": 3827,
+        "blocos": 1,
+        "bytes_json": 193543,
+        "maior_bloco_bytes": 193543,
+        "bytes_por_linha": 51,
+        "serializacao_ms_mediana": 0.1
+      }
+    ],
+    "alteracoes": [
+      {
+        "tabela": "nome_cientifico",
+        "alvos": 16,
+        "alterar": 16,
+        "bytes_json": 9530
+      },
+      {
+        "tabela": "especie",
+        "alvos": 2,
+        "alterar": 2,
+        "bytes_json": 834
+      }
+    ],
+    "recorte": {
+      "lote": 10,
+      "recorte": "ligados",
+      "taxons": 15324
+    },
+    "fora_do_escopo": []
+  },
+  "terminado_em": "2026-12-11T18:36:24.061Z"
+}

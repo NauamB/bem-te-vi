@@ -20,7 +20,7 @@ export default function NaoEncontrado() {
         href="/"
         className="mt-8 inline-flex min-h-11 w-fit items-center rounded-full bg-laranja-500 px-5 text-sm font-semibold text-verde-950 transition-colors hover:bg-laranja-400"
       >
-        Voltar à apresentação
+        Voltar à exploração
       </Link>
     </main>
   );

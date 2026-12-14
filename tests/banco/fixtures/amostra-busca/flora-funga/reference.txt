@@ -1,0 +1,38 @@
+id	identifier	bibliographicCitation	title	creator	date	type
+343		Nat. Pflanzenfam. [Engler & Prantl],III. 4: 174,1896	Nat. Pflanzenfam. [Engler & Prantl]		1896	
+6688		Fl. bras. merid.,1: 322,1828	Fl. bras. merid.	Cambessèdes, Jacques	1828	original description
+6917		Bradea,9(16): 99-123,2003	Bradea	Marquete, N.F. da S. et al.	2003	
+6920		Arq. Bot. Estado São Paulo,3(4): 199-203,1958	Arq. Bot. Estado São Paulo	Pickel, B.J.	1958	original description
+8360		Labiat. Gen. Spec.,: 427,1834	Labiat. Gen. Spec.	Bentham, G.	1834	
+16721		Syn. Pl.,2: 84,1806	Syn. Pl.	Persoon, C.H.	1806	
+21701		Bradea,11(1):1-6.,2005	Bradea	Profice, S.R.	2005	
+21701		Proc. Biol. Soc. Washington,99(1):162-3.,1986	Proc. Biol. Soc. Washington	Wasshausen, D.C.	1986	
+22409		J. Arnold Arbor.,20: 297,1939	J. Arnold Arbor.	A.C.Smith	1939	original description
+86838		Contr. U.S. Natl. Herb.,39: 1-128,2000	Contr. U.S. Natl. Herb.	Judziewicz, E.J. et al.	2000	
+92728		Biodiversidade, conservação e uso sustentável da flora do Brasil.,209-216,2002	Biodiversidade, conservação e uso sustentável da flora do Brasil.	Cavalcanti, L.H.	2002	
+92728		Biodiversidade, conservação e uso sustentável da flora do Brasil.,217-220,2002	Biodiversidade, conservação e uso sustentável da flora do Brasil.	Maimoni-Rodella, R.C.S.	2002	
+92784		Acta botanica,23: 313-322,2009	Acta botanica	Costa, A.A.A. et al.	2009	
+95358		Biodiversidade, conservação e uso sustentável da flora do Brasil.,209-216,2002	Biodiversidade, conservação e uso sustentável da flora do Brasil.	Cavalcanti, L.H.	2002	
+95358		Biodiversidade, conservação e uso sustentável da flora do Brasil.,217-220,2002	Biodiversidade, conservação e uso sustentável da flora do Brasil.	Maimoni-Rodella, R.C.S.	2002	
+95358		Biodiversidade, conservação e uso sustentável da flora do Brasil.,221-223,2002	Biodiversidade, conservação e uso sustentável da flora do Brasil.	Putzke, J.	2002	
+114085		Loefgrenia,50: 2,1970	Loefgrenia	Mattos, J.R.	1970	original description
+114086		Loefgrenia,50: 2,1970	Loefgrenia	Mattos, J.R.	1970	original description
+114285		Arq. Bot. Estado Sao Paulo,3: 33,1952	Arq. Bot. Estado Sao Paulo		1952	original description
+114290		Publ. Field Mus. Nat. Hist., Bot. Ser.,11: 176,1936	Publ. Field Mus. Nat. Hist., Bot. Ser.		1936	original description
+343	P12P2N0039	Fl. bras.,vol.12,pt.2,p.39,	Fl. bras.			
+123098		Flora Neotropica,107: 275-277,2010	Flora Neotropica	Stace, C.A. & Alwan, A.-R.	2010	
+6871		Nov. Stirp. Bras. Dec.,4: 39,1842	Nov. Stirp. Bras. Dec.	Casaretto, G.	1842	
+6777		Novon,9(2): 222-223,1999	Novon	Lombardi, J.A. & Temponi, L.G.	1999	original description
+6917		Nova Genera et Species Plantarum,1(1):42,1824	Nova Genera et Species Plantarum	C.P.F. von Martius	1824	original description
+16719		Flora Brasilensis,12: 352,1886	Flora Brasilensis	Wittmack, L.	1886	original description
+86838		Novon,12: 64-76,2002	Novon	Londoño & Clark	2002	
+611638		Loefgrenia,21: 1,1967	Loefgrenia	N. F. Mattos	1967	
+611638		Rodriguésia,68: 1550,2017	Rodriguésia	Ribeiro et al.	2017	
+611638		Botanical Journal of the Linnean Society,184: 320,2017	Botanical Journal of the Linnean Society	Maurin et al.	2017	original description
+611641		Ann. Mag. Nat. Hist.,12, 6: 400,1953	Ann. Mag. Nat. Hist.	Exell, A.W.	1953	
+611641		Botanical Journal of the Linnean Society,184: 320,2017	Botanical Journal of the Linnean Society	Maurin et al.	2017	original description
+611882		Arch. Jard. Bot. Rio de Janeiro,4: 150,1925	Arch. Jard. Bot. Rio de Janeiro	Ducke	1925	
+611882		Botanical Journal of the Linnean Society,184: 321,2017	Botanical Journal of the Linnean Society	Maurin et al.	2017	original description
+623952		Phytotaxa,568 (2): 213–220,2022	Phytotaxa	Santos, A.C.B.; Queiroz, L.P.; Paula, A.P.O. & Carvalho, R.	2022	original description
+624126		Phytotaxa,576 (3): 289–296,2022	Phytotaxa	Santos, A.C.B.; Vaz, A.M.S.F.; Silva, M.A.P.; Paula, A.P.O.; Feitoza, L.L. & Carvalho, R.	2022	original description
+633784		Acta bot. bras.,23/313-322,2009	Acta bot. bras.	Costa, A.A.A. et al.	2009	

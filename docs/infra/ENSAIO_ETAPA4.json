@@ -1,0 +1,1639 @@
+{
+  "iniciado_em": "2026-12-09T17:43:20.616Z",
+  "servidor": "PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit",
+  "recorte_lote10_do_ensaio": "ligados",
+  "etapas": {
+    "0a origem no estado do Supabase (cópia: regra v1 e lote 12 revertidos)": {
+      "ok": true,
+      "segundos": 14.9,
+      "regra": {
+        "sensiveis": 3827,
+        "listas": 4,
+        "regras": 2
+      },
+      "lote12": {
+        "restaurados": 19,
+        "especies_substituidas": 6,
+        "registros": 19,
+        "nomes_cientificos": 440,
+        "especies": 46,
+        "nomes_populares": 26,
+        "nomes_recebidos": 456,
+        "arquivos": 1,
+        "licencas": 1,
+        "lote": 1
+      }
+    },
+    "0b banco como o Supabase (1–8, lotes 1–5 aprovados)": {
+      "ok": true,
+      "segundos": 20.5,
+      "referencias": {
+        "fonte": 2,
+        "lote": 2,
+        "arquivo_original": 3,
+        "uf": 1,
+        "municipio": 142,
+        "nome_recebido": 166251,
+        "especie": 57960,
+        "nome_cientifico": 166251,
+        "nome_popular_recebido": 19017,
+        "distribuicao_recebida": 8184,
+        "perfil_recebido": 52327
+      },
+      "ocorrencias": [
+        {
+          "download": "0010860-261110092616502",
+          "conjuntos": 81,
+          "publico": 27495
+        },
+        {
+          "download": "0010861-261110092616502",
+          "conjuntos": 43,
+          "publico": 10464
+        }
+      ],
+      "contagens": {
+        "ocorrencias_publicas": 37959,
+        "so_municipio": 252,
+        "especies": 60154,
+        "lotes": 5,
+        "marcas_sensiveis": 143,
+        "nomes_populares_publicos": 18232
+      },
+      "tamanho_mb": 246.1
+    },
+    "1 backup do estado 1–8 (roteiro)": {
+      "ok": true,
+      "segundos": 66.7,
+      "tabelas": 19,
+      "linhas": 590990,
+      "migracoes": 8,
+      "sha256_manifesto": "160c3ac6fd695b4cbc1ce7ef7f1ff113062514e1541f67f8fedc7bdde5400851",
+      "disponibilidade": {
+        "busca": {
+          "consultas": 320,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 2,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 321,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 17,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 246.3,
+      "tamanho_fim_mb": 246
+    },
+    "2 conferência do backup (PGlite isolado)": {
+      "ok": true,
+      "segundos": 25.7,
+      "tabelas": 19,
+      "linhas": 590990,
+      "chaves_estrangeiras": 28,
+      "problemas": [],
+      "disponibilidade": {
+        "busca": {
+          "consultas": 8,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 3,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 8,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 1,
+          "maior_ms": 3425,
+          "maior_janela_ruim_ms": 3425
+        }
+      },
+      "tamanho_max_mb": 246,
+      "tamanho_fim_mb": 246
+    },
+    "3 migrações 9–14 (6 transações)": {
+      "ok": true,
+      "segundos": 15.1,
+      "transacoes": 6,
+      "feitos": [
+        [
+          "20261118180000_leitura_sem_schema_extensions.sql"
+        ],
+        [
+          "20261130120000_indice_de_busca_por_palavras.sql"
+        ],
+        [
+          "20261130130000_regras_de_nome_popular.sql"
+        ],
+        [
+          "20261130140000_proveniencia_do_nome_popular.sql"
+        ],
+        [
+          "20261201120000_tratamento_de_nome_popular.sql"
+        ],
+        [
+          "20261201130000_nome_popular_efetivo.sql"
+        ]
+      ],
+      "inicio": 1796838330535,
+      "fim": 1796838344901,
+      "tamanho_mb": 302.2,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 19,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 2,
+          "maior_ms": 5576,
+          "maior_janela_ruim_ms": 11211
+        },
+        "nome_popular": {
+          "consultas": 19,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 4,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 344.2,
+      "tamanho_fim_mb": 302.2,
+      "transicoes": [
+        {
+          "t": 1796838330808,
+          "migracoes": 9
+        },
+        {
+          "t": 1796838333744,
+          "migracoes": 11
+        },
+        {
+          "t": 1796838339248,
+          "migracoes": 13
+        },
+        {
+          "t": 1796838345377,
+          "migracoes": 14
+        }
+      ]
+    },
+    "3a rotas com 1–14 (busca 200; perfil 500 esperado)": {
+      "ok": true,
+      "segundos": 1.9,
+      "rotas": {
+        "busca onça-pintada": {
+          "status": 200,
+          "ms": 141,
+          "total": 0
+        },
+        "busca hoplias": {
+          "status": 200,
+          "ms": 81,
+          "primeiro": "Hoplias aimara"
+        },
+        "perfil hoplias": {
+          "status": 500,
+          "ms": 12,
+          "erro": "Erro interno ao consultar os dados."
+        },
+        "ocorrências hoplias": {
+          "status": 200,
+          "ms": 11,
+          "registros": 50,
+          "com_celula": 50
+        },
+        "assistente hoplias": {
+          "status": 500,
+          "ms": 11,
+          "erro": "Erro interno do Assistente."
+        },
+        "células": {
+          "status": 200,
+          "ms": 330
+        },
+        "municípios": {
+          "status": 200,
+          "ms": 274
+        },
+        "malha": {
+          "status": 200,
+          "ms": 613
+        },
+        "indicadores": {
+          "status": 200,
+          "ms": 420
+        },
+        "fontes": {
+          "status": 200,
+          "ms": 40
+        },
+        "iucn_legivel_pelo_site": false
+      },
+      "disponibilidade": {
+        "busca": {
+          "consultas": 7,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 150,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 7,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 3,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 302.2,
+      "tamanho_fim_mb": 302.2
+    },
+    "3b reversão estrutural 14 → 8 (roteiro) e estrutura comparada": {
+      "ok": true,
+      "segundos": 8.6,
+      "transacoes": 6,
+      "feitos": 6,
+      "estrutura_identica": true,
+      "migracoes": 8,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 1,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 1,
+          "maior_ms": 5769,
+          "maior_janela_ruim_ms": 5769
+        },
+        "nome_popular": {
+          "consultas": 1,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 1,
+          "maior_ms": 2641,
+          "maior_janela_ruim_ms": 2641
+        }
+      },
+      "tamanho_max_mb": 349.7,
+      "tamanho_fim_mb": 349.7
+    },
+    "3c migrações 9–14 reaplicadas": {
+      "ok": true,
+      "segundos": 14.5,
+      "transacoes": 6,
+      "feitos": [
+        [
+          "20261118180000_leitura_sem_schema_extensions.sql"
+        ],
+        [
+          "20261130120000_indice_de_busca_por_palavras.sql"
+        ],
+        [
+          "20261130130000_regras_de_nome_popular.sql"
+        ],
+        [
+          "20261130140000_proveniencia_do_nome_popular.sql"
+        ],
+        [
+          "20261201120000_tratamento_de_nome_popular.sql"
+        ],
+        [
+          "20261201130000_nome_popular_efetivo.sql"
+        ]
+      ],
+      "inicio": 1796838355913,
+      "fim": 1796838370324,
+      "tamanho_mb": 302.5,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 15,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 1,
+          "maior_ms": 5473,
+          "maior_janela_ruim_ms": 5473
+        },
+        "nome_popular": {
+          "consultas": 15,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 2,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 358.2,
+      "tamanho_fim_mb": 358.2,
+      "transicoes": [
+        {
+          "t": 1796838356005,
+          "migracoes": 8
+        },
+        {
+          "t": 1796838356349,
+          "migracoes": 9
+        },
+        {
+          "t": 1796838358988,
+          "migracoes": 11
+        },
+        {
+          "t": 1796838364516,
+          "migracoes": 13
+        }
+      ]
+    },
+    "4 grupo 15+16+17 (1 transação)": {
+      "ok": true,
+      "segundos": 0.3,
+      "transacoes": 1,
+      "feitos": [
+        [
+          "20261201140000_categoria_iucn_publica.sql",
+          "20261201150000_listas_nacionais_de_ameacadas.sql",
+          "20261202120000_avaliacao_iucn_sem_leitura_publica.sql"
+        ]
+      ],
+      "inicio": 1796838370501,
+      "fim": 1796838370552,
+      "tamanho_mb": 302.6,
+      "iucn_legivel": false,
+      "nacional_legivel": true,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 0,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 0,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 1,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 4,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": null,
+      "tamanho_fim_mb": null,
+      "transicoes": []
+    },
+    "5 migrações 18 e 19": {
+      "ok": true,
+      "segundos": 11.7,
+      "transacoes": 2,
+      "feitos": [
+        [
+          "20261204120000_nome_popular_associado_por_nome_cientifico.sql"
+        ],
+        [
+          "20261207120000_referencia_fauna_e_divulgacao.sql"
+        ]
+      ],
+      "inicio": 1796838370645,
+      "fim": 1796838382295,
+      "tamanho_mb": 303.2,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 1,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 1,
+          "maior_ms": 5713,
+          "maior_janela_ruim_ms": 5713
+        },
+        "nome_popular": {
+          "consultas": 2,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 1,
+          "maior_ms": 5639,
+          "maior_janela_ruim_ms": 5639
+        }
+      },
+      "tamanho_max_mb": 358.8,
+      "tamanho_fim_mb": 358.8,
+      "transicoes": [
+        {
+          "t": 1796838376870,
+          "migracoes": 18
+        }
+      ]
+    },
+    "6 rotas com 1–19 antes da publicação": {
+      "ok": true,
+      "segundos": 2.3,
+      "rotas": {
+        "busca onça-pintada": {
+          "status": 200,
+          "ms": 73,
+          "total": 0
+        },
+        "busca hoplias": {
+          "status": 200,
+          "ms": 82,
+          "primeiro": "Hoplias aimara"
+        },
+        "perfil hoplias": {
+          "status": 200,
+          "ms": 29,
+          "nome": "Hoplias malabaricus",
+          "distribuicao_declarada": 0,
+          "protecao": 0,
+          "provisoria": true,
+          "nomes_anteriores": 0,
+          "nacional": 0,
+          "global": 0
+        },
+        "ocorrências hoplias": {
+          "status": 200,
+          "ms": 9,
+          "registros": 50,
+          "com_celula": 50
+        },
+        "assistente hoplias": {
+          "status": 200,
+          "ms": 35,
+          "provedor": "regras",
+          "menciona_declarada": true
+        },
+        "células": {
+          "status": 200,
+          "ms": 326
+        },
+        "municípios": {
+          "status": 200,
+          "ms": 260
+        },
+        "malha": {
+          "status": 200,
+          "ms": 584
+        },
+        "indicadores": {
+          "status": 200,
+          "ms": 420
+        },
+        "fontes": {
+          "status": 200,
+          "ms": 39
+        },
+        "iucn_legivel_pelo_site": false
+      },
+      "contagens": {
+        "ocorrencias_publicas": 37959,
+        "so_municipio": 252,
+        "especies": 60154,
+        "lotes": 5,
+        "marcas_sensiveis": 143,
+        "nomes_populares_publicos": 18232
+      },
+      "tamanho_mb": 303.2,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 9,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 144,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 9,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 4,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 303.2,
+      "tamanho_fim_mb": 303.2
+    },
+    "7a reconciliação antes (só leitura)": {
+      "ok": true,
+      "segundos": 7.1,
+      "completa": false,
+      "faltam": [
+        "fonte: 2",
+        "lote: 7",
+        "arquivo_original: 7",
+        "licenca_do_lote: 8",
+        "avaliacao_nacional_recebida: 5034",
+        "nome_recebido: 17601",
+        "nome_popular_recebido: 3589",
+        "regra_nome_popular: 1",
+        "decisao_regra_nome_popular: 1",
+        "tratamento_nome_popular: 3",
+        "nome_popular_tratado: 3",
+        "decisao_tratamento_nome_popular: 3",
+        "especie: 10056",
+        "nome_cientifico: 13874",
+        "associacao_por_nome_cientifico: 1890",
+        "correspondencia_taxonomica: 11900",
+        "distribuicao_declarada: 11207",
+        "atualizacao_referencia: 19",
+        "especie_substituida: 6",
+        "regra_divulgacao: 2",
+        "lista_referencia: 4",
+        "taxon_sensivel: 3827",
+        "nome_cientifico (alteradas pela atualização): 16",
+        "especie (alteradas pela atualização): 2"
+      ],
+      "views_diferentes": [
+        "publico.nome_popular",
+        "publico.busca",
+        "publico.classificacao_vigente",
+        "publico.distribuicao_declarada",
+        "publico.protecao_especie",
+        "publico.especie_substituida",
+        "publico.avaliacao_nacional"
+      ],
+      "disponibilidade": {
+        "busca": {
+          "consultas": 13,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 842,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 14,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 1,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 303.2,
+      "tamanho_fim_mb": 303.2
+    },
+    "7b simulação com recorte completo (só contagem)": {
+      "ok": true,
+      "segundos": 2.1,
+      "token": "5c52cfde41176c1e3586e2bb49d9393896db5a6d1b396633834342afed356531",
+      "linhas": 160509,
+      "resumo": [
+        {
+          "tabela": "fonte",
+          "linhas_na_origem": 3,
+          "inserir": 2,
+          "sha256_conteudo": "db4c5b0d9e1c793abe037fa99592adb61da0eed1500bdcc31cf708c59be8f7c2"
+        },
+        {
+          "tabela": "lote",
+          "linhas_na_origem": 7,
+          "inserir": 7,
+          "sha256_conteudo": "d841bf3367d875a19b41097c275186a81b0d9c70de46edb04ce85c2e531fa9dd"
+        },
+        {
+          "tabela": "arquivo_original",
+          "linhas_na_origem": 7,
+          "inserir": 7,
+          "sha256_conteudo": "027cc04deed1c9c13f03aaa14a49386f2623bb6ce202640595fe4fe0b8926e33"
+        },
+        {
+          "tabela": "licenca_do_lote",
+          "linhas_na_origem": 8,
+          "inserir": 8,
+          "sha256_conteudo": "08aa0ddaa3e6d0fa2cab6c894216b6ebaf5c51f93446e76fd0731105ec1f4f2a"
+        },
+        {
+          "tabela": "avaliacao_nacional_recebida",
+          "linhas_na_origem": 5034,
+          "inserir": 5034,
+          "sha256_conteudo": "751332c78f69d34f7906bcaa55a19e8ee8b0f43f368c403aa4776df561d47aba"
+        },
+        {
+          "tabela": "nome_recebido",
+          "linhas_na_origem": 50145,
+          "inserir": 50145,
+          "sha256_conteudo": "9af0dfe37b27f59a6f54ee3acc5be010707b51a863cd79d249f50d59ac303add"
+        },
+        {
+          "tabela": "nome_popular_recebido",
+          "linhas_na_origem": 52510,
+          "inserir": 52510,
+          "sha256_conteudo": "50dea2c689854ac8d6aaa4e935447d83c849a429895f74ae8dd24f83a4b3a6eb"
+        },
+        {
+          "tabela": "regra_nome_popular",
+          "linhas_na_origem": 1,
+          "inserir": 1,
+          "sha256_conteudo": "093768cbf21188cb0ccbb0585429a8947aa33a324ff7e1eb284a9c1c23803882"
+        },
+        {
+          "tabela": "decisao_regra_nome_popular",
+          "linhas_na_origem": 1,
+          "inserir": 1,
+          "sha256_conteudo": "43cb3cd44a58cca89703d5d8296cbbf65850a335be2953d80797884fece15217"
+        },
+        {
+          "tabela": "tratamento_nome_popular",
+          "linhas_na_origem": 3,
+          "inserir": 3,
+          "sha256_conteudo": "f06d885b8b20c7d594feeea232a2a6c699092a156f60e1d0957bc8051d57ef99"
+        },
+        {
+          "tabela": "nome_popular_tratado",
+          "linhas_na_origem": 3,
+          "inserir": 3,
+          "sha256_conteudo": "f6d02b8522f2fe11468de590ce9c7cf76d940e3c48a8f3e5ae1fddf93ae5364b"
+        },
+        {
+          "tabela": "decisao_tratamento_nome_popular",
+          "linhas_na_origem": 3,
+          "inserir": 3,
+          "sha256_conteudo": "46ccee9d1e3109b4c4f7a5b58076d8c52685f346e0f41f414f66d40d1ea01227"
+        },
+        {
+          "tabela": "especie",
+          "linhas_na_origem": 10056,
+          "inserir": 10056,
+          "sha256_conteudo": "4f6b347c045789b298d468da063653c64df4b4515ce4d671819476b7909532de"
+        },
+        {
+          "tabela": "nome_cientifico",
+          "linhas_na_origem": 13874,
+          "inserir": 13874,
+          "sha256_conteudo": "c0f0b47a6d9c11e6d64c85dc16abc20ffb718cd1e3db722c75904caedb214923"
+        },
+        {
+          "tabela": "associacao_por_nome_cientifico",
+          "linhas_na_origem": 1890,
+          "inserir": 1890,
+          "sha256_conteudo": "5dada71b5282f94716676c6653d8a643901c3c0af2c8c72acc43df90976ceea0"
+        },
+        {
+          "tabela": "correspondencia_taxonomica",
+          "linhas_na_origem": 11900,
+          "inserir": 11900,
+          "sha256_conteudo": "92056c6f6331f08ef02c116f6266abbb53d67ab7518469c54bb7e54dabd713d6"
+        },
+        {
+          "tabela": "distribuicao_declarada",
+          "linhas_na_origem": 11207,
+          "inserir": 11207,
+          "sha256_conteudo": "a932dee43be855294cac0bbaf7f8bb175b623ce6ab1037c2e406244ae3c439b7"
+        },
+        {
+          "tabela": "atualizacao_referencia",
+          "linhas_na_origem": 19,
+          "inserir": 19,
+          "sha256_conteudo": "1366967fedd631f9b9b9444c7f42c37f56ad8dadeb890a92ad25dd0f591c3eb9"
+        },
+        {
+          "tabela": "especie_substituida",
+          "linhas_na_origem": 6,
+          "inserir": 6,
+          "sha256_conteudo": "4d78326c65908e6ba235f31be496b8a3e0a42c259af3e9f6b26a856bc1344e86"
+        },
+        {
+          "tabela": "regra_divulgacao",
+          "linhas_na_origem": 2,
+          "inserir": 2,
+          "sha256_conteudo": "2ebc1c987b4248085217859d94268911bdcec13ebcd2e79272112678742992ab"
+        },
+        {
+          "tabela": "lista_referencia",
+          "linhas_na_origem": 4,
+          "inserir": 4,
+          "sha256_conteudo": "ef51a52d94be02ebd0959d3a0bb347a4c4e259252c507fa6760a8457f27d3767"
+        },
+        {
+          "tabela": "taxon_sensivel",
+          "linhas_na_origem": 3827,
+          "inserir": 3827,
+          "sha256_conteudo": "bd81ea7c0623524ac8151e30608e69daa329c0db236ce0330442ea2a800b9b8f"
+        },
+        {
+          "tabela": "nome_cientifico (alteração pela atualização da referência)",
+          "linhas_na_origem": 16,
+          "atualizar": 16,
+          "sha256_conteudo": "f87e18c0ffcb89d6bc00a47bf98e0e5b8f6d20dfbda4675471de256726047568"
+        },
+        {
+          "tabela": "especie (alteração pela atualização da referência)",
+          "linhas_na_origem": 2,
+          "atualizar": 2,
+          "sha256_conteudo": "fd3422685a61c48b3041f11a14ac5a9ca8a49baaf94c245cebaf8c40aa665191"
+        }
+      ],
+      "disponibilidade": {
+        "busca": {
+          "consultas": 4,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 301,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 4,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 1,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 303.2,
+      "tamanho_fim_mb": 303.2
+    },
+    "7c publicação (recorte ligados)": {
+      "ok": true,
+      "segundos": 13,
+      "token": "a29a15daf8966b1d94202542ba00bc9bafd8dd2c5694497dd40b6b8d37b115ea",
+      "linhas": 79044,
+      "relatorio": [
+        {
+          "tabela": "fonte",
+          "antes": 4,
+          "inseridas": 2,
+          "depois": 6,
+          "md5": "27cd81d7a2f2eb1f235e2e60067bd1ff"
+        },
+        {
+          "tabela": "lote",
+          "antes": 5,
+          "inseridas": 7,
+          "depois": 12,
+          "md5": "b56f4d6c6ed894a55a9f492e4f5a9283"
+        },
+        {
+          "tabela": "arquivo_original",
+          "antes": 5,
+          "inseridas": 7,
+          "depois": 12,
+          "md5": "cbf1d917bfff15f6a2c07dc05d0ce50d"
+        },
+        {
+          "tabela": "licenca_do_lote",
+          "antes": 0,
+          "inseridas": 8,
+          "depois": 8,
+          "md5": "9df328e81d747c17cb92beb9d29a1050"
+        },
+        {
+          "tabela": "avaliacao_nacional_recebida",
+          "antes": 0,
+          "inseridas": 5034,
+          "depois": 5034,
+          "md5": "0680a8857e589e3f57e85353a79a5574"
+        },
+        {
+          "tabela": "nome_recebido",
+          "antes": 168445,
+          "inseridas": 17601,
+          "depois": 186046,
+          "md5": "e304c5ae70d87f52582946046685ec00"
+        },
+        {
+          "tabela": "nome_popular_recebido",
+          "antes": 19017,
+          "inseridas": 3589,
+          "depois": 22606,
+          "md5": "b29803ac4d6481d40b673d0a64ea4b0d"
+        },
+        {
+          "tabela": "regra_nome_popular",
+          "antes": 0,
+          "inseridas": 1,
+          "depois": 1,
+          "md5": "a658cd92f841e492d9e4a2d67e1834ab"
+        },
+        {
+          "tabela": "decisao_regra_nome_popular",
+          "antes": 0,
+          "inseridas": 1,
+          "depois": 1,
+          "md5": "9223c5f16d2fe62cdd71ae40c035caa1"
+        },
+        {
+          "tabela": "tratamento_nome_popular",
+          "antes": 0,
+          "inseridas": 3,
+          "depois": 3,
+          "md5": "f2754b695766e4a6a5095e8f17bb2f02"
+        },
+        {
+          "tabela": "nome_popular_tratado",
+          "antes": 0,
+          "inseridas": 3,
+          "depois": 3,
+          "md5": "02ccfefc81d3ea85355df2a052fe2281"
+        },
+        {
+          "tabela": "decisao_tratamento_nome_popular",
+          "antes": 0,
+          "inseridas": 3,
+          "depois": 3,
+          "md5": "9fb350b8400ea9839e2a54ee2a005946"
+        },
+        {
+          "tabela": "especie",
+          "antes": 60154,
+          "inseridas": 10056,
+          "depois": 70210,
+          "md5": "9af8ffc77d6222bd2330357fe6d6f9ec"
+        },
+        {
+          "tabela": "nome_cientifico",
+          "antes": 168445,
+          "inseridas": 13874,
+          "depois": 182319,
+          "md5": "0c53584ed906ae60eb09b43f3b4848c2"
+        },
+        {
+          "tabela": "associacao_por_nome_cientifico",
+          "antes": 0,
+          "inseridas": 1890,
+          "depois": 1890,
+          "md5": "e146fbff6788c5024e11c3a751d567fb"
+        },
+        {
+          "tabela": "correspondencia_taxonomica",
+          "antes": 0,
+          "inseridas": 11900,
+          "depois": 11900,
+          "md5": "5b8d1559906d3e52f96c6a2889c76d5e"
+        },
+        {
+          "tabela": "distribuicao_declarada",
+          "antes": 0,
+          "inseridas": 11207,
+          "depois": 11207,
+          "md5": "06a28253dda31ee32c47d5cb0b8cfc71"
+        },
+        {
+          "tabela": "atualizacao_referencia",
+          "antes": 0,
+          "inseridas": 19,
+          "depois": 19,
+          "md5": "c5390aee07e13456b8383777aa91747c"
+        },
+        {
+          "tabela": "especie_substituida",
+          "antes": 0,
+          "inseridas": 6,
+          "depois": 6,
+          "md5": "d61d4854b6910105a3544159b1bf744c"
+        },
+        {
+          "tabela": "nome_cientifico",
+          "operacao": "alteracao",
+          "antes": 182319,
+          "inseridas": 0,
+          "atualizadas": 16,
+          "depois": 182319,
+          "md5": "ad7023ba1b5f29984c6b492175128dde"
+        },
+        {
+          "tabela": "especie",
+          "operacao": "alteracao",
+          "antes": 70210,
+          "inseridas": 0,
+          "atualizadas": 2,
+          "depois": 70210,
+          "md5": "c4ddf30bfc7a4c3fd2c3bd5829bd8b4a"
+        },
+        {
+          "tabela": "regra_divulgacao",
+          "antes": 0,
+          "inseridas": 2,
+          "depois": 2,
+          "md5": "e4cc726f4569b2a62b5a51cb8bed7f51"
+        },
+        {
+          "tabela": "lista_referencia",
+          "antes": 2,
+          "inseridas": 4,
+          "depois": 6,
+          "md5": "ff40ac83e739198be2185f8e6ca06acc"
+        },
+        {
+          "tabela": "taxon_sensivel",
+          "antes": 143,
+          "inseridas": 3827,
+          "depois": 3970,
+          "md5": "e21ab6a78b019b592d6d1cf9d7db63fc"
+        },
+        {
+          "tabela": "(conferências finais)",
+          "operacao": "conferencia",
+          "antes": 0,
+          "inseridas": 0,
+          "depois": 0,
+          "marcas_nacionais": 3827,
+          "iucn_publica": false,
+          "tamanho_antes_bytes": 317929139,
+          "tamanho_depois_bytes": 404633267,
+          "limite_bytes": 450000000
+        }
+      ],
+      "contagens": {
+        "ocorrencias_publicas": 37959,
+        "so_municipio": 420,
+        "especies": 70210,
+        "lotes": 12,
+        "marcas_sensiveis": 3970,
+        "nomes_populares_publicos": 21526
+      },
+      "tamanho_mb": 330.1,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 21,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 1,
+          "maior_ms": 6155,
+          "maior_janela_ruim_ms": 6155
+        },
+        "nome_popular": {
+          "consultas": 21,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 3,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 370.8,
+      "tamanho_fim_mb": 330.1
+    },
+    "7d reconciliação depois (só leitura)": {
+      "ok": true,
+      "segundos": 12.3,
+      "completa": true,
+      "diferentes": [],
+      "views": [
+        {
+          "view": "publico.nome_popular",
+          "origem": 21526,
+          "destino": 21526,
+          "igual": true
+        },
+        {
+          "view": "publico.busca",
+          "origem": 182094,
+          "destino": 182094,
+          "igual": true
+        },
+        {
+          "view": "publico.classificacao_vigente",
+          "origem": 70210,
+          "destino": 70210,
+          "igual": true
+        },
+        {
+          "view": "publico.distribuicao_declarada",
+          "origem": 11207,
+          "destino": 11207,
+          "igual": true
+        },
+        {
+          "view": "publico.protecao_especie",
+          "origem": 3970,
+          "destino": 3970,
+          "igual": true
+        },
+        {
+          "view": "publico.especie_substituida",
+          "origem": 6,
+          "destino": 6,
+          "igual": true
+        },
+        {
+          "view": "publico.avaliacao_nacional",
+          "origem": 3833,
+          "destino": 3833,
+          "igual": true
+        }
+      ],
+      "disponibilidade": {
+        "busca": {
+          "consultas": 36,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 781,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 36,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 2,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 330.1,
+      "tamanho_fim_mb": 330.1
+    },
+    "7e idempotência (nova simulação)": {
+      "ok": true,
+      "segundos": 2.1,
+      "linhas_a_inserir": 0,
+      "linhas_a_alterar": 0,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 6,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 281,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 6,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 2,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 330.1,
+      "tamanho_fim_mb": 330.1
+    },
+    "8 rotas, proteção e distribuição declarada depois da publicação": {
+      "ok": true,
+      "segundos": 2.9,
+      "ids": {
+        "hoplias": "57974",
+        "pequi": "2371",
+        "onca": "63133",
+        "protegida_nacional": "664",
+        "substituida": "3852"
+      },
+      "rotas": {
+        "busca onça-pintada": {
+          "status": 200,
+          "ms": 79,
+          "total": 1,
+          "primeiro": "Panthera onca"
+        },
+        "busca hoplias": {
+          "status": 200,
+          "ms": 74,
+          "primeiro": "Hoplias aimara"
+        },
+        "perfil hoplias": {
+          "status": 200,
+          "ms": 109,
+          "nome": "Hoplias malabaricus",
+          "distribuicao_declarada": 1,
+          "protecao": 0,
+          "provisoria": false,
+          "nomes_anteriores": 0,
+          "nacional": 0,
+          "global": 0
+        },
+        "ocorrências hoplias": {
+          "status": 200,
+          "ms": 9,
+          "registros": 50,
+          "com_celula": 50
+        },
+        "assistente hoplias": {
+          "status": 200,
+          "ms": 111,
+          "provedor": "regras",
+          "menciona_declarada": true
+        },
+        "perfil onca": {
+          "status": 200,
+          "ms": 100,
+          "nome": "Panthera onca",
+          "distribuicao_declarada": 1,
+          "protecao": 1,
+          "provisoria": false,
+          "nomes_anteriores": 0,
+          "nacional": 1,
+          "global": 0
+        },
+        "ocorrências onca": {
+          "status": 200,
+          "ms": 3,
+          "registros": 0,
+          "com_celula": 0
+        },
+        "assistente onca": {
+          "status": 200,
+          "ms": 101,
+          "provedor": "regras",
+          "menciona_declarada": true
+        },
+        "perfil protegida_nacional": {
+          "status": 200,
+          "ms": 101,
+          "nome": "Aspidosperma parvifolium",
+          "distribuicao_declarada": 0,
+          "protecao": 1,
+          "provisoria": false,
+          "nomes_anteriores": 0,
+          "nacional": 1,
+          "global": 0
+        },
+        "ocorrências protegida_nacional": {
+          "status": 200,
+          "ms": 5,
+          "registros": 1,
+          "com_celula": 0
+        },
+        "assistente protegida_nacional": {
+          "status": 200,
+          "ms": 111,
+          "provedor": "regras",
+          "menciona_declarada": false
+        },
+        "perfil substituida": {
+          "status": 200,
+          "ms": 97,
+          "nome": "Pleurophora anomala",
+          "distribuicao_declarada": 0,
+          "protecao": 0,
+          "provisoria": false,
+          "nomes_anteriores": 0,
+          "nacional": 0,
+          "global": 0
+        },
+        "ocorrências substituida": {
+          "status": 200,
+          "ms": 3,
+          "registros": 0,
+          "com_celula": 0
+        },
+        "assistente substituida": {
+          "status": 200,
+          "ms": 96,
+          "provedor": "regras",
+          "menciona_declarada": false
+        },
+        "perfil pequi": {
+          "status": 200,
+          "ms": 100,
+          "nome": "Caryocar brasiliense",
+          "distribuicao_declarada": 0,
+          "protecao": 1,
+          "provisoria": false,
+          "nomes_anteriores": 0,
+          "nacional": 1,
+          "global": 0
+        },
+        "ocorrências pequi": {
+          "status": 200,
+          "ms": 5,
+          "registros": 4,
+          "com_celula": 0
+        },
+        "assistente pequi": {
+          "status": 200,
+          "ms": 99,
+          "provedor": "regras",
+          "menciona_declarada": true
+        },
+        "células": {
+          "status": 200,
+          "ms": 324
+        },
+        "municípios": {
+          "status": 200,
+          "ms": 271
+        },
+        "malha": {
+          "status": 200,
+          "ms": 542
+        },
+        "indicadores": {
+          "status": 200,
+          "ms": 437
+        },
+        "fontes": {
+          "status": 200,
+          "ms": 40
+        },
+        "iucn_legivel_pelo_site": false
+      },
+      "so_municipio_pela_lista_nacional": {
+        "n": 168,
+        "especies": 53
+      },
+      "disponibilidade": {
+        "busca": {
+          "consultas": 11,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 42,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 11,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 2,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 330.1,
+      "tamanho_fim_mb": 330.1
+    },
+    "9a backup depois da publicação (roteiro)": {
+      "ok": true,
+      "segundos": 78.7,
+      "tabelas": 32,
+      "linhas": 670034,
+      "migracoes": 19,
+      "sha256_manifesto": "b31b2d165891d7d6b2987816ab4462702060715740cbfba6088999b69ddbfce0",
+      "disponibilidade": {
+        "busca": {
+          "consultas": 298,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 166,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 299,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 12,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 330.3,
+      "tamanho_fim_mb": 330.3
+    },
+    "9b restauração completa num PostgreSQL novo": {
+      "ok": true,
+      "segundos": 29.8,
+      "tabelas": 32,
+      "linhas": 670034,
+      "chaves_estrangeiras": 44,
+      "problemas": [],
+      "tamanho_mb": 326.6,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 109,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 213,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 109,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 2,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 330.3,
+      "tamanho_fim_mb": 330.3
+    },
+    "10 reversão dos dados publicados (regra v1, lote 12, lote 11)": {
+      "ok": true,
+      "segundos": 176.4,
+      "regra": {
+        "sensiveis": 3827,
+        "listas": 4,
+        "regras": 2
+      },
+      "lote12": {
+        "restaurados": 19,
+        "especies_substituidas": 6,
+        "registros": 19,
+        "nomes_cientificos": 440,
+        "especies": 46,
+        "nomes_populares": 26,
+        "nomes_recebidos": 456,
+        "arquivos": 1,
+        "licencas": 1,
+        "lote": 1
+      },
+      "lote11": {
+        "correspondencias": 11900,
+        "distribuicoes": 11207,
+        "nomes_cientificos": 13434,
+        "especies": 10010,
+        "nomes_recebidos": 13434,
+        "arquivos": 1,
+        "licencas": 1,
+        "lote": 1
+      },
+      "ainda_diferentes_do_estado_anterior": [
+        {
+          "tabela": "arquivo_original",
+          "antes": "5",
+          "depois": "10"
+        },
+        {
+          "tabela": "associacao_por_nome_cientifico",
+          "antes": "0",
+          "depois": "1890"
+        },
+        {
+          "tabela": "avaliacao_nacional_recebida",
+          "antes": "0",
+          "depois": "5034"
+        },
+        {
+          "tabela": "decisao_regra_nome_popular",
+          "antes": "0",
+          "depois": "1"
+        },
+        {
+          "tabela": "decisao_tratamento_nome_popular",
+          "antes": "0",
+          "depois": "3"
+        },
+        {
+          "tabela": "fonte",
+          "antes": "4",
+          "depois": "6"
+        },
+        {
+          "tabela": "licenca_do_lote",
+          "antes": "0",
+          "depois": "6"
+        },
+        {
+          "tabela": "lote",
+          "antes": "5",
+          "depois": "10"
+        },
+        {
+          "tabela": "nome_popular_recebido",
+          "antes": "19017",
+          "depois": "22580"
+        },
+        {
+          "tabela": "nome_popular_tratado",
+          "antes": "0",
+          "depois": "3"
+        },
+        {
+          "tabela": "nome_recebido",
+          "antes": "168445",
+          "depois": "172156"
+        },
+        {
+          "tabela": "regra_nome_popular",
+          "antes": "0",
+          "depois": "1"
+        },
+        {
+          "tabela": "tratamento_nome_popular",
+          "antes": "0",
+          "depois": "3"
+        }
+      ],
+      "contagens": {
+        "ocorrencias_publicas": 37959,
+        "so_municipio": 252,
+        "especies": 60154,
+        "lotes": 10,
+        "marcas_sensiveis": 143,
+        "nomes_populares_publicos": 18809
+      },
+      "disponibilidade": {
+        "busca": {
+          "consultas": 641,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 2,
+          "maior_ms": 6022,
+          "maior_janela_ruim_ms": 6022
+        },
+        "nome_popular": {
+          "consultas": 641,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 5,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 386.5,
+      "tamanho_fim_mb": 325.3
+    },
+    "11a reconstrução do índice: REFRESH comum": {
+      "ok": true,
+      "segundos": 5.4,
+      "ms": 5395,
+      "tamanho_mb": 325.3,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 0,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 0,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 0,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 0,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 377.2,
+      "tamanho_fim_mb": 377.2
+    },
+    "11b índice único criado só no banco do ensaio": {
+      "ok": true,
+      "segundos": 0.6,
+      "duplicadas": 0,
+      "criar_indice_ms": 339,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 2,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 38,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 3,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 1,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 344.5,
+      "tamanho_fim_mb": 344.5
+    },
+    "11c REFRESH CONCURRENTLY": {
+      "ok": true,
+      "segundos": 8,
+      "refresh_concurrently_ms": 7973,
+      "indice_busca_mb": 89.4,
+      "tamanho_mb": 358.9,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 32,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 143,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 32,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 1,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": 400.9,
+      "tamanho_fim_mb": 400.9
+    },
+    "11d vacuum (espaço morto) e tamanho final": {
+      "ok": true,
+      "segundos": 0.5,
+      "antes_mb": 358.9,
+      "depois_mb": 352.8,
+      "disponibilidade": {
+        "busca": {
+          "consultas": 1,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 136,
+          "maior_janela_ruim_ms": 0
+        },
+        "nome_popular": {
+          "consultas": 1,
+          "falhas": 0,
+          "erros": [],
+          "lentas_acima_2s": 0,
+          "maior_ms": 41,
+          "maior_janela_ruim_ms": 0
+        }
+      },
+      "tamanho_max_mb": null,
+      "tamanho_fim_mb": null
+    }
+  },
+  "eventos_lentos_ou_falhos": [
+    {
+      "t": 1796838310283,
+      "fase": "2 conferência do backup (PGlite isolado)",
+      "alvo": "nome_popular",
+      "ms": 3425,
+      "ok": true
+    },
+    {
+      "t": 1796838339149,
+      "fase": "3 migrações 9–14 (6 transações)",
+      "alvo": "busca",
+      "ms": 5421,
+      "ok": true
+    },
+    {
+      "t": 1796838344939,
+      "fase": "3 migrações 9–14 (6 transações)",
+      "alvo": "busca",
+      "ms": 5576,
+      "ok": true
+    },
+    {
+      "t": 1796838353193,
+      "fase": "3b reversão estrutural 14 → 8 (roteiro) e estrutura comparada",
+      "alvo": "busca",
+      "ms": 5769,
+      "ok": true
+    },
+    {
+      "t": 1796838355835,
+      "fase": "3b reversão estrutural 14 → 8 (roteiro) e estrutura comparada",
+      "alvo": "nome_popular",
+      "ms": 2641,
+      "ok": true
+    },
+    {
+      "t": 1796838364435,
+      "fase": "3c migrações 9–14 reaplicadas",
+      "alvo": "busca",
+      "ms": 5473,
+      "ok": true
+    },
+    {
+      "t": 1796838370367,
+      "fase": "3c migrações 9–14 reaplicadas",
+      "alvo": "busca",
+      "ms": 5725,
+      "ok": true
+    },
+    {
+      "t": 1796838376659,
+      "fase": "5 migrações 18 e 19",
+      "alvo": "busca",
+      "ms": 5713,
+      "ok": true
+    },
+    {
+      "t": 1796838382295,
+      "fase": "5 migrações 18 e 19",
+      "alvo": "nome_popular",
+      "ms": 5639,
+      "ok": true
+    },
+    {
+      "t": 1796838413505,
+      "fase": "7c publicação (recorte ligados)",
+      "alvo": "busca",
+      "ms": 6155,
+      "ok": true
+    },
+    {
+      "t": 1796838552201,
+      "fase": "10 reversão dos dados publicados (regra v1, lote 12, lote 11)",
+      "alvo": "busca",
+      "ms": 6022,
+      "ok": true
+    },
+    {
+      "t": 1796838709203,
+      "fase": "10 reversão dos dados publicados (regra v1, lote 12, lote 11)",
+      "alvo": "busca",
+      "ms": 5238,
+      "ok": true
+    },
+    {
+      "t": 1796838721618,
+      "fase": "11a reconstrução do índice: REFRESH comum",
+      "alvo": "busca",
+      "ms": 5377,
+      "ok": true
+    }
+  ],
+  "terminado_em": "2026-12-09T17:52:12.517Z"
+}

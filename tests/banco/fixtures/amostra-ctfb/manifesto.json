@@ -1,0 +1,74 @@
+{
+  "descricao": "Amostra real e versionada dos nomes populares da fauna (CTFB). Recorte dos originais, sem alteração de conteúdo.",
+  "gerada_por": "scripts/testes/amostra-ctfb.mjs",
+  "sha256_com_fim_de_linha": "LF",
+  "fontes": [
+    {
+      "papel": "fauna: nomes populares (CTFB)",
+      "nome": "Catálogo Taxonômico da Fauna do Brasil (Instituto de Pesquisas Jardim Botânico do Rio de Janeiro)",
+      "versao": "v1.59",
+      "doi": "10.15468/c4cauy",
+      "licenca": "CC-BY-4.0",
+      "citacao": "Brazilian Zoology Group (2026). Catálogo Taxonômico da Fauna do Brasil. Version 1.59. Instituto de Pesquisas Jardim Botânico do Rio de Janeiro. Checklist dataset. doi:10.15468/c4cauy",
+      "obtido_em": "2026-12-04T18:35:00Z",
+      "original": {
+        "url": "https://ipt.jbrj.gov.br/jbrj/archive.do?r=catalogo_taxonomico_da_fauna_do_brasil&v=1.59",
+        "sha256": "552713239360a1a101e51899be1b53343cd39ae712e59c5320f80e390e0c9c51"
+      },
+      "alteracao": "apenas seleção de linhas; meta.xml e eml.xml inteiros; distribution, speciesprofile e resourcerelationship só com o cabeçalho",
+      "especies": {
+        "Hoplias malabaricus": "associada; nome popular em lista num só campo (\"Dorme-dorme, Lobó, Traíra, Trairitinga\")",
+        "Prochilodus lineatus": "associada; nome popular em lista (\"Corimbatá, Curimba, Grumatã\")",
+        "Astyanax bimaculatus": "associada com família divergente (GBIF Characidae, CTFB Acestrorhamphidae)",
+        "Phanaeus palaeno": "associada: o sinônimo com subgênero leva ao mesmo táxon aceito",
+        "Pimelodus maculatus": "não associada: o binômio é aceito (Lacépède, 1803) e também sinônimo de outro táxon (Schomburgk, 1841)",
+        "Astyanax xavante": "não associada: só existe como sinônimo no CTFB",
+        "Astyanax maximus": "não associada: ausente do CTFB"
+      },
+      "taxons_explicitos": {
+        "60794": "Panthera onca (Onça-pintada), fora da base de fauna"
+      },
+      "nomes_sem_taxon": {
+        "18627": "nome popular cujo táxon não está no núcleo do CTFB v1.59"
+      },
+      "taxons_selecionados": [
+        "35462",
+        "46488",
+        "58504",
+        "60575",
+        "60794",
+        "128340",
+        "158250",
+        "217407",
+        "246651",
+        "264633",
+        "264700"
+      ]
+    },
+    {
+      "papel": "fauna: classificação atribuída pelo GBIF (referência provisória, sem nomes populares)",
+      "nome": "GBIF Backbone Taxonomy",
+      "versao": "2023-08-28",
+      "doi": "10.15468/39omei",
+      "licenca": "CC-BY-4.0",
+      "citacao": "GBIF Secretariat (2023). GBIF Backbone Taxonomy. Checklist dataset https://doi.org/10.15468/39omei",
+      "obtido_em": "2026-11-16T20:16:15.611Z",
+      "original": {
+        "url": "https://api.gbif.org/v1/occurrence/download/request/0010861-261110092616502.zip",
+        "doi": "10.15468/dl.msfnuh",
+        "sha256": "4f58628198a9ede7b5fcb34468c5de27dd512a5f71476d35b6ec65548b450cf7"
+      },
+      "alteracao": "só os campos species, speciesKey, kingdom, phylum, class, order, family, genus da ocorrência de menor gbifID de cada espécie; nenhum dado da ocorrência"
+    }
+  ],
+  "arquivos": {
+    "ctfb/distribution.txt": "738e29449093b56e623ab4c2b8eb5a38a8b0fafd8cb1753a4e913c4a909c35b1",
+    "ctfb/eml.xml": "29c34db1287fda012d1ac8a8236856038a2d38ba2cfc2deb8334987729aae5fb",
+    "ctfb/meta.xml": "5142591a0a9909991df869222def2fd0aee1620b9c45d114a0352cf6a01b9dbd",
+    "ctfb/resourcerelationship.txt": "cf3f5f86c92287d4d407a91f2411808601ee1f5ddd46440140f35d8a88bf926a",
+    "ctfb/speciesprofile.txt": "597377c8d3db37a2d9c41c7334ecbb2da6fb7418a1199815f4c268a73b7c0c2d",
+    "ctfb/taxon.txt": "f23b9b0e777aa64936a3f5c8506ca7b841668ee0aeeca9c8d1eff0a3df47da10",
+    "ctfb/vernacularname.txt": "50a611f15b1f344ba2fc30126ac1046d70e9fc33a4b893a9607c1bbb75df4e97",
+    "fauna-gbif-taxonomia.tsv": "9ad6cf9b6ec0efc886f219f26636b95cd84b7913ea9c140faa7d9cb426215ed2"
+  }
+}

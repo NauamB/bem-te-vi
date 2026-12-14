@@ -47,8 +47,8 @@ só no `.env.local` local. Em produção (Vercel) ainda não, e lá toda consult
 
 | Rota | Parâmetros | Devolve | Natureza |
 |---|---|---|---|
-| `GET /api/v1/especies` | `q` (obrigatório, mínimo 3 letras; busca por início do nome, sem acento nem maiúsculas), `grupo` (`flora`, `fauna`, `fungos`, `outros`), `limite` (1–50, padrão 20), `apos` (cursor) | espécies com o nome encontrado (científico, sinônimo ou popular), grupo, família, `sensivel` e registros públicos; `total` de espécies encontradas (só na primeira página; `null` nas seguintes) | tratado, derivado |
-| `GET /api/v1/especies/{id}` | — | classificação, nomes científicos e populares, distribuição, perfil e a referência taxonômica (Flora e Funga ou GBIF Backbone, provisória), com aviso para espécie sensível | original, tratado, derivado |
+| `GET /api/v1/especies` | `q` (obrigatório, mínimo 3 letras depois da normalização; busca pelo início de qualquer palavra do nome, sem acento nem maiúsculas, com hífen, espaço, sublinhado, barra e ponto equivalentes; ordem: correspondência exata, início do nome, início de outra palavra; depois o tipo do nome encontrado (científico aceito, popular, sinônimo); depois espécies com registro público antes das sem registro (presença, nunca quantidade); depois nome científico), `grupo` (`flora`, `fauna`, `fungos`, `outros`), `limite` (1–50, padrão 20), `apos` (cursor) | espécies com o nome encontrado (científico, sinônimo ou popular), `correspondencia` (`exata`, `inicio` ou `palavra`), autoria do nome aceito (distingue homônimos), grupo, família (como recebida; "NA" é campo sem valor na referência), `sensivel` e registros públicos; `nome_popular` (um nome popular documentado da espécie, português primeiro, com `idioma`, `fonte` e `licenca`, ou `null`: só da associação registrada em `publico.nome_popular`, nunca por semelhança); `total` de espécies encontradas (só na primeira página; `null` nas seguintes); `nomes_populares_por_grupo` (espécies com nome popular no índice, por grupo; só quando nada é encontrado ou há filtro de grupo) | tratado, derivado |
+| `GET /api/v1/especies/{id}` | — | classificação, nomes científicos e populares (cada nome popular com `idioma_iso`, `nome_recebido`, `natureza` (`original` ou `tratado`), `tratamento` (`null` para nome original; para nome tratado: tipos, espécime-testemunho, anotação linguística, idioma e região recebidos, justificativa, fonte documental, link e data da decisão) e `proveniencia`: lote, fonte, versão, licença, citação, `taxon_id_fonte` e `metodo_associacao` (`taxon_id_aceito`, `taxon_id_sinonimo` ou `taxon_id_infraespecifico`, pelo taxonID da própria referência; `binomio_identico_aceito_unico`, nomes do Catálogo Taxonômico da Fauna do Brasil associados pelo nome científico idêntico, migração 18); nomes com regra de exclusão aprovada não aparecem; com tratamento aprovado, `nome`, `idioma` e `regiao_do_nome` são os tratados e o original fica em `nome_recebido`), distribuição, perfil, `conservacao` (`fontes_carregadas`; `global`: categoria da IUCN atribuída pelo GBIF, uma linha por categoria com `registros` e `concordancia`, ano e identificador da avaliação nulos; `nacional`: listas oficiais do MMA de 2026 com `ato_normativo`, `ato_publicado_em`, `taxon_avaliado` e `metodo_associacao`) e a referência taxonômica (Flora e Funga ou GBIF Backbone, provisória), com aviso para espécie sensível | original, tratado, derivado |
 | `GET /api/v1/ocorrencias` | `especie`, `grupo`, `municipio` (código IBGE de 7 dígitos), `ano_de`, `ano_ate`, `conjunto`, `limite` (1–100, padrão 50), `apos` | registros públicos: espécie, nome recebido, ano, data (não sensíveis), município, `protecao`, célula (`id` e limites em graus), licença, conjunto e link de origem (não sensíveis) | tratado, derivado |
 | `GET /api/v1/distribuicao/celulas` | mesmos filtros de ocorrências | GeoJSON com uma feição por célula de 0,1° (registros e espécies) e `registros_so_por_municipio` | derivado |
 | `GET /api/v1/distribuicao/municipios` | mesmos filtros | contagem por município, inclusive dos sensíveis, e `registros_sem_municipio` | derivado |
@@ -68,6 +68,18 @@ GET /api/v1/ocorrencias?especie=123&limite=2
         "paginacao": { "limite": 2, "proximo": "…" },
         "metadados": { "natureza": ["normalizado", "derivado"], "fontes": [ … ], "licencas": ["CC-BY-4.0"], … } }
 ```
+
+### Campos da Etapa 3 (07/12/2026; dependem da migração 19)
+
+Acrescentados sem mudar os campos anteriores. Onde a migração 19 (`20261207120000_referencia_fauna_e_divulgacao.sql`) não existe (hoje, o Supabase), `classificacao_vigente` e `substituicao` saem `null`, e `distribuicao_declarada` e `protecao` saem vazias: a API confere a view uma vez e não as consulta.
+
+| Rota | Campo | Conteúdo |
+|---|---|---|
+| `/api/v1/especies` | `origem_nome` | `{ fonte, versao }`: fonte do nome popular encontrado ou referência da espécie (nome científico e sinônimo) |
+| `/api/v1/especies/{id}` | `especie.classificacao_vigente` | classificação a mostrar: nome, autoria, reino a gênero, `referencia` (`ctfb`, `flora-funga-brasil` ou `gbif-taxonomia`), versão, `taxon_id`, `provisoria` (GBIF sem correspondência exata no CTFB), `familia_na_referencia_anterior` |
+| | `especie.distribuicao_declarada` | `[{ uf, estabelecimento, natureza: "declarada", fonte, fonte_nome, versao_fonte, licenca }]`: declaração do catálogo, **nunca** registro (não entra nas contagens nem no mapa) |
+| | `especie.protecao` | `[{ escopo, categoria_nacional, fonte, versao_fonte, ato_normativo, data_ato, regra_versao, nivel_divulgacao }]`: motivo da divulgação só por município. Escopo `global` **sem categoria** (IUCN não redistribuída) |
+| | `especie.substituicao` | `{ substituta_id, substituta_nome, fonte, fonte_nome, versao_fonte }` quando o nome aceito passou a sinônimo numa versão nova da referência; senão `null` |
 
 ## Dependências no banco
 
@@ -102,7 +114,7 @@ Servidor local ligado ao Supabase pela `BANCO_LEITURA_URL`; as 8 rotas responder
     porque esse nome não existe na base, não porque a espécie não ocorra em Mato Grosso.
 - **Espécie não conciliada:** 11.415 registros públicos (cerca de 30%) não estão ligados a uma espécie da
   referência. Eles contam no total de registros, mas não nas contagens de espécies (`registros_sem_especie` em
-  `/indicadores`).
+  `/api/v1/indicadores`).
 - **Ausência de registro não é ausência da espécie:** só entram registros de conjuntos de dados aprovados.
 
 ## Testes

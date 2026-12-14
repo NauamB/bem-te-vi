@@ -13,8 +13,11 @@ const CABECALHOS = {
 const PADRAO_CREDENCIAL = /(sb_secret_[A-Za-z0-9]|sb_publishable_[A-Za-z0-9]{6}|eyJhbGci[A-Za-z0-9_-]{10}|gh[pousr]_[A-Za-z0-9]{15}|github_pat_|AKIA[0-9A-Z]{12}|AIza[0-9A-Za-z_-]{20}|-----BEGIN [A-Z ]*PRIVATE KEY)/;
 
 test.describe("segurança", () => {
+  // A exploração (página inicial) consulta a API do mapa ao carregar: sem banco nos testes, 503 esperado.
+  test.use({ respostasPermitidas: [/\/api\/v1\//] });
+
   test("cabeçalhos de segurança em páginas, metadados, recursos e 404", async ({ request }) => {
-    const caminhos = ["/", "/explorar", "/mapa", "/indicadores", "/especies/1", "/acesso", "/robots.txt", "/sitemap.xml", "/icon.svg", "/decoracao/curvas-hero.svg", "/inexistente-seguranca"];
+    const caminhos = ["/", "/explorar", "/mapa", "/especies/1", "/robots.txt", "/sitemap.xml", "/icon.svg", "/decoracao/curvas-hero.svg", "/inexistente-seguranca"];
     for (const caminho of caminhos) {
       const cabecalhos = (await request.get(caminho)).headers();
       for (const [nome, valor] of Object.entries(CABECALHOS)) expect(cabecalhos[nome], `${nome} em ${caminho}`).toBe(valor);

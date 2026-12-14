@@ -1,6 +1,7 @@
 // Leitura da API pública (/api/v1) pelo NAVEGADOR. Só GET, sem credenciais: as páginas públicas usam exatamente o
 // que qualquer reutilizador dos dados recebe. Banco indisponível (503) vira um estado próprio, para a interface
 // dizer isso claramente em vez de mostrar resultados vazios ou simulados.
+import { chaveBusca } from "../../scripts/ingestao/texto.mjs";
 
 export type FonteCitada = {
   tipo: "download-gbif" | "conjunto-de-dados" | "referencia";
@@ -50,3 +51,11 @@ export function consultaDoFiltro(f: FiltroPublico, extra: Record<string, string>
 
 export const ROTULO_GRUPO: Record<string, string> = { flora: "Flora", fauna: "Fauna", fungos: "Fungos", outros: "Outros" };
 export const formatoNumero = new Intl.NumberFormat("pt-BR");
+
+// Letras do termo de busca contadas como a API conta (sem acento e sem separadores: "i-p" tem 2), para o aviso de
+// "pelo menos 3 letras" coincidir com a resposta do servidor.
+export const letrasDaBusca = (termo: string) => chaveBusca(termo).replace(/ /g, "").length;
+
+// A Flora e Funga traz "NA" em campos de classificação sem valor (5.558 espécies com família "NA" no banco local em
+// 02/12/2026). A API devolve o valor como recebido; a interface mostra que ele não foi informado.
+export const valorInformado = (v: string | null | undefined) => (v && v.trim().toUpperCase() !== "NA" ? v : null);

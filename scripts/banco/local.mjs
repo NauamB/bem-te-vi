@@ -23,6 +23,33 @@ export async function listarMigracoes() {
   );
 }
 
+// Grupos atômicos (Fase 20.3): migrações que só podem existir JUNTAS num banco. As pendentes de um grupo são aplicadas
+// numa única transação, então nenhum estado intermediário chega a ser confirmado (DDL é transacional no PostgreSQL:
+// outra sessão só vê o resultado depois do commit, e uma falha desfaz o grupo inteiro).
+//   15 categoria_iucn_publica cria publico.avaliacao_iucn COM leitura para bemtevi_leitura; 16 (listas do MMA) depende
+//   da 15; 17 retira essa leitura. Juntas, a categoria da IUCN nunca fica legível pelo papel do site, sem editar a 15.
+export const GRUPOS_ATOMICOS = [["20261201140000", "20261201150000", "20261202120000"]];
+
+// Lotes de aplicação, em ordem: cada migração pendente sozinha, ou as pendentes de um grupo atômico juntas (no lugar
+// da primeira delas). Um grupo com membro ausente da lista de arquivos é erro (não se aplica grupo incompleto).
+export function planejarLotes(migracoes, jaAplicada, grupos = GRUPOS_ATOMICOS) {
+  const grupoDe = (m) => grupos.find((g) => g.some((prefixo) => m.nome.startsWith(prefixo)));
+  for (const g of grupos) {
+    const presentes = g.filter((prefixo) => migracoes.some((m) => m.nome.startsWith(prefixo)));
+    if (presentes.length && presentes.length !== g.length) throw new Error(`grupo atômico incompleto: faltam ${g.filter((p) => !presentes.includes(p)).join(", ")}`);
+  }
+  const lotes = [];
+  const usados = new Set();
+  for (const m of migracoes) {
+    if (jaAplicada(m) || usados.has(m.nome)) continue;
+    const g = grupoDe(m);
+    const lote = g ? migracoes.filter((x) => g.some((p) => x.nome.startsWith(p)) && !jaAplicada(x)) : [m];
+    lote.forEach((x) => usados.add(x.nome));
+    lotes.push(lote);
+  }
+  return lotes;
+}
+
 // Aplica as migrações pendentes. Uma migração já aplicada e depois editada é erro: corrige-se com migração nova.
 export async function aplicarMigracoes(db) {
   await db.exec(`
@@ -31,17 +58,19 @@ export async function aplicarMigracoes(db) {
       nome text primary key, sha256 text not null, aplicada_em timestamptz not null default now());
     revoke all on schema bemtevi_local from public;`);
   const aplicadas = new Map((await db.query("select nome, sha256 from bemtevi_local.migracao")).rows.map((r) => [r.nome, r.sha256]));
+  const migracoes = await listarMigracoes();
+  for (const m of migracoes) {
+    if (aplicadas.has(m.nome) && aplicadas.get(m.nome) !== m.sha256) throw new Error(`migração ${m.nome} foi alterada depois de aplicada`);
+  }
   const novas = [];
-  for (const m of await listarMigracoes()) {
-    if (aplicadas.has(m.nome)) {
-      if (aplicadas.get(m.nome) !== m.sha256) throw new Error(`migração ${m.nome} foi alterada depois de aplicada`);
-      continue;
-    }
+  for (const lote of planejarLotes(migracoes, (m) => aplicadas.has(m.nome))) {
     await db.transaction(async (tx) => {
-      await tx.exec(m.sql);
-      await tx.query("insert into bemtevi_local.migracao (nome, sha256) values ($1, $2)", [m.nome, m.sha256]);
+      for (const m of lote) {
+        await tx.exec(m.sql);
+        await tx.query("insert into bemtevi_local.migracao (nome, sha256) values ($1, $2)", [m.nome, m.sha256]);
+      }
     });
-    novas.push(m.nome);
+    novas.push(...lote.map((m) => m.nome));
   }
   return novas;
 }

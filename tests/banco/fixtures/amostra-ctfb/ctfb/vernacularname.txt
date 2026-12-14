@@ -1,0 +1,15 @@
+id	vernacularName	language	locality
+60794	Onça-pintada	Portuguese	
+60794	Jaguaretê	Portuguese	
+60794	Canguçu	Portuguese	
+60794	Onça-verdadeira	Portuguese	
+60794	Jaguar	Spanish	
+60794	Yaguar	Spanish	
+60794	Yaguareté	Spanish	
+60794	Jaguar	English	
+158250	Lambari	Portuguese	Brazil
+46488	Lambari	Portuguese	Brazil
+58504	Dorme-dorme, Lobó, Traíra, Trairitinga	Portuguese	Brazil
+60575	Corimbatá, Curimba, Grumatã	Portuguese	Brazil
+18627	percevejo aquático	Portuguese	Brasil
+264633	jundiá	Portuguese	

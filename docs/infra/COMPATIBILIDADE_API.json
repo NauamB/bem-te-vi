@@ -1,0 +1,260 @@
+{
+  "gerado_em": "2026-12-07T20:47:45.045Z",
+  "resultados": [
+    {
+      "migracoes": 8,
+      "ultima": "20261118120000_views_geograficas_da_api.sql",
+      "rotas": {
+        "GET /api/v1/especies?q=sint": {
+          "status": 500,
+          "erro": "Erro interno ao consultar os dados."
+        },
+        "GET /api/v1/especies/{id}": {
+          "status": 500,
+          "erro": "Erro interno ao consultar os dados."
+        },
+        "GET /api/v1/ocorrencias?especie": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/distribuicao/celulas": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/distribuicao/municipios": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/territorio/municipios": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/indicadores": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/fontes": {
+          "status": 200,
+          "erro": null
+        }
+      },
+      "iucn_legivel": false,
+      "views_publicas": 13
+    },
+    {
+      "migracoes": 9,
+      "ultima": "20261118180000_leitura_sem_schema_extensions.sql",
+      "rotas": {
+        "GET /api/v1/especies?q=sint": {
+          "status": 500,
+          "erro": "Erro interno ao consultar os dados."
+        },
+        "GET /api/v1/especies/{id}": {
+          "status": 500,
+          "erro": "Erro interno ao consultar os dados."
+        },
+        "GET /api/v1/ocorrencias?especie": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/distribuicao/celulas": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/distribuicao/municipios": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/territorio/municipios": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/indicadores": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/fontes": {
+          "status": 200,
+          "erro": null
+        }
+      },
+      "iucn_legivel": false,
+      "views_publicas": 13
+    },
+    {
+      "migracoes": 14,
+      "ultima": "20261201130000_nome_popular_efetivo.sql",
+      "rotas": {
+        "GET /api/v1/especies?q=sint": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/especies/{id}": {
+          "status": 500,
+          "erro": "Erro interno ao consultar os dados."
+        },
+        "GET /api/v1/ocorrencias?especie": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/distribuicao/celulas": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/distribuicao/municipios": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/territorio/municipios": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/indicadores": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/fontes": {
+          "status": 200,
+          "erro": null
+        }
+      },
+      "iucn_legivel": false,
+      "views_publicas": 14
+    },
+    {
+      "migracoes": 17,
+      "ultima": "20261202120000_avaliacao_iucn_sem_leitura_publica.sql",
+      "rotas": {
+        "GET /api/v1/especies?q=sint": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/especies/{id}": {
+          "status": 200,
+          "erro": null,
+          "campos_etapa3": {
+            "classificacao_vigente": false,
+            "protecao": 0,
+            "nomes_anteriores": true
+          }
+        },
+        "GET /api/v1/ocorrencias?especie": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/distribuicao/celulas": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/distribuicao/municipios": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/territorio/municipios": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/indicadores": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/fontes": {
+          "status": 200,
+          "erro": null
+        }
+      },
+      "iucn_legivel": false,
+      "views_publicas": 16
+    },
+    {
+      "migracoes": 18,
+      "ultima": "20261204120000_nome_popular_associado_por_nome_cientifico.sql",
+      "rotas": {
+        "GET /api/v1/especies?q=sint": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/especies/{id}": {
+          "status": 200,
+          "erro": null,
+          "campos_etapa3": {
+            "classificacao_vigente": false,
+            "protecao": 0,
+            "nomes_anteriores": true
+          }
+        },
+        "GET /api/v1/ocorrencias?especie": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/distribuicao/celulas": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/distribuicao/municipios": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/territorio/municipios": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/indicadores": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/fontes": {
+          "status": 200,
+          "erro": null
+        }
+      },
+      "iucn_legivel": false,
+      "views_publicas": 16
+    },
+    {
+      "migracoes": 19,
+      "ultima": "20261207120000_referencia_fauna_e_divulgacao.sql",
+      "rotas": {
+        "GET /api/v1/especies?q=sint": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/especies/{id}": {
+          "status": 200,
+          "erro": null,
+          "campos_etapa3": {
+            "classificacao_vigente": true,
+            "protecao": 0,
+            "nomes_anteriores": true
+          }
+        },
+        "GET /api/v1/ocorrencias?especie": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/distribuicao/celulas": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/distribuicao/municipios": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/territorio/municipios": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/indicadores": {
+          "status": 200,
+          "erro": null
+        },
+        "GET /api/v1/fontes": {
+          "status": 200,
+          "erro": null
+        }
+      },
+      "iucn_legivel": false,
+      "views_publicas": 20
+    }
+  ]
+}

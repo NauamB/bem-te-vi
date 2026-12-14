@@ -1,46 +1,57 @@
 import { expect, test } from "../support/fixtures";
 
-// Explorador de espécies sem banco configurado (playwright.config.ts): a API responde 503 e a interface precisa
-// dizer que a base ainda não está disponível, sem simular resultados.
-test.describe("explorador de espécies (sem dados publicados)", () => {
-  test.use({ respostasPermitidas: [/\/api\/v1\/especies/] });
+// Pesquisa da exploração (página inicial) sem banco configurado (playwright.config.ts): a API responde 503 e a
+// interface precisa dizer que a base não está disponível, sem simular resultados nem mapa.
+test.describe("pesquisa de espécies na exploração (sem dados publicados)", () => {
+  test.use({ respostasPermitidas: [/\/api\/v1\//] });
 
-  test("busca informa que a base pública ainda não está disponível e não mostra resultados", async ({ page }) => {
-    await page.goto("/explorar");
-    await expect(page.getByText("Os resultados da busca aparecem aqui.")).toBeVisible();
-    await page.getByRole("searchbox", { name: "Buscar espécie" }).fill("jatoba");
+  test("pesquisa informa que a base pública não está disponível e não mostra resultados", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByText("Pesquise uma espécie para ver onde ela foi registrada.", { exact: false })).toBeVisible();
+    await page.getByRole("searchbox", { name: "Pesquisar espécie" }).fill("jatoba");
     await page.getByRole("radio", { name: "Flora" }).check({ force: true });
-    await page.getByRole("button", { name: "Buscar", exact: true }).click();
-    await expect(page).toHaveURL(/\/explorar\?q=jatoba&grupo=flora$/);
-    await expect(page.getByText("A base pública está temporariamente indisponível.")).toBeVisible();
+    await page.getByRole("button", { name: "Pesquisar", exact: true }).click();
+    await expect(page).toHaveURL(/\/\?q=jatoba&grupo=flora$/);
+    await expect(page.getByText("A pesquisa está temporariamente indisponível.")).toBeVisible();
+    await expect(page.getByText("Mapa temporariamente indisponível.")).toBeVisible();
     await expect(page.locator("main li button")).toHaveCount(0);
   });
 
-  test("termo curto é recusado antes de consultar a API", async ({ page }) => {
+  test("termo curto é recusado antes de consultar a API de espécies", async ({ page }) => {
     const consultas: string[] = [];
     page.on("request", (r) => {
-      if (r.url().includes("/api/v1/")) consultas.push(r.url());
+      if (r.url().includes("/api/v1/especies")) consultas.push(r.url());
     });
-    await page.goto("/explorar");
-    await page.getByRole("searchbox", { name: "Buscar espécie" }).fill("ja");
-    await page.getByRole("button", { name: "Buscar", exact: true }).click();
+    await page.goto("/");
+    await page.getByRole("searchbox", { name: "Pesquisar espécie" }).fill("ja");
+    await page.getByRole("button", { name: "Pesquisar", exact: true }).click();
     await expect(page.getByText("Digite pelo menos 3 letras do nome.")).toBeVisible();
     expect(consultas).toEqual([]);
   });
 
-  test("busca vinda da página inicial já consulta a API pelo termo da URL", async ({ page }) => {
-    await page.goto("/explorar?q=hymenaea");
-    await expect(page.getByRole("searchbox", { name: "Buscar espécie" })).toHaveValue("hymenaea");
-    await expect(page.getByText("A base pública está temporariamente indisponível.")).toBeVisible();
+  test("pesquisa no endereço já consulta a API pelo termo da URL", async ({ page }) => {
+    await page.goto("/?q=hymenaea");
+    await expect(page.getByRole("searchbox", { name: "Pesquisar espécie" })).toHaveValue("hymenaea");
+    await expect(page.getByText("A pesquisa está temporariamente indisponível.")).toBeVisible();
   });
 
-  test("avisos de cobertura: nomes populares só para plantas e fungos; fauna pelo nome científico", async ({ page }) => {
-    await page.goto("/explorar");
-    const sobre = page.getByRole("complementary", { name: "Sobre a busca" });
-    await expect(sobre).toContainText("A base taxonômica atual da fauna não fornece nomes populares");
-    await expect(sobre).toContainText("Astyanax bimaculatus");
-    await expect(sobre).toContainText("Não encontrar uma espécie não significa que ela não ocorra em Mato Grosso");
+  test("trocar o grupo refaz a pesquisa atual na hora, sem enviar o formulário de novo", async ({ page }) => {
+    await page.goto("/?q=hymenaea");
+    await expect(page.getByText("A pesquisa está temporariamente indisponível.")).toBeVisible();
     await page.getByRole("radio", { name: "Fauna" }).check({ force: true });
-    await expect(page.getByText("Busque animais pelo nome científico")).toBeVisible();
+    await expect(page).toHaveURL(/\/\?q=hymenaea&grupo=fauna$/);
+    await page.getByRole("radio", { name: "Todos" }).check({ force: true });
+    await expect(page).toHaveURL(/\/\?q=hymenaea$/);
+  });
+
+  test("o grupo vale também para o mapa: o título e a consulta de distribuição mudam", async ({ page }) => {
+    const distribuicao: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().includes("/api/v1/distribuicao/municipios")) distribuicao.push(new URL(r.url()).search);
+    });
+    await page.goto("/");
+    await page.getByRole("radio", { name: "Fauna" }).check({ force: true });
+    await expect(page.getByRole("heading", { level: 2, name: "Registros públicos de fauna em Mato Grosso" })).toBeVisible();
+    await expect.poll(() => distribuicao).toContain("?grupo=fauna");
   });
 });

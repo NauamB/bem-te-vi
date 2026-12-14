@@ -1,0 +1,270 @@
+id	locationID	countryCode	establishmentMeans	occurrenceRemarks
+343	BR-SC	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica"]}
+343	BR-RJ	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica"]}
+343	BR-RS	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica"]}
+343	BR-ES	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica"]}
+343	BR-MG	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica"]}
+343	BR-SP	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica"]}
+343	BR-MS	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica"]}
+343	BR-PR	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica"]}
+6688	BR-MS	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+6688	BR-BA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+6688	BR-GO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+6688	BR-MT	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+6688	BR-PA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+6688	BR-DF	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+6688	BR-PI	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+6688	BR-MG	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+6688	BR-TO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+6688	BR-SP	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+6688	BR-PR	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+6871	BR-ES	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+6871	BR-RJ	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+6871	BR-SP	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+6917	BR-PE	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-RJ	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-BA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-MG	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-MS	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-MT	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-MA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-GO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-ES	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-PI	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-CE	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-AL	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-SP	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-TO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-PR	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6917	BR-DF	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6920	BR-CE	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Caatinga","Mata Atlântica"]}
+6920	BR-MG	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Caatinga","Mata Atlântica"]}
+6920	BR-PE	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Caatinga","Mata Atlântica"]}
+6920	BR-BA	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Caatinga","Mata Atlântica"]}
+6920	BR-ES	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Caatinga","Mata Atlântica"]}
+8360	BR-PA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+8360	BR-AM	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+8360	BR-AC	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+16719	BR-PI	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Cerrado"]}
+16719	BR-BA	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Cerrado"]}
+16719	BR-CE	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Cerrado"]}
+16719	BR-TO	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Cerrado"]}
+16719	BR-MA	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Cerrado"]}
+16719	BR-GO	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Cerrado"]}
+16719	BR-PE	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Cerrado"]}
+16721	BR-MT	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+16721	BR-RO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+16721	BR-AP	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+16721	BR-AM	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+16721	BR-RR	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+16721	BR-PA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+16721	BR-MA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+17062	BR-MA	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-BA	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-GO	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-MG	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-PI	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-PB	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-PE	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-SE	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-SP	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-AL	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-MT	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-RS	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-RJ	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-DF	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-CE	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-RN	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-ES	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-TO	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-RR	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-PA	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-MS	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-PR	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+17062	BR-RO	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+21701	BR-CE	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+21701	BR-ES	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+21701	BR-AC	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+21701	BR-MT	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+21701	BR-SC	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+21701	BR-RJ	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+21701	BR-GO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+21701	BR-PE	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+21701	BR-PR	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+21701	BR-SP	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+21701	BR-DF	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+21701	BR-MS	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+22409	BR-RO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+22409	BR-RR	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+22409	BR-AC	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+22409	BR-AM	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+86838	BR-AM	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia"]}
+92728	BR-CE	BR		{"phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+92728	BR-RS	BR		{"phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+92728	BR-SE	BR		{"phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+92728	BR-SC	BR		{"phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+92728	BR-PE	BR		{"phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+92728	BR-RR	BR		{"phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+92728	BR-AL	BR		{"phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+92728	BR-BA	BR		{"phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+92728	BR-SP	BR		{"phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+92728	BR-DF	BR		{"phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+95358	BR-SE	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-PE	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-CE	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-GO	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-RR	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-PR	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-AM	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-RJ	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-RS	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-SP	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-MG	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-PB	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-SC	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-MA	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-AL	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+95358	BR-BA	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+114085	BR-PR	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica","Pampa"]}
+114085	BR-MG	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica","Pampa"]}
+114085	BR-SC	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica","Pampa"]}
+114085	BR-CE	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica","Pampa"]}
+114085	BR-RJ	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica","Pampa"]}
+114085	BR-SP	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica","Pampa"]}
+114085	BR-BA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica","Pampa"]}
+114085	BR-MS	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica","Pampa"]}
+114085	BR-ES	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica","Pampa"]}
+114085	BR-RS	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica","Pampa"]}
+114085	BR-PE	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica","Pampa"]}
+114085	BR-MT	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Cerrado","Mata Atlântica","Pampa"]}
+114086	BR-RO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-RJ	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-AL	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-AC	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-ES	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-BA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-PI	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-MT	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-DF	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-MA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-CE	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-PE	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-MS	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-RN	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-SE	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-PB	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-PA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-MG	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-TO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-GO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+114086	BR-SP	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pantanal"]}
+126861	BR-AC	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-SC	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-PA	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-PB	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-GO	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-MT	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-PE	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-AM	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-BA	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-RN	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-DF	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-RS	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-PR	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-SP	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-ES	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-RJ	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-CE	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-MG	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-AL	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-SE	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+126861	BR-MS	BR	Exótica	{"endemism":"Não endemica","phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica","Pampa"]}
+603595	BR-SE	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-RN	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-MG	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-SP	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-GO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-MS	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-AC	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-CE	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-DF	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-AL	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-AP	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-TO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-PE	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-MT	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-PB	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-ES	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-RO	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-BA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-AM	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-RJ	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-PI	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-RR	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-MA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+603595	BR-PA	BR	Nativa	{"endemism":"Não endemica","phytogeographicDomain":["Caatinga","Cerrado","Mata Atlântica"]}
+611638	BR-SP	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+611638	BR-MG	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+611638	BR-RJ	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+611638	BR-BA	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+611638	BR-ES	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+611641	BR-SP	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+611641	BR-SC	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+611641	BR-RJ	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+611641	BR-PR	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+611641	BR-ES	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+611882	BR-AP	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+611882	BR-AM	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+611882	BR-SP	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+611882	BR-PA	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+611882	BR-ES	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+611882	BR-RO	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Amazônia","Mata Atlântica"]}
+614472	BR-SC	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-PE	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-TO	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-MS	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-ES	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-AL	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-RN	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-PA	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-MA	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-DF	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-SE	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-SP	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-PR	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-MG	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-PB	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-GO	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-RJ	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-PI	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-MT	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-CE	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-RS	BR	Exótica	{"endemism":"Não endemica"}
+614472	BR-BA	BR	Exótica	{"endemism":"Não endemica"}
+614479	BR-CE	BR	Exótica	{"endemism":"Não endemica"}
+614479	BR-RS	BR	Exótica	{"endemism":"Não endemica"}
+614479	BR-BA	BR	Exótica	{"endemism":"Não endemica"}
+614479	BR-DF	BR	Exótica	{"endemism":"Não endemica"}
+614479	BR-MA	BR	Exótica	{"endemism":"Não endemica"}
+614479	BR-RJ	BR	Exótica	{"endemism":"Não endemica"}
+614479	BR-MG	BR	Exótica	{"endemism":"Não endemica"}
+614479	BR-SP	BR	Exótica	{"endemism":"Não endemica"}
+614479	BR-PR	BR	Exótica	{"endemism":"Não endemica"}
+623952	BR-BA	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+624126	BR-AL	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+624126	BR-PE	BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+633784	BR-RN	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+633784	BR-RS	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+633784	BR-PE	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+633784	BR-SP	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+633784	BR-MA	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+633784	BR-RJ	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+633784	BR-BA	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+633784	BR-PI	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+633784	BR-SC	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+633784	BR-RR	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+633784	BR-PB	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+633784	BR-AL	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+633784	BR-GO	BR		{"phytogeographicDomain":["Amazônia","Caatinga","Cerrado","Mata Atlântica"]}
+6777		BR	Nativa	{"endemism":"Endemica","phytogeographicDomain":["Mata Atlântica"]}
+614478		BR	Exótica	{"endemism":"Não endemica"}

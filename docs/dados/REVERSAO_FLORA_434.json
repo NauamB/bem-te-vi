@@ -1,0 +1,18 @@
+{
+  "lote": 12,
+  "revertida": {
+    "restaurados": 19,
+    "especies_substituidas": 6,
+    "registros": 19,
+    "nomes_cientificos": 440,
+    "especies": 46,
+    "nomes_populares": 26,
+    "nomes_recebidos": 456,
+    "arquivos": 1,
+    "licencas": 1,
+    "lote": 1
+  },
+  "diferencas_geral": [],
+  "diferencas_existentes": [],
+  "protecao_igual": true
+}

@@ -1,0 +1,34 @@
+{
+  "descricao": "Flora e Funga do Brasil — Lista Oficial, versão v393.434: atualização incremental da v393.433 (só táxons novos e alterados e nomes populares novos)",
+  "fonte": {
+    "nome": "Flora e Funga do Brasil — Lista Oficial (Instituto de Pesquisas Jardim Botânico do Rio de Janeiro)",
+    "url": "https://ipt.jbrj.gov.br/jbrj/resource?r=lista_especies_flora_brasil"
+  },
+  "papel": "taxonomia",
+  "versao": "v393.434",
+  "versao_anterior": "v393.433",
+  "doi": "10.15468/1mtkaw",
+  "licenca": "CC-BY-4.0",
+  "licenca_evidencia": "eml.xml do pacote v393.434: \"is licensed under a Creative Commons Attribution (CC-BY) 4.0 License\" (http://creativecommons.org/licenses/by/4.0/legalcode); registro do GBIF do mesmo conjunto (DOI 10.15468/1mtkaw) com licença http://creativecommons.org/licenses/by/4.0/legalcode, conferido em 07/12/2026.",
+  "citacao": "Flora e Funga do Brasil (Constantly updated): Flora e Funga do Brasil project - Projeto Flora e Funga do Brasil. Instituto de Pesquisas Jardim Botânico do Rio de Janeiro. Dataset/Checklist. doi:10.15468/1mtkaw",
+  "obtido_em": "2026-12-07T14:00:00Z",
+  "publicado_no_ipt_em": "2026-12-01 12:03:07 (tabela de versões do IPT; 166.691 registros)",
+  "recorte": {
+    "nomes": "táxons novos e alterados em relação ao estado vigente no banco (originais como recebidos); táxons removidos só registrados",
+    "nomes_populares": "pares taxonID + nome ainda não recebidos",
+    "perfil": "não atualizado por este mecanismo (fica o da v393.433)",
+    "distribuicao": "não atualizada por este mecanismo (fica a da v393.433)"
+  },
+  "comparacao": "scripts/auditoria/comparar-flora.mjs: +440 táxons, 0 removidos, 16 alterados (6 aceitos passaram a sinônimo), +26 nomes populares",
+  "arquivos": [
+    {
+      "papel": "dwca",
+      "nome": "dwca-lista_especies_flora_brasil-v393.434.zip",
+      "url": "https://ipt.jbrj.gov.br/jbrj/archive.do?r=lista_especies_flora_brasil&v=393.434",
+      "caminho_local": "dados/originais/flora-funga/lista_especies_flora_brasil-v393.434.zip",
+      "tamanho_bytes": 20448576,
+      "sha256": "c4d5ce2d72bb4522de913ef1077ab1e6b79f9e971dff63971948f580a006d2c6",
+      "last_modified_servidor": "Tue, 01 Dec 2026 15:02:54 GMT"
+    }
+  ]
+}

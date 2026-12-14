@@ -4,7 +4,7 @@
 
 Plataforma de inteligência da biodiversidade que conectará informações sobre espécies, ocorrências e territórios, com origem identificada para cada informação. Território inicial: Mato Grosso; arquitetura preparada para expansão nacional.
 
-> **Estado: v0.1.0 — fundação (Fase 10C).** Existe apenas a página de apresentação, duas páginas informativas e a documentação. **Nenhum dado de biodiversidade, autenticação ou banco está implementado.**
+> **Estado: v0.2.0 — piloto (Fase 14).** Busca de espécies, perfil com o Assistente Bem-te-vi, mapa de registros e API pública, com dados reais de Mato Grosso (Flora e Funga do Brasil, GBIF, IBGE). Sem login nem área interna: estão fora do escopo do projeto.
 >
 > Projeto independente em desenvolvimento. Não é serviço oficial da SEMA-MT, do Governo de Mato Grosso, de universidade ou de qualquer instituição.
 
@@ -12,9 +12,10 @@ Plataforma de inteligência da biodiversidade que conectará informações sobre
 
 | Rota | Conteúdo |
 |---|---|
-| `/` | Página de apresentação (hero, biodiversidade integrada, princípios, Mato Grosso, estado do projeto) |
-| `/explorar` | Observatório público: estado "dados em preparação" e módulos previstos |
-| `/acesso` | Acesso interno em construção (sem login e sem simulação), `noindex` |
+| `/` | Página única. Abertura: fotografia de paisagem de Mato Grosso (com crédito e licença), título, busca por nome científico ou popular e sugestões. Logo abaixo (`#exploracao`): a mesma pesquisa com resultados e mapa; ao escolher uma espécie, ficha taxonômica no painel e Assistente Bem-te-vi abaixo do mapa; filtros de grupo, período, município e camada (municípios ou células de 0,1°); estado na URL: `?q=`, `grupo=`, `especie=`, `municipio=`, `de=`, `ate=`, `camada=celulas`. Fonte, licença e procedência ficam junto de cada dado (resultados, mapa, perfil e `/api/v1/fontes`), sem página institucional à parte |
+| `/especies/{id}` | Perfil da espécie: nomes (com proveniência e tratamentos), características, classificação, registros por município, situação de conservação em três níveis, Assistente Bem-te-vi (`lib/assistente/`), fontes |
+| `/explorar`, `/mapa` | Redirecionam (307) para `/`, com os mesmos parâmetros |
+| `/api/v1/*` | API pública somente leitura (ver `docs/api/API_PUBLICA_V1.md`) |
 
 ## Requisitos e comandos
 

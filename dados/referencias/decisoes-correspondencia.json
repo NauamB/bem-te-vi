@@ -1,0 +1,881 @@
+{
+  "descricao": "Registros de decisão humana para efetivar correspondências candidatas CTFB (confirmadas pelo COL XR). Cada item só pode ser efetivado com decisao.situacao = 'aprovada', decidido_por, decidido_em e justificativa preenchidos. Itens rejeitados ou não decididos não têm efeito. Decisões já registradas não são reescritas: uma decisão nova revoga a anterior por um item novo.",
+  "gerado_em": "2026-12-07T20:08:50.279Z",
+  "total": 19,
+  "propostas": [
+    {
+      "correspondencia_id": 1907,
+      "especie_id": 58026,
+      "gbif_species_key": "5204293",
+      "nome_anterior": "Astyanax eigenmanniorum",
+      "nome_destino": "Psalidodon eigenmanniorum",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "49675",
+        "nome": "Psalidodon eigenmanniorum (Cope, 1894)",
+        "familia": "Acestrorhamphidae",
+        "sinonimo_taxon_ids": [
+          "241346"
+        ],
+        "sinonimo_nomes": [
+          "Astyanax eigenmanniorum (Cope, 1894)"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "J5RC",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "D5CXF",
+        "aceito": "Psalidodon eigenmanniorum",
+        "familia": "Acestrorhamphidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 241346 (Astyanax eigenmanniorum (Cope, 1894)) é sinônimo de 49675 (Psalidodon eigenmanniorum (Cope, 1894)). COL XR: J5RC (SYNONYM) → D5CXF (Psalidodon eigenmanniorum). Família: GBIF Characidae; CTFB Acestrorhamphidae; COL Acestrorhamphidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 58026 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Psalidodon eigenmanniorum, família Acestrorhamphidae (hoje Characidae); deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 2 sinônimo(s) para o aceito (Tetragonopterus eigenmanniorum Cope, 1894; Astyanax eigenmanniorum (Cope, 1894)); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Psalidodon eigenmanniorum NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "0 registro(s) público(s) (1 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1944,
+      "especie_id": 58836,
+      "gbif_species_key": "5204269",
+      "nome_anterior": "Astyanax guianensis",
+      "nome_destino": "Makunaima guianensis",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "89394",
+        "nome": "Makunaima guianensis (Eigenmann, 1909)",
+        "familia": "Acestrorhamphidae",
+        "sinonimo_taxon_ids": [
+          "247244"
+        ],
+        "sinonimo_nomes": [
+          "Astyanax guianensis Eigenmann, 1909"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "J5S2",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "D5CRH",
+        "aceito": "Makunaima guianensis",
+        "familia": "Acestrorhamphidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 247244 (Astyanax guianensis Eigenmann, 1909) é sinônimo de 89394 (Makunaima guianensis (Eigenmann, 1909)). COL XR: J5S2 (SYNONYM) → D5CRH (Makunaima guianensis). Família: GBIF Characidae; CTFB Acestrorhamphidae; COL Acestrorhamphidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 58836 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Makunaima guianensis, família Acestrorhamphidae (hoje Characidae); deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 1 sinônimo(s) para o aceito (Astyanax guianensis Eigenmann, 1909); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Makunaima guianensis NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "6 registro(s) público(s) (11 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1933,
+      "especie_id": 57968,
+      "gbif_species_key": "5204249",
+      "nome_anterior": "Astyanax marionae",
+      "nome_destino": "Psalidodon marionae",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "73277",
+        "nome": "Psalidodon marionae (Eigenmann, 1911)",
+        "familia": "Acestrorhamphidae",
+        "sinonimo_taxon_ids": [
+          "246388"
+        ],
+        "sinonimo_nomes": [
+          "Astyanax marionae Eigenmann, 1911"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "J5T7",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "D5CX8",
+        "aceito": "Psalidodon marionae",
+        "familia": "Acestrorhamphidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 246388 (Astyanax marionae Eigenmann, 1911) é sinônimo de 73277 (Psalidodon marionae (Eigenmann, 1911)). COL XR: J5T7 (SYNONYM) → D5CX8 (Psalidodon marionae). Família: GBIF Characidae; CTFB Acestrorhamphidae; COL Acestrorhamphidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 57968 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Psalidodon marionae, família Acestrorhamphidae (hoje Characidae); deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 1 sinônimo(s) para o aceito (Astyanax marionae Eigenmann, 1911); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Psalidodon marionae NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "7 registro(s) público(s) (20 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1905,
+      "especie_id": 58094,
+      "gbif_species_key": "5204335",
+      "nome_anterior": "Astyanax xavante",
+      "nome_destino": "Psalidodon xavante",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "46488",
+        "nome": "Psalidodon xavante (Garutti & Venere, 2009)",
+        "familia": "Acestrorhamphidae",
+        "sinonimo_taxon_ids": [
+          "246651"
+        ],
+        "sinonimo_nomes": [
+          "Astyanax xavante Garutti & Venere, 2009"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "J5VS",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "D5CWV",
+        "aceito": "Psalidodon xavante",
+        "familia": "Acestrorhamphidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 246651 (Astyanax xavante Garutti & Venere, 2009) é sinônimo de 46488 (Psalidodon xavante (Garutti & Venere, 2009)). COL XR: J5VS (SYNONYM) → D5CWV (Psalidodon xavante). Família: GBIF Characidae; CTFB Acestrorhamphidae; COL Acestrorhamphidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 58094 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Psalidodon xavante, família Acestrorhamphidae (hoje Characidae); deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 1 sinônimo(s) para o aceito (Astyanax xavante Garutti & Venere, 2009); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Psalidodon xavante NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 1 para o aceito (Lambari), que só chegariam com a mesma regra",
+        "ocorrencias": "28 registro(s) público(s) (36 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1958,
+      "especie_id": 58967,
+      "gbif_species_key": "10846341",
+      "nome_anterior": "Bryconadenos tanaothoros",
+      "nome_destino": "Knodus tanaothoros",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "237261",
+        "nome": "Knodus tanaothoros (Weitzman, Menezes, Evers & Burns, 2005)",
+        "familia": "Stevardiidae",
+        "sinonimo_taxon_ids": [
+          "54560"
+        ],
+        "sinonimo_nomes": [
+          "Bryconadenos tanaothoros Weitzman, Menezes, Evers & Burns, 2005"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "NH92",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "PLG92",
+        "aceito": "Knodus tanaothoros",
+        "familia": "Stevardiidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 54560 (Bryconadenos tanaothoros Weitzman, Menezes, Evers & Burns, 2005) é sinônimo de 237261 (Knodus tanaothoros (Weitzman, Menezes, Evers & Burns, 2005)). COL XR: NH92 (SYNONYM) → PLG92 (Knodus tanaothoros). Família: GBIF Characidae; CTFB Stevardiidae; COL Stevardiidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 58967 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Knodus tanaothoros, família Stevardiidae (hoje Characidae); deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 1 sinônimo(s) para o aceito (Bryconadenos tanaothoros Weitzman, Menezes, Evers & Burns, 2005); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Knodus tanaothoros NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "16 registro(s) público(s) (41 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1938,
+      "especie_id": 58989,
+      "gbif_species_key": "7411122",
+      "nome_anterior": "Centromochlus meridionalis",
+      "nome_destino": "Ferrarissoaresia meridionalis",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "81321",
+        "nome": "Ferrarissoaresia meridionalis (Sarmento-Soares, Cabeceira, Carvalho, Zuanon & Akama, 2013)",
+        "familia": "Auchenipteridae",
+        "sinonimo_taxon_ids": [
+          "262659"
+        ],
+        "sinonimo_nomes": [
+          "Centromochlus meridionalis Sarmento-Soares, Cabeceira, Carvalho, Zuanon & Akama, 2013"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "5XHKW",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "D5FYV",
+        "aceito": "Ferrarissoaresia meridionalis",
+        "familia": "Auchenipteridae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 262659 (Centromochlus meridionalis Sarmento-Soares, Cabeceira, Carvalho, Zuanon & Akama, 2013) é sinônimo de 81321 (Ferrarissoaresia meridionalis (Sarmento-Soares, Cabeceira, Carvalho, Zuanon & Akama, 2013)). COL XR: 5XHKW (SYNONYM) → D5FYV (Ferrarissoaresia meridionalis). Família: GBIF Auchenipteridae; CTFB Auchenipteridae; COL Auchenipteridae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 58989 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Ferrarissoaresia meridionalis, família Auchenipteridae; deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 2 sinônimo(s) para o aceito (Centromochlus meridionalis Sarmento-Soares, Cabeceira, Carvalho, Zuanon & Akama, 2013; Tatia meridionalis (Sarmento-Soares, Cabeceira, Carvalho, Zuanon & Akama, 2013)); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Ferrarissoaresia meridionalis NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "3 registro(s) público(s) (16 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1917,
+      "especie_id": 59139,
+      "gbif_species_key": "2344638",
+      "nome_anterior": "Centromochlus perugiae",
+      "nome_destino": "Duringlanis perugiae",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "60146",
+        "nome": "Duringlanis perugiae (Steindachner, 1882)",
+        "familia": "Auchenipteridae",
+        "sinonimo_taxon_ids": [
+          "262664"
+        ],
+        "sinonimo_nomes": [
+          "Centromochlus perugiae Steindachner, 1882"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "5XHKV",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "D5FYN",
+        "aceito": "Duringlanis perugiae",
+        "familia": "Auchenipteridae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 262664 (Centromochlus perugiae Steindachner, 1882) é sinônimo de 60146 (Duringlanis perugiae (Steindachner, 1882)). COL XR: 5XHKV (SYNONYM) → D5FYN (Duringlanis perugiae). Família: GBIF Auchenipteridae; CTFB Auchenipteridae; COL Auchenipteridae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 59139 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Duringlanis perugiae, família Auchenipteridae; deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 2 sinônimo(s) para o aceito (Centromochlus perugiae Steindachner, 1882; Tatia perugiae Steindachner, 1882); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Duringlanis perugiae NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "0 registro(s) público(s) (2 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1924,
+      "especie_id": 59208,
+      "gbif_species_key": "2344770",
+      "nome_anterior": "Centromochlus schultzi",
+      "nome_destino": "Balroglanis schultzi",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "64822",
+        "nome": "Balroglanis schultzi (Rössel, 1962)",
+        "familia": "Auchenipteridae",
+        "sinonimo_taxon_ids": [
+          "262639"
+        ],
+        "sinonimo_nomes": [
+          "Centromochlus schultzi Rössel, 1962"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "5XHKZ",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "D5FZ2",
+        "aceito": "Balroglanis schultzi",
+        "familia": "Auchenipteridae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 262639 (Centromochlus schultzi Rössel, 1962) é sinônimo de 64822 (Balroglanis schultzi (Rössel, 1962)). COL XR: 5XHKZ (SYNONYM) → D5FZ2 (Balroglanis schultzi). Família: GBIF Auchenipteridae; CTFB Auchenipteridae; COL Auchenipteridae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 59208 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Balroglanis schultzi, família Auchenipteridae; deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 1 sinônimo(s) para o aceito (Centromochlus schultzi Rössel, 1962); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Balroglanis schultzi NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "9 registro(s) público(s) (12 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1928,
+      "especie_id": 59036,
+      "gbif_species_key": "2354987",
+      "nome_anterior": "Curimatella alburna",
+      "nome_destino": "Curimatella alburnus",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "67555",
+        "nome": "Curimatella alburnus (Müller & Troschel, 1844)",
+        "familia": "Curimatidae",
+        "sinonimo_taxon_ids": [
+          "263527"
+        ],
+        "sinonimo_nomes": [
+          "Curimatella alburna (Müller & Trosche, 1844)"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "32KBC",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "32KBB",
+        "aceito": "Curimatella alburnus",
+        "familia": "Curimatidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "correção de grafia (terminação do epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 263527 (Curimatella alburna (Müller & Trosche, 1844)) é sinônimo de 67555 (Curimatella alburnus (Müller & Troschel, 1844)). COL XR: 32KBC (SYNONYM) → 32KBB (Curimatella alburnus). Família: GBIF Curimatidae; CTFB Curimatidae; COL Curimatidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie: o nome recebido do GBIF tem a terminação do epíteto que o CTFB e o COL XR corrigiram.",
+      "impacto": {
+        "especie_e_id": "a espécie 59036 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Curimatella alburnus, família Curimatidae; deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 3 sinônimo(s) para o aceito (Anodus alburnus Müller & Troschel, 1844; Curimatella alburnus lineatus Eigenmann & Eigenmann, 1889; Curimatella alburna (Müller & Trosche, 1844)); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Curimatella alburnus NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 2 para o aceito (Llambina; Branquinha), que só chegariam com a mesma regra",
+        "ocorrencias": "1 registro(s) público(s) (2 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1967,
+      "especie_id": 59318,
+      "gbif_species_key": "8624582",
+      "nome_anterior": "Hisonotus acuen",
+      "nome_destino": "Rhinotocinclus acuen",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "246926",
+        "nome": "Rhinotocinclus acuen (Silva, Roxo & Oliveira, 2014)",
+        "familia": "Loricariidae",
+        "sinonimo_taxon_ids": [
+          "246924"
+        ],
+        "sinonimo_nomes": [
+          "Hisonotus acuen Silva, Roxo & Oliveira, 2014"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "3M4V5",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "SFYN5",
+        "aceito": "Rhinotocinclus acuen",
+        "familia": "Loricariidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 246924 (Hisonotus acuen Silva, Roxo & Oliveira, 2014) é sinônimo de 246926 (Rhinotocinclus acuen (Silva, Roxo & Oliveira, 2014)). COL XR: 3M4V5 (SYNONYM) → SFYN5 (Rhinotocinclus acuen). Família: GBIF Loricariidae; CTFB Loricariidae; COL Loricariidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 59318 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Rhinotocinclus acuen, família Loricariidae; deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 1 sinônimo(s) para o aceito (Hisonotus acuen Silva, Roxo & Oliveira, 2014); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Rhinotocinclus acuen NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "16 registro(s) público(s) (18 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1971,
+      "especie_id": 60054,
+      "gbif_species_key": "7965642",
+      "nome_anterior": "Hisonotus bockmanni",
+      "nome_destino": "Rhinotocinclus bockmanni",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "248676",
+        "nome": "Rhinotocinclus bockmanni (Carvalho & Datovo, 2012)",
+        "familia": "Loricariidae",
+        "sinonimo_taxon_ids": [
+          "48118"
+        ],
+        "sinonimo_nomes": [
+          "Hisonotus bockmanni Carvalho & Datovo, 2012"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "3M4V9",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "SFYN9",
+        "aceito": "Rhinotocinclus bockmanni",
+        "familia": "Loricariidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 48118 (Hisonotus bockmanni Carvalho & Datovo, 2012) é sinônimo de 248676 (Rhinotocinclus bockmanni (Carvalho & Datovo, 2012)). COL XR: 3M4V9 (SYNONYM) → SFYN9 (Rhinotocinclus bockmanni). Família: GBIF Loricariidae; CTFB Loricariidae; COL Loricariidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 60054 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Rhinotocinclus bockmanni, família Loricariidae; deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 1 sinônimo(s) para o aceito (Hisonotus bockmanni Carvalho & Datovo, 2012); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Rhinotocinclus bockmanni NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "0 registro(s) público(s) (1 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1898,
+      "especie_id": 58062,
+      "gbif_species_key": "2354545",
+      "nome_anterior": "Hyphessobrycon copelandi",
+      "nome_destino": "Megalamphodus copelandi",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "34695",
+        "nome": "Megalamphodus copelandi (Durbin, 1908)",
+        "familia": "Acestrorhamphidae",
+        "sinonimo_taxon_ids": [
+          "247156"
+        ],
+        "sinonimo_nomes": [
+          "Hyphessobrycon copelandi Durbin, 1908"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "3NRWR",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "TZLB5",
+        "aceito": "Megalamphodus copelandi",
+        "familia": "Acestrorhamphidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 247156 (Hyphessobrycon copelandi Durbin, 1908) é sinônimo de 34695 (Megalamphodus copelandi (Durbin, 1908)). COL XR: 3NRWR (SYNONYM) → TZLB5 (Megalamphodus copelandi). Família: GBIF Characidae; CTFB Acestrorhamphidae; COL Acestrorhamphidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 58062 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Megalamphodus copelandi, família Acestrorhamphidae (hoje Characidae); deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 1 sinônimo(s) para o aceito (Hyphessobrycon copelandi Durbin, 1908); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Megalamphodus copelandi NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "3 registro(s) público(s) (12 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1949,
+      "especie_id": 58545,
+      "gbif_species_key": "2354612",
+      "nome_anterior": "Hyphessobrycon eques",
+      "nome_destino": "Megalamphodus eques",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "157131",
+        "nome": "Megalamphodus eques (Steindachner, 1882)",
+        "familia": "Acestrorhamphidae",
+        "sinonimo_taxon_ids": [
+          "237299"
+        ],
+        "sinonimo_nomes": [
+          "Hyphessobrycon eques (Steindachner, 1882)"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "3NRX7",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "6QVZN",
+        "aceito": "Megalamphodus eques",
+        "familia": "Acestrorhamphidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 237299 (Hyphessobrycon eques (Steindachner, 1882)) é sinônimo de 157131 (Megalamphodus eques (Steindachner, 1882)). COL XR: 3NRX7 (SYNONYM) → 6QVZN (Megalamphodus eques). Família: GBIF Characidae; CTFB Acestrorhamphidae; COL Acestrorhamphidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 58545 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Megalamphodus eques, família Acestrorhamphidae (hoje Characidae); deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 6 sinônimo(s) para o aceito (Hyphessobrycon eques (Steindachner, 1882); Chirodon eques Steindachner, 1882; Tetragonopterus callistus Boulenger, 1900; Hyphessobrycon callistus (Boulenger, 1900); Hemigrammus melasopterus Eigenmann & Kennedy, 1903; Hyphessobrycon serpae Durbin, 1908); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Megalamphodus eques NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "2 registro(s) público(s) (47 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1904,
+      "especie_id": 59076,
+      "gbif_species_key": "2354571",
+      "nome_anterior": "Hyphessobrycon haraldschultzi",
+      "nome_destino": "Megalamphodus haraldschultzi",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "46228",
+        "nome": "Megalamphodus haraldschultzi (Travassos, 1960)",
+        "familia": "Acestrorhamphidae",
+        "sinonimo_taxon_ids": [
+          "247171"
+        ],
+        "sinonimo_nomes": [
+          "Hyphessobrycon haraldschultzi Travassos, 1960"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "3NRXM",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "V93XJ",
+        "aceito": "Megalamphodus haraldschultzi",
+        "familia": "Acestrorhamphidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 247171 (Hyphessobrycon haraldschultzi Travassos, 1960) é sinônimo de 46228 (Megalamphodus haraldschultzi (Travassos, 1960)). COL XR: 3NRXM (SYNONYM) → V93XJ (Megalamphodus haraldschultzi). Família: GBIF Characidae; CTFB Acestrorhamphidae; COL Acestrorhamphidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 59076 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Megalamphodus haraldschultzi, família Acestrorhamphidae (hoje Characidae); deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 1 sinônimo(s) para o aceito (Hyphessobrycon haraldschultzi Travassos, 1960); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Megalamphodus haraldschultzi NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "1 registro(s) público(s) (2 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1935,
+      "especie_id": 59096,
+      "gbif_species_key": "2354595",
+      "nome_anterior": "Hyphessobrycon luetkenii",
+      "nome_destino": "Deuterodon luetkenii",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "78021",
+        "nome": "Deuterodon luetkenii (Boulenger, 1887)",
+        "familia": "Acestrorhamphidae",
+        "sinonimo_taxon_ids": [
+          "246885"
+        ],
+        "sinonimo_nomes": [
+          "Hyphessobrycon luetkenii (Boulenger, 1887)"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "6N23X",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "D5CYF",
+        "aceito": "Deuterodon luetkenii",
+        "familia": "Acestrorhamphidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 246885 (Hyphessobrycon luetkenii (Boulenger, 1887)) é sinônimo de 78021 (Deuterodon luetkenii (Boulenger, 1887)). COL XR: 6N23X (SYNONYM) → D5CYF (Deuterodon luetkenii). Família: GBIF Characidae; CTFB Acestrorhamphidae; COL Acestrorhamphidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 59096 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Deuterodon luetkenii, família Acestrorhamphidae (hoje Characidae); deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 2 sinônimo(s) para o aceito (Tetragonopterus luetkenii Boulenger, 1887; Hyphessobrycon luetkenii (Boulenger, 1887)); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Deuterodon luetkenii NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "0 registro(s) público(s) (1 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1956,
+      "especie_id": 58112,
+      "gbif_species_key": "2354646",
+      "nome_anterior": "Hyphessobrycon megalopterus",
+      "nome_destino": "Megalamphodus megalopterus",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "191725",
+        "nome": "Megalamphodus megalopterus Eigenmann, 1915",
+        "familia": "Acestrorhamphidae",
+        "sinonimo_taxon_ids": [
+          "247189"
+        ],
+        "sinonimo_nomes": [
+          "Hyphessobrycon megalopterus (Eigenmann, 1915)"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "3NRYF",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "72VZN",
+        "aceito": "Megalamphodus megalopterus",
+        "familia": "Acestrorhamphidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 247189 (Hyphessobrycon megalopterus (Eigenmann, 1915)) é sinônimo de 191725 (Megalamphodus megalopterus Eigenmann, 1915). COL XR: 3NRYF (SYNONYM) → 72VZN (Megalamphodus megalopterus). Família: GBIF Characidae; CTFB Acestrorhamphidae; COL Acestrorhamphidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 58112 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Megalamphodus megalopterus, família Acestrorhamphidae (hoje Characidae); deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 2 sinônimo(s) para o aceito (Hyphessobrycon megalopterus (Eigenmann, 1915); Megalamphodus rogoaguae Pearson, 1924); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Megalamphodus megalopterus NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "6 registro(s) público(s) (9 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1955,
+      "especie_id": 59120,
+      "gbif_species_key": "2343988",
+      "nome_anterior": "Merodoras nheco",
+      "nome_destino": "Amblydoras nheco",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "190646",
+        "nome": "Amblydoras nheco (Higuchi, Birindelli, Sousa & Britski, 2007)",
+        "familia": "Doradidae",
+        "sinonimo_taxon_ids": [
+          "261691"
+        ],
+        "sinonimo_nomes": [
+          "Merodoras nheco Higuchi, Birindelli, Sousa & Britski, 2007"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "3ZVMY",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "D5FWV",
+        "aceito": "Amblydoras nheco",
+        "familia": "Doradidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 261691 (Merodoras nheco Higuchi, Birindelli, Sousa & Britski, 2007) é sinônimo de 190646 (Amblydoras nheco (Higuchi, Birindelli, Sousa & Britski, 2007)). COL XR: 3ZVMY (SYNONYM) → D5FWV (Amblydoras nheco). Família: GBIF Doradidae; CTFB Doradidae; COL Doradidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 59120 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Amblydoras nheco, família Doradidae; deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 1 sinônimo(s) para o aceito (Merodoras nheco Higuchi, Birindelli, Sousa & Britski, 2007); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Amblydoras nheco NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "3 registro(s) público(s) (18 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1961,
+      "especie_id": 57985,
+      "gbif_species_key": "2352514",
+      "nome_anterior": "Odontostilbe pequira",
+      "nome_destino": "Holoshesthes pequira",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "237729",
+        "nome": "Holoshesthes pequira (Steindachner, 1882)",
+        "familia": "Characidae",
+        "sinonimo_taxon_ids": [
+          "237880"
+        ],
+        "sinonimo_nomes": [
+          "Odontostilbe pequira (Steindachner, 1882)"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "48RN8",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "6LXLW",
+        "aceito": "Holoshesthes pequira",
+        "familia": "Characidae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 237880 (Odontostilbe pequira (Steindachner, 1882)) é sinônimo de 237729 (Holoshesthes pequira (Steindachner, 1882)). COL XR: 48RN8 (SYNONYM) → 6LXLW (Holoshesthes pequira). Família: GBIF Characidae; CTFB Characidae; COL Characidae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 57985 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Holoshesthes pequira, família Characidae; deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 3 sinônimo(s) para o aceito (Chirodon pequira Steindachner, 1882; Odontostilbe pequira (Steindachner, 1882); Odontostilbe trementinae Eigenmann & Kennedy, 1903); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Holoshesthes pequira NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "7 registro(s) público(s) (108 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    },
+    {
+      "correspondencia_id": 1965,
+      "especie_id": 59547,
+      "gbif_species_key": "11219030",
+      "nome_anterior": "Trichomycterus chapadensis",
+      "nome_destino": "Oreiadoglanis chapadensis",
+      "ctfb": {
+        "versao": "v1.59",
+        "taxon_id": "242728",
+        "nome": "Oreiadoglanis chapadensis (Costa & Katz, 2021)",
+        "familia": "Trichomycteridae",
+        "sinonimo_taxon_ids": [
+          "242732"
+        ],
+        "sinonimo_nomes": [
+          "Trichomycterus chapadensis Costa & Katz, 2021"
+        ]
+      },
+      "col_xr": {
+        "id_do_nome": "D5G52",
+        "situacao": "SYNONYM",
+        "id_do_aceito": "V93R2",
+        "aceito": "Oreiadoglanis chapadensis",
+        "familia": "Trichomycteridae",
+        "consulta": "API do GBIF /v2/species/match, checklistKey 7ddf754f-…, 07/12/2026"
+      },
+      "tipo": "mudança de gênero (mesmo epíteto)",
+      "evidencia": "CTFB v1.59: o táxon 242732 (Trichomycterus chapadensis Costa & Katz, 2021) é sinônimo de 242728 (Oreiadoglanis chapadensis (Costa & Katz, 2021)). COL XR: D5G52 (SYNONYM) → V93R2 (Oreiadoglanis chapadensis). Família: GBIF Trichomycteridae; CTFB Trichomycteridae; COL Trichomycteridae. Nenhum outro táxon do CTFB com o nome recebido; nenhuma outra candidata para o mesmo aceito.",
+      "justificativa_proposta": "Mesma espécie (mesmo epíteto) transferida de gênero; o CTFB e o COL XR, independentes, registram o nome recebido do GBIF como sinônimo do mesmo aceito.",
+      "impacto": {
+        "especie_e_id": "a espécie 59547 continua a mesma (id, registros e nomes não mudam de espécie)",
+        "classificacao_exibida": "passaria a ser a do CTFB: Oreiadoglanis chapadensis, família Trichomycteridae; deixa de ser \"provisória\"",
+        "sinonimos": "o CTFB registra 1 sinônimo(s) para o aceito (Trichomycterus chapadensis Costa & Katz, 2021); hoje nenhum deles entra na busca desta espécie",
+        "busca": "o nome Oreiadoglanis chapadensis NÃO passaria a ser encontrado só com a efetivação: exige registrar o nome aceito do CTFB como nome científico da espécie (regra a aprovar); o nome antigo continua sendo encontrado",
+        "nomes_populares": "0 hoje; o CTFB tem 0 para o aceito (nenhum), que só chegariam com a mesma regra",
+        "ocorrencias": "0 registro(s) público(s) (10 no total) continuam ligados à mesma espécie; nenhuma transferência",
+        "distribuicao_declarada": "passaria a mostrar BR-MT declarada pelo CTFB",
+        "lista_nacional": "nem o nome atual (sem categoria) nem o de destino constam da lista nacional"
+      },
+      "decisao": {
+        "situacao": "aguardando_decisao",
+        "decidido_por": null,
+        "decidido_em": null,
+        "justificativa": null
+      }
+    }
+  ]
+}

@@ -33,7 +33,12 @@ export async function baixar(opcoes) {
 // Lê o DwC-A e prepara as linhas para cópia. Valida a estrutura esperada antes de qualquer gravação.
 export async function lerFloraFunga() {
   const manifesto = await baixar();
-  const dwca = abrirDwca(await lerArquivo(manifesto.arquivos[0]));
+  return { manifesto, ...lerPacoteFloraFunga(await lerArquivo(manifesto.arquivos[0])) };
+}
+
+// Mesma leitura sobre um pacote já em memória (o DwC-A completo ou um recorte dele, como a amostra dos testes).
+export function lerPacoteFloraFunga(zip) {
+  const dwca = abrirDwca(zip);
   if (dwca.nucleo.tipo !== "Taxon") throw new Error(`núcleo ${dwca.nucleo.tipo} (esperado Taxon)`);
   const eml = new TextDecoder().decode(dwca.arquivo("eml.xml") ?? new Uint8Array());
   if (!/creativecommons\.org\/licenses\/by\/4\.0/.test(eml)) throw new Error("eml.xml não declara CC BY 4.0: rever licença antes de carregar");
@@ -72,11 +77,11 @@ export async function lerFloraFunga() {
     if (perfil.formas.length + perfil.habitats.length + perfil.vegetacao.length > 0) perfis.push(perfil);
   }
 
-  return { manifesto, nomes, populares, distribuicao, perfis };
+  return { nomes, populares, distribuicao, perfis };
 }
 
 // Nome canônico (sem autoria), conforme o nível taxonômico.
-const NOME_CANONICO = `case n.rank
+export const NOME_CANONICO = `case n.rank
     when 'ESPECIE' then n.genero || ' ' || n.especifico
     when 'VARIEDADE' then n.genero || ' ' || n.especifico || ' var. ' || n.infraespecifico
     when 'SUB_ESPECIE' then n.genero || ' ' || n.especifico || ' subsp. ' || n.infraespecifico
@@ -102,6 +107,7 @@ export async function carregarFloraFunga(db, dados) {
         [CODIGO_FONTE, manifesto.descricao, JSON.stringify(manifesto.recorte), manifesto.doi, manifesto.citacao, manifesto.versao, VERSAO_CONECTOR, manifesto.obtido_em],
       )
     ).rows[0].id;
+    await tx.query("insert into protegido.licenca_do_lote (lote_id, licenca, evidencia) values ($1, $2, $3)", [lote, manifesto.licenca, manifesto.licenca_evidencia]);
     for (const a of manifesto.arquivos) {
       await tx.query("insert into protegido.arquivo_original (lote_id, caminho, tipo, tamanho_bytes, sha256) values ($1, $2, 'application/zip', $3, $4)", [lote, a.url, a.tamanho_bytes, a.sha256]);
     }
@@ -171,6 +177,9 @@ export async function carregarFloraFunga(db, dados) {
        where n.lote_id = $1 and not exists (select 1 from protegido.nome_cientifico x where x.recebido_id = n.id)`,
       [lote],
     );
+
+    // 4. Índice de busca (derivado): refeito com os nomes desta carga.
+    await tx.query("select protegido.reconstruir_indice_busca()");
 
     // 5. Conferências e relatório.
     const c = (

@@ -17,14 +17,21 @@ before(async () => {
 after(() => db?.close());
 
 describe("papel bemtevi_leitura (site)", () => {
-  test("lê todas as views públicas", async () => {
+  test("lê todas as views públicas, menos avaliacao_iucn (migração 17: licença da IUCN pendente)", async () => {
+    const erroIucn = await erroDe(() => comoPapel(db, "bemtevi_leitura", "select 1 from publico.avaliacao_iucn limit 1"));
+    assert.match(erroIucn ?? "", /permission denied/);
     assert.deepEqual(viewsPublicas, [
-      "busca", "conjunto_dados", "distribuicao", "especie", "fonte", "lote", "municipio", "municipio_mapa", "nome_cientifico", "nome_popular",
-      "ocorrencia", "ocorrencia_celula", "perfil",
+      "avaliacao_iucn", "avaliacao_nacional", "busca", "busca_palavra", "classificacao_vigente", "conjunto_dados", "distribuicao", "distribuicao_declarada",
+      "especie", "especie_substituida", "fonte", "lote", "municipio", "municipio_mapa", "nome_cientifico", "nome_popular", "ocorrencia", "ocorrencia_celula",
+      "perfil", "protecao_especie",
     ]);
+    // As views de conservação têm dados sintéticos próprios em tests/banco/conservacao.test.mjs; aqui só a leitura.
+    // Distribuição declarada e espécies substituídas também (tests/banco/ctfb-referencia.test.mjs e etapa22.test.mjs).
+    const semLinhasNaBaseSintetica = new Set(["avaliacao_iucn", "avaliacao_nacional", "distribuicao_declarada", "especie_substituida"]);
     for (const view of viewsPublicas) {
+      if (view === "avaliacao_iucn") continue; // sem leitura pública: conferido acima
       const { rows } = await comoPapel(db, "bemtevi_leitura", `select count(*)::int as n from publico.${view}`);
-      assert.ok(rows[0].n > 0, `publico.${view} deveria ter linhas sintéticas`);
+      if (!semLinhasNaBaseSintetica.has(view)) assert.ok(rows[0].n > 0, `publico.${view} deveria ter linhas sintéticas`);
     }
   });
 

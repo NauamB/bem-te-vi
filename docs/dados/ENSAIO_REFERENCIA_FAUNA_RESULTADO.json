@@ -1,0 +1,249 @@
+{
+  "gerado_em": "2026-12-07T18:18:00.517Z",
+  "pasta_da_copia": "(apagada no fim)",
+  "etapas": {
+    "inicio": {
+      "migracoes": 18,
+      "especies": 60154,
+      "ultimo_id_existente": 60154,
+      "banco_bytes": 479658107
+    },
+    "plano": {
+      "especies_mt_no_ctfb": 11331,
+      "novas": 10010,
+      "ja_na_base": 1197,
+      "conflitos": {
+        "sinonimo_no_ctfb_e_nome_de_especie_da_base": 85,
+        "binomio_ambiguo_no_ctfb": 38,
+        "binomio_na_base_sem_associacao_unica": 1
+      },
+      "candidatas": {
+        "sinonimo_no_ctfb": 61,
+        "sinonimo_no_ctfb_confirmado_col_xr": 25,
+        "col_xr_aceito_unico_no_ctfb": 49
+      },
+      "provisorias_sem_correspondencia": 304,
+      "taxons_do_lote": 13434,
+      "linhas_de_distribuicao": 63183,
+      "exemplos_de_conflito": [
+        {
+          "taxon": "23051",
+          "nome": "Bario cosmops",
+          "motivo": "sinonimo_no_ctfb_e_nome_de_especie_da_base",
+          "sinonimos": [
+            "Moenkhausia cosmops"
+          ]
+        },
+        {
+          "taxon": "23116",
+          "nome": "Cylindrostethus linearis",
+          "motivo": "binomio_ambiguo_no_ctfb"
+        },
+        {
+          "taxon": "23487",
+          "nome": "Hypomasticus gomesi",
+          "motivo": "sinonimo_no_ctfb_e_nome_de_especie_da_base",
+          "sinonimos": [
+            "Leporinus gomesi"
+          ]
+        },
+        {
+          "taxon": "23491",
+          "nome": "Hydrotaea aenescens",
+          "motivo": "binomio_ambiguo_no_ctfb"
+        },
+        {
+          "taxon": "23653",
+          "nome": "Hoplisoma xinguense",
+          "motivo": "sinonimo_no_ctfb_e_nome_de_especie_da_base",
+          "sinonimos": [
+            "Corydoras xinguensis"
+          ]
+        },
+        {
+          "taxon": "23840",
+          "nome": "Lugubria strigata",
+          "motivo": "sinonimo_no_ctfb_e_nome_de_especie_da_base",
+          "sinonimos": [
+            "Crenicichla strigata"
+          ]
+        },
+        {
+          "taxon": "24001",
+          "nome": "Holopristis ocellifera",
+          "motivo": "sinonimo_no_ctfb_e_nome_de_especie_da_base",
+          "sinonimos": [
+            "Hemigrammus ocellifer"
+          ]
+        },
+        {
+          "taxon": "26181",
+          "nome": "Sceliomorpha quadridens",
+          "motivo": "binomio_ambiguo_no_ctfb"
+        }
+      ]
+    },
+    "carga": {
+      "lote": 11,
+      "nomes_recebidos": 13434,
+      "especies_novas": 10010,
+      "nomes_cientificos": 13434,
+      "sinonimos": 3403,
+      "sem_aceito_no_recorte": 0,
+      "nomes_sem_autoria": 0,
+      "distribuicoes": 63183,
+      "associacoes_novas": 1717,
+      "correspondencias_efetivas": 11900,
+      "correspondencias_candidatas": 135,
+      "segundos": 21
+    },
+    "volume": {
+      "banco_antes_bytes": 479658107,
+      "banco_depois_bytes": 512901243,
+      "acrescimo_banco_bytes": 33243136,
+      "acrescimo_por_tabela_bytes": {
+        "associacao_por_nome_cientifico": 573440,
+        "correspondencia_taxonomica": 4202496,
+        "distribuicao_declarada": 11444224,
+        "especie": 2031616,
+        "indice_busca": 4988928,
+        "nome_cientifico": 5816320,
+        "nome_recebido": 4055040
+      },
+      "acrescimo_tabelas_bytes": 33112064
+    },
+    "verificacoes": {
+      "existentes_inalterados": {
+        "mudaram": []
+      },
+      "ocorrencias_e_mapa_inalterados": {
+        "mudaram": []
+      },
+      "novas_sem_ocorrencia": 0,
+      "classificacao": [
+        {
+          "referencia": "ctfb",
+          "provisoria": false,
+          "n": 11900
+        },
+        {
+          "referencia": "gbif-taxonomia",
+          "provisoria": true,
+          "n": 304
+        }
+      ],
+      "familia_mudou_para_ctfb": 271,
+      "distribuicao": {
+        "linhas": 63183,
+        "especies": 11207,
+        "mt": 11207,
+        "especies_existentes": 1197
+      },
+      "nomes_cientificos_novos": {
+        "total": 13434,
+        "autoria_diferente_do_recebido": 0,
+        "sinonimo_em_outra_especie": 0
+      },
+      "nomes_populares_novos": {
+        "nomes": 2669,
+        "especies": 1717
+      },
+      "lista_nacional_novas": [
+        {
+          "categoria": "CR",
+          "especies": 4
+        },
+        {
+          "categoria": "EN",
+          "especies": 21
+        },
+        {
+          "categoria": "VU",
+          "especies": 41
+        }
+      ],
+      "ameacadas_66": {
+        "total": 66,
+        "na_base": 66,
+        "com_categoria_nacional": 66,
+        "declaradas_mt": 66,
+        "com_ocorrencia": 0,
+        "fora": []
+      },
+      "panthera_onca": {
+        "id": 63133,
+        "encontrada_por": "popular: Onça-pintada",
+        "ocorrencias_publicas": 0,
+        "referencia": "ctfb",
+        "versao": "v1.59",
+        "familia": "Felidae",
+        "autoria": "(Linnaeus, 1758)",
+        "sinonimos": 0,
+        "nomes_populares": [
+          "Canguçu",
+          "Jaguar",
+          "Jaguaretê",
+          "Onça-pintada",
+          "Onça-verdadeira",
+          "Yaguar",
+          "Yaguareté"
+        ],
+        "nacional": [
+          "VU (Portaria MMA nº 1.704, de 16 de junho de 2026 (Anexo I; altera a Portaria MMA nº 444/2014))"
+        ],
+        "ufs_declaradas": "BR-AC,BR-AM,BR-AP,BR-BA,BR-DF,BR-ES,BR-GO,BR-MA,BR-MG,BR-MS,BR-MT,BR-PA,BR-PI,BR-PR,BR-RJ,BR-RO,BR-RR,BR-RS,BR-SC,BR-SP,BR-TO",
+        "celulas_no_mapa": 0
+      },
+      "auditoria": {
+        "falhas": 0,
+        "totais": {
+          "T01": 0,
+          "T02": 0,
+          "T03": 0,
+          "T04": 0,
+          "T05": 0,
+          "T06": 207,
+          "T07": 106,
+          "T08": 8,
+          "T09": 152,
+          "T10": 271,
+          "N01": 0,
+          "N02": 0,
+          "N03": 0,
+          "N04": 0,
+          "N05": 0,
+          "N06": 0,
+          "N07": 109,
+          "C01": 0,
+          "C02": 0,
+          "C03": 0,
+          "C04": 0,
+          "C05": 0,
+          "C06": 10,
+          "C07": 205,
+          "C08": 1201,
+          "O01": 1,
+          "O02": 1
+        },
+        "amostras_de_falha": []
+      }
+    },
+    "reversao": {
+      "apagados": {
+        "associacoes": 1717,
+        "correspondencias": 12035,
+        "distribuicoes": 63183,
+        "nomes_cientificos": 13434,
+        "especies": 10010,
+        "nomes_recebidos": 13434,
+        "arquivos": 1,
+        "licencas": 1,
+        "lote": 1
+      },
+      "objetos_novos_restantes": 0,
+      "restricao_criterio": "CHECK ((criterio = 'binomio_identico_aceito_unico'::text))",
+      "diferencas_do_retrato_inicial": []
+    }
+  },
+  "aprovado": true
+}

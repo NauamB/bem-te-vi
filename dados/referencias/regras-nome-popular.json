@@ -1,0 +1,22 @@
+{
+  "descricao": "Regras de exclusão pública de nomes populares e as decisões humanas sobre elas. Aplicadas por scripts/banco/regras-nome-popular.mjs. A exclusão só afeta publico.nome_popular e o índice de busca; os registros originais ficam intactos.",
+  "regras": [
+    {
+      "codigo": "desconhecido",
+      "alvo": "chave",
+      "chave": "desconhecido",
+      "motivo": "marcador_sem_nome",
+      "evidencia": "Auditoria de 30/11/2026 (docs/dados/CANDIDATOS_EXCLUSAO_NOMES_POPULARES.md): 69 registros do lote Flora e Funga do Brasil v393.433, 69 espécies (67 fungos, 2 plantas), grafia única \"desconhecido\", idioma PORTUGUES. Valor marcador, não é nome popular.",
+      "proposta_por": "Claude Code (auditoria assistida, sessão de 30/11/2026)",
+      "proposta_em": "2026-11-30T21:00:00Z",
+      "decisoes": [
+        {
+          "situacao": "aprovada",
+          "decidido_por": "Responsável pelo projeto Bem-te-vi",
+          "decidido_em": "2026-11-30T21:30:00Z",
+          "justificativa": "Aprovação da exclusão pública do nome popular \"desconhecido\", identificado em 69 registros associados a 69 espécies da base Flora e Funga do Brasil, por se tratar de marcador genérico sem valor de identificação taxonômica ou informativa para consulta pública. A decisão restringe-se às camadas públicas de consulta e ao índice de busca, preservando integralmente os registros originais, sua proveniência e os mecanismos de auditoria e reversão."
+        }
+      ]
+    }
+  ]
+}

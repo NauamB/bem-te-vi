@@ -3,43 +3,37 @@
 export const site = {
   nome: "Bem-te-vi",
   titulo: "Bem-te-vi — Plataforma de Inteligência da Biodiversidade",
-  assinatura: "Mato Grosso · Flora · Fauna · Território",
+  assinatura: "Mato Grosso · Flora · Fauna · Fungos",
   descricao:
-    "Uma plataforma de inteligência da biodiversidade que conecta informações sobre espécies, ocorrências e territórios para ampliar o conhecimento sobre a natureza.",
+    "Encontre espécies de Mato Grosso pelo nome científico ou popular, conheça suas características e veja onde foram registradas, sempre com fonte e licença.",
   // Domínio oficial de produção (Vercel). Usado em metadados absolutos, robots.txt e sitemap.xml.
   url: "https://bem-te-vi-zeta.vercel.app",
-  versao: "0.1.0",
+  versao: "0.2.0",
   fase: "Projeto piloto em desenvolvimento — Mato Grosso",
   aviso:
     "Projeto independente em desenvolvimento. Não é serviço oficial de órgão público ou instituição. Os registros publicados vêm de fontes abertas citadas em cada página.",
 } as const;
 
-export type ItemNavegacao = { rotulo: string; href: string };
-
-export const navegacaoInstitucional: ItemNavegacao[] = [
-  { rotulo: "A plataforma", href: "/#plataforma" },
-  { rotulo: "Princípios", href: "/#principios" },
-  { rotulo: "Mato Grosso", href: "/#mato-grosso" },
-  { rotulo: "Estado do projeto", href: "/#estado" },
-];
-
-// Cabeçalho e menu móvel: as páginas de dados e as duas seções principais da apresentação.
-export const navegacaoPrincipal: ItemNavegacao[] = [
-  { rotulo: "A plataforma", href: "/#plataforma" },
-  { rotulo: "Mapa", href: "/mapa" },
-  { rotulo: "Indicadores", href: "/indicadores" },
-  { rotulo: "Princípios", href: "/#principios" },
-];
-
+// Página única: abertura com a busca e, logo abaixo (#exploracao), resultados e mapa. /explorar e /mapa redirecionam
+// para ela, com os mesmos parâmetros (next.config.ts): ?q=&grupo=&especie=&municipio=&de=&ate=&camada=.
 export const rotas = {
   inicio: "/",
-  explorar: "/explorar",
-  mapa: "/mapa",
-  indicadores: "/indicadores",
-  acessoInterno: "/acesso",
-  plataforma: "/#plataforma",
+  exploracao: "/#exploracao",
+  fontes: "/api/v1/fontes",
 } as const;
 
-// Páginas públicas e indexáveis que existem hoje. /acesso fica de fora (noindex); os perfis de espécie são
-// alcançados pela busca. Não incluir rotas futuras.
-export const rotasIndexaveis = [rotas.inicio, rotas.explorar, rotas.mapa, rotas.indicadores] as const;
+// Endereço da exploração com uma busca, uma espécie no mapa ou um município (perfil, links de volta), já na área
+// da exploração (#exploracao), abaixo da abertura.
+export function enderecoExploracao(p: { q?: string; grupo?: string; especie?: number; municipio?: string } = {}) {
+  const u = new URLSearchParams();
+  if (p.q) u.set("q", p.q);
+  if (p.grupo) u.set("grupo", p.grupo);
+  if (p.especie) u.set("especie", String(p.especie));
+  if (p.municipio) u.set("municipio", p.municipio);
+  const s = u.toString();
+  return s ? `/?${s}#exploracao` : "/#exploracao";
+}
+
+// Páginas públicas e indexáveis que existem hoje. Os perfis de espécie são alcançados pela busca.
+// Não incluir rotas futuras.
+export const rotasIndexaveis = [rotas.inicio] as const;

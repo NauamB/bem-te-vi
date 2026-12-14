@@ -1,0 +1,435 @@
+{
+  "gerado_em": "2026-12-11",
+  "natureza": "só tempos e contagens; sem dados, coordenadas nem credenciais",
+  "local": {
+    "roteiro": "scripts/banco/medir-tempos-etapa4.mjs",
+    "iniciado_em": "2026-12-11T17:55:45.303Z",
+    "servidor": "PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit",
+    "rodadas": [
+      {
+        "consulta_ms": [
+          1846,
+          1708,
+          1709
+        ],
+        "migracoes": [
+          {
+            "migracoes": [
+              "20261118180000"
+            ],
+            "ms": 7
+          },
+          {
+            "migracoes": [
+              "20261130120000"
+            ],
+            "ms": 2481
+          },
+          {
+            "migracoes": [
+              "20261130130000"
+            ],
+            "ms": 10
+          },
+          {
+            "migracoes": [
+              "20261130140000"
+            ],
+            "ms": 5107
+          },
+          {
+            "migracoes": [
+              "20261201120000"
+            ],
+            "ms": 11
+          },
+          {
+            "migracoes": [
+              "20261201130000"
+            ],
+            "ms": 5223
+          },
+          {
+            "migracoes": [
+              "20261201140000",
+              "20261201150000",
+              "20261202120000"
+            ],
+            "ms": 10
+          },
+          {
+            "migracoes": [
+              "20261204120000"
+            ],
+            "ms": 5263
+          },
+          {
+            "migracoes": [
+              "20261207120000"
+            ],
+            "ms": 5151
+          }
+        ],
+        "refresh_ms": [
+          5137,
+          5149
+        ],
+        "consulta_linhas": 368777,
+        "linhas_indice_19": 368777,
+        "contagens_19": {
+          "ocorrencias_publicas": 37959,
+          "especies": 60154,
+          "nomes_cientificos": 168445,
+          "nomes_populares": 18232,
+          "bytes": "317101747"
+        }
+      },
+      {
+        "consulta_ms": [
+          1727,
+          1707,
+          1726
+        ],
+        "migracoes": [
+          {
+            "migracoes": [
+              "20261118180000"
+            ],
+            "ms": 4
+          },
+          {
+            "migracoes": [
+              "20261130120000"
+            ],
+            "ms": 2475
+          },
+          {
+            "migracoes": [
+              "20261130130000"
+            ],
+            "ms": 16
+          },
+          {
+            "migracoes": [
+              "20261130140000"
+            ],
+            "ms": 5087
+          },
+          {
+            "migracoes": [
+              "20261201120000"
+            ],
+            "ms": 15
+          },
+          {
+            "migracoes": [
+              "20261201130000"
+            ],
+            "ms": 5198
+          },
+          {
+            "migracoes": [
+              "20261201140000",
+              "20261201150000",
+              "20261202120000"
+            ],
+            "ms": 10
+          },
+          {
+            "migracoes": [
+              "20261204120000"
+            ],
+            "ms": 5220
+          },
+          {
+            "migracoes": [
+              "20261207120000"
+            ],
+            "ms": 5110
+          }
+        ],
+        "refresh_ms": [
+          5084,
+          5075
+        ],
+        "consulta_linhas": 368777,
+        "linhas_indice_19": 368777,
+        "contagens_19": {
+          "ocorrencias_publicas": 37959,
+          "especies": 60154,
+          "nomes_cientificos": 168445,
+          "nomes_populares": 18232,
+          "bytes": "317109939"
+        }
+      },
+      {
+        "consulta_ms": [
+          1754,
+          1710,
+          1731
+        ],
+        "migracoes": [
+          {
+            "migracoes": [
+              "20261118180000"
+            ],
+            "ms": 4
+          },
+          {
+            "migracoes": [
+              "20261130120000"
+            ],
+            "ms": 2495
+          },
+          {
+            "migracoes": [
+              "20261130130000"
+            ],
+            "ms": 10
+          },
+          {
+            "migracoes": [
+              "20261130140000"
+            ],
+            "ms": 5151
+          },
+          {
+            "migracoes": [
+              "20261201120000"
+            ],
+            "ms": 11
+          },
+          {
+            "migracoes": [
+              "20261201130000"
+            ],
+            "ms": 5347
+          },
+          {
+            "migracoes": [
+              "20261201140000",
+              "20261201150000",
+              "20261202120000"
+            ],
+            "ms": 10
+          },
+          {
+            "migracoes": [
+              "20261204120000"
+            ],
+            "ms": 5324
+          },
+          {
+            "migracoes": [
+              "20261207120000"
+            ],
+            "ms": 5167
+          }
+        ],
+        "refresh_ms": [
+          5161,
+          5140
+        ],
+        "consulta_linhas": 368777,
+        "linhas_indice_19": 368777,
+        "contagens_19": {
+          "ocorrencias_publicas": 37959,
+          "especies": 60154,
+          "nomes_cientificos": 168445,
+          "nomes_populares": 18232,
+          "bytes": "317101747"
+        }
+      }
+    ],
+    "contagens_modelo": {
+      "ocorrencias_publicas": 37959,
+      "especies": 60154,
+      "nomes_cientificos": 168445,
+      "nomes_populares": 18232,
+      "bytes": "258266803"
+    },
+    "terminado_em": "2026-12-11T17:58:31.777Z"
+  },
+  "remoto": {
+    "natureza": "só leitura (BEGIN READ ONLY), papel postgres pelo pooler de sessão",
+    "prevalidacao_11_12": {
+      "consulta_ms": 5864,
+      "linhas": 368777
+    },
+    "repeticao": {
+      "inicio": "2026-12-11T17:56:00.446Z",
+      "fim": "2026-12-11T17:57:55.179Z",
+      "ida_volta_ms": [
+        180,
+        160,
+        171,
+        159,
+        170
+      ],
+      "consulta": [
+        {
+          "em": "17:56:08",
+          "ms": 6501,
+          "linhas": 368777
+        },
+        {
+          "em": "17:56:30",
+          "ms": 6383,
+          "linhas": 368777
+        },
+        {
+          "em": "17:56:51",
+          "ms": 6135,
+          "linhas": 368777
+        },
+        {
+          "em": "17:57:12",
+          "ms": 6220,
+          "linhas": 368777
+        },
+        {
+          "em": "17:57:33",
+          "ms": 6301,
+          "linhas": 368777
+        }
+      ],
+      "explain": {
+        "execucao_ms": 5876,
+        "planejamento_ms": 0,
+        "shared_hit": 37694,
+        "shared_read": 0,
+        "temp_read": 3789,
+        "temp_written": 5874,
+        "workers": null
+      },
+      "config": [
+        {
+          "nome": "effective_cache_size",
+          "valor": "49152",
+          "unidade": "8kB",
+          "origem": "configuration file"
+        },
+        {
+          "nome": "idle_in_transaction_session_timeout",
+          "valor": "0",
+          "unidade": "ms",
+          "origem": "default"
+        },
+        {
+          "nome": "idle_session_timeout",
+          "valor": "0",
+          "unidade": "ms",
+          "origem": "default"
+        },
+        {
+          "nome": "jit",
+          "valor": "off",
+          "unidade": null,
+          "origem": "configuration file"
+        },
+        {
+          "nome": "lock_timeout",
+          "valor": "0",
+          "unidade": "ms",
+          "origem": "default"
+        },
+        {
+          "nome": "maintenance_work_mem",
+          "valor": "32768",
+          "unidade": "kB",
+          "origem": "configuration file"
+        },
+        {
+          "nome": "max_parallel_workers_per_gather",
+          "valor": "1",
+          "unidade": null,
+          "origem": "configuration file"
+        },
+        {
+          "nome": "max_worker_processes",
+          "valor": "6",
+          "unidade": null,
+          "origem": "configuration file"
+        },
+        {
+          "nome": "shared_buffers",
+          "valor": "28672",
+          "unidade": "8kB",
+          "origem": "configuration file"
+        },
+        {
+          "nome": "statement_timeout",
+          "valor": "120000",
+          "unidade": "ms",
+          "origem": "session"
+        },
+        {
+          "nome": "tcp_keepalives_idle",
+          "valor": "1800",
+          "unidade": "s",
+          "origem": "default"
+        },
+        {
+          "nome": "transaction_timeout",
+          "valor": "0",
+          "unidade": "ms",
+          "origem": "default"
+        },
+        {
+          "nome": "work_mem",
+          "valor": "2184",
+          "unidade": "kB",
+          "origem": "configuration file"
+        }
+      ],
+      "por_papel": [
+        {
+          "papel": "(todos)",
+          "banco": "postgres",
+          "setconfig": [
+            "app.settings.jwt_exp=3600"
+          ]
+        },
+        {
+          "papel": "anon",
+          "banco": "(todos)",
+          "setconfig": [
+            "statement_timeout=3s"
+          ]
+        },
+        {
+          "papel": "authenticated",
+          "banco": "(todos)",
+          "setconfig": [
+            "statement_timeout=8s"
+          ]
+        },
+        {
+          "papel": "authenticator",
+          "banco": "(todos)",
+          "setconfig": [
+            "session_preload_libraries=supautils, safeupdate",
+            "statement_timeout=8s",
+            "lock_timeout=8s"
+          ]
+        },
+        {
+          "papel": "bemtevi_site",
+          "banco": "(todos)",
+          "setconfig": [
+            "default_transaction_read_only=on",
+            "statement_timeout=8s",
+            "search_path=publico"
+          ]
+        },
+        {
+          "papel": "postgres",
+          "banco": "(todos)",
+          "setconfig": [
+            "search_path=\"\\$user\", public, extensions"
+          ]
+        }
+      ]
+    }
+  }
+}

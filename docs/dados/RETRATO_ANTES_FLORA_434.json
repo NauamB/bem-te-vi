@@ -1,0 +1,137 @@
+{
+  "ultimo_id": 70164,
+  "banco_bytes": 504184955,
+  "tabelas_bytes": {
+    "arquivo_original": 49152,
+    "associacao_por_nome_cientifico": 761856,
+    "atualizacao_referencia": 24576,
+    "avaliacao_nacional_recebida": 1916928,
+    "conjunto_dados": 352256,
+    "correspondencia_taxonomica": 4202496,
+    "decisao_regra_nome_popular": 49152,
+    "decisao_tratamento_nome_popular": 49152,
+    "distribuicao_declarada": 2605056,
+    "distribuicao_recebida": 2416640,
+    "especie": 15491072,
+    "especie_substituida": 16384,
+    "fonte": 32768,
+    "indice_busca": 63504384,
+    "licenca_do_lote": 32768,
+    "lista_referencia": 32768,
+    "lote": 65536,
+    "municipio": 13205504,
+    "nome_cientifico": 76644352,
+    "nome_popular_recebido": 12263424,
+    "nome_popular_tratado": 32768,
+    "nome_recebido": 66928640,
+    "ocorrencia": 80707584,
+    "ocorrencia_municipio": 18079744,
+    "ocorrencia_recebida": 106143744,
+    "perfil_recebido": 19865600,
+    "politica_protecao": 16384,
+    "regra_divulgacao": 32768,
+    "regra_nome_popular": 65536,
+    "revisao_conjunto": 147456,
+    "taxon_sensivel": 483328,
+    "tratamento_nome_popular": 49152,
+    "uf": 499712
+  },
+  "geral": {
+    "especie": {
+      "h": "f8a55e7a83bf98ee36cc5f80d6500487",
+      "n": 70164
+    },
+    "nome_cientifico": {
+      "h": "f1a7364a995c84387a2cc22ae2f2e0ce",
+      "n": 181879
+    },
+    "nome_recebido": {
+      "h": "dcdd34a2378405b76e9e2f89f81df35a",
+      "n": 218134
+    },
+    "nome_popular_recebido": {
+      "h": "68c6d04c74e018fadb882cdc1623d3d2",
+      "n": 71501
+    },
+    "associacao": {
+      "h": "d221e59160b6ef2f3d53d514a64dd71d",
+      "n": 1890
+    },
+    "lote": {
+      "h": "b2b899cee7cbfaddeb8945392c5eca00",
+      "n": 11
+    },
+    "ocorrencia": {
+      "h": "290627f928a51d094ebb2cc45b828deb",
+      "n": 131587
+    },
+    "avaliacao_nacional_recebida": {
+      "h": "b6d5b75bd1bf69291af1c0610897ad16",
+      "n": 5034
+    },
+    "indice_busca": {
+      "h": "f06cde67804458b3f5f4cd13948bc756",
+      "n": 401785
+    },
+    "v_ocorrencia": {
+      "h": "2c5f412b697ce0c784ec1ad23bf97cb7",
+      "n": 37959
+    },
+    "v_municipio": {
+      "h": "b501a4797de382cf249e74c093303227",
+      "n": 142
+    },
+    "v_celulas": {
+      "h": "673bea28ff30a06f4d963ab7c6a9ce7b",
+      "n": 37959
+    },
+    "v_nome_popular": {
+      "h": "37042ea4433d628b954634508befbb04",
+      "n": 21501
+    },
+    "v_avaliacao_nacional": {
+      "h": "e3891a1a6f46dd52d363a6a4939ab142",
+      "n": 3833
+    },
+    "taxon_sensivel": {
+      "h": "0b224c2062d696a850eb84ce4ca4f6d0",
+      "n": 3970
+    },
+    "lista_referencia": {
+      "h": "7cc84fa9f96ea43a551362f1079f86e1",
+      "n": 6
+    }
+  },
+  "existentes": {
+    "especie": {
+      "h": "f8a55e7a83bf98ee36cc5f80d6500487",
+      "n": 70164
+    },
+    "nome_cientifico": {
+      "h": "f1a7364a995c84387a2cc22ae2f2e0ce",
+      "n": 181879
+    },
+    "v_nome_popular": {
+      "h": "37042ea4433d628b954634508befbb04",
+      "n": 21501
+    },
+    "v_avaliacao_nacional": {
+      "h": "e3891a1a6f46dd52d363a6a4939ab142",
+      "n": 3833
+    },
+    "busca_existentes": {
+      "h": "f06cde67804458b3f5f4cd13948bc756",
+      "n": 401785
+    }
+  },
+  "protecao": [
+    {
+      "protecao": "celula_0_1_grau",
+      "n": 37539
+    },
+    {
+      "protecao": "municipio",
+      "n": 420
+    }
+  ]
+}

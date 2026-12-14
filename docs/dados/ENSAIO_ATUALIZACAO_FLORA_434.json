@@ -1,0 +1,132 @@
+{
+  "aplicada": {
+    "situacao": "aplicada",
+    "lote": 12,
+    "originais": 456,
+    "especies_novas": 46,
+    "nomes_cientificos_novos": 440,
+    "nomes_populares_novos": 26,
+    "registros_de_mudanca": 19,
+    "especies_substituidas": 6,
+    "adicionados": 440,
+    "alterados": 16,
+    "removidos": 0,
+    "aceitos_que_viraram_sinonimo": [
+      {
+        "nome": "Pleurophora anomala (A.St.-Hil.) Koehne",
+        "especie_id": 3852,
+        "substituta_id": 70194
+      },
+      {
+        "nome": "Pleurophora saccocarpa Koehne",
+        "especie_id": 3853,
+        "substituta_id": 70196
+      },
+      {
+        "nome": "Waltheria bracteosa A.St.-Hil. & Naudin",
+        "especie_id": 4210,
+        "substituta_id": 70203
+      },
+      {
+        "nome": "Waltheria macropoda Turcz.",
+        "especie_id": 4213,
+        "substituta_id": 70204
+      },
+      {
+        "nome": "Waltheria operculata Rose",
+        "especie_id": 13022,
+        "substituta_id": 70205
+      },
+      {
+        "nome": "Pleurophora pulchra J.A.Siqueira, Cotarelli, J.F.B.Pastore & T.B.Cavalc.",
+        "especie_id": 43294,
+        "substituta_id": 70195
+      }
+    ],
+    "nomes_alterados": 10,
+    "nomes_que_seguiram_a_especie": 3,
+    "segundos": 8
+  },
+  "verificacoes": {
+    "especies": {
+      "antes": 70164,
+      "depois": 70210
+    },
+    "ids_existentes_preservados": true,
+    "substituidas": [
+      {
+        "especie": "Pleurophora anomala",
+        "especie_id": 3852,
+        "substituta": "Discarpella anomala",
+        "substituta_id": 70194,
+        "nomes_restantes_na_antiga": 0
+      },
+      {
+        "especie": "Pleurophora saccocarpa",
+        "especie_id": 3853,
+        "substituta": "Discarpella saccocarpa",
+        "substituta_id": 70196,
+        "nomes_restantes_na_antiga": 0
+      },
+      {
+        "especie": "Waltheria bracteosa",
+        "especie_id": 4210,
+        "substituta": "Stegowaltheria bracteosa",
+        "substituta_id": 70203,
+        "nomes_restantes_na_antiga": 0
+      },
+      {
+        "especie": "Waltheria macropoda",
+        "especie_id": 4213,
+        "substituta": "Stegowaltheria macropoda",
+        "substituta_id": 70204,
+        "nomes_restantes_na_antiga": 0
+      },
+      {
+        "especie": "Waltheria operculata",
+        "especie_id": 13022,
+        "substituta": "Stegowaltheria operculata",
+        "substituta_id": 70205,
+        "nomes_restantes_na_antiga": 0
+      },
+      {
+        "especie": "Pleurophora pulchra",
+        "especie_id": 43294,
+        "substituta": "Discarpella pulchra",
+        "substituta_id": 70195,
+        "nomes_restantes_na_antiga": 0
+      }
+    ],
+    "nomes_populares_novos_publicos": 25,
+    "busca_nome_corrigido": [
+      {
+        "texto": "Pyracantha koidzumii"
+      }
+    ],
+    "ocorrencias_alteradas": [],
+    "auditoria": {
+      "falhas": 0,
+      "amostras": []
+    },
+    "segunda_aplicacao": "ja_aplicada",
+    "diferencas_residuais": {
+      "adicionados": 0,
+      "alterados": 0,
+      "removidos": 0,
+      "populares": 0
+    }
+  },
+  "revertida": {
+    "restaurados": 19,
+    "especies_substituidas": 6,
+    "registros": 19,
+    "nomes_cientificos": 440,
+    "especies": 46,
+    "nomes_populares": 26,
+    "nomes_recebidos": 456,
+    "arquivos": 1,
+    "licencas": 1,
+    "lote": 1
+  },
+  "diferencas_apos_reverter": []
+}

@@ -3,10 +3,12 @@
 /*
  * Identidade visual Bem-te-vi (Fase 11.5A) — tokens do sistema. Guia: docs/identidade/IDENTIDADE_VISUAL.md.
  *
- * Verde é a cor institucional (floresta, flora); azul-água representa rios e o Pantanal; laranja é o único
- * acento de ação e de foco (o "ponto de observação" da marca); terra marca o Cerrado. Contrastes (WCAG 2.2):
- *   branco sobre verde-600/800/950 ≥ 6,6:1 · branco sobre agua-600 4,7:1 · verde-950 sobre laranja-500 5,2:1
- *   laranja-600 sobre branco 5,2:1 · tinta-600 sobre branco 7,3:1. Nunca texto branco sobre laranja-500 (2,8:1).
+ * Verde é a cor institucional (floresta, flora); azul-ciência marca informação, fontes e o Assistente; azul-água
+ * representa rios e o Pantanal; laranja é o único acento de ação e de foco (o "ponto de observação" da marca);
+ * terra marca o Cerrado. Contrastes (WCAG 2.2):
+ *   branco sobre verde-600/800/950 ≥ 6,6:1 · branco sobre agua-600 4,7:1 · branco sobre azul-600 7,0:1
+ *   azul-700 sobre azul-50 8,9:1 · verde-950 sobre laranja-500 5,2:1 · laranja-600 sobre branco 5,2:1
+ *   tinta-600 sobre branco 7,3:1. Nunca texto branco sobre laranja-500 (2,8:1).
  */
 @theme {
   --color-verde-50: #eaf4ee;
@@ -33,6 +35,14 @@
   --color-agua-400: #4fa3c0;
   --color-agua-600: #247c9b;
   --color-agua-800: #164f64;
+
+  --color-azul-50: #eef3fb;
+  --color-azul-100: #dbe6f6;
+  --color-azul-200: #b5cbec;
+  --color-azul-400: #5b86cc;
+  --color-azul-600: #2a56a3;
+  --color-azul-700: #20457f;
+  --color-azul-900: #142c52;
 
   --color-terra-400: #c98a4b;
   --color-terra-600: #9a5f2a;

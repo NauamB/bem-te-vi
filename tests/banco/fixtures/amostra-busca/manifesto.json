@@ -1,0 +1,109 @@
+{
+  "descricao": "Amostra real e versionada da consulta de espécies (Fase 12.1.1). Recorte dos originais, sem alteração de conteúdo.",
+  "gerada_por": "scripts/testes/amostra-busca.mjs",
+  "sha256_com_fim_de_linha": "LF",
+  "fontes": [
+    {
+      "papel": "flora e fungos: nomes científicos, sinônimos e nomes populares",
+      "nome": "Flora e Funga do Brasil — Lista Oficial (Instituto de Pesquisas Jardim Botânico do Rio de Janeiro)",
+      "versao": "v393.433",
+      "doi": "10.15468/1mtkaw",
+      "licenca": "CC-BY-4.0",
+      "citacao": "Flora e Funga do Brasil (Constantly updated): Flora e Funga do Brasil project - Projeto Flora e Funga do Brasil. Instituto de Pesquisas Jardim Botânico do Rio de Janeiro. Dataset/Checklist. doi:10.15468/1mtkaw",
+      "obtido_em": "2026-11-16T18:22:12Z",
+      "original": {
+        "url": "https://ipt.jbrj.gov.br/jbrj/archive.do?r=lista_especies_flora_brasil&v=393.433",
+        "sha256": "bb31878e0a1df9eed2a25a6ced5ea2bf22f616a12befd600a6352d3a5deedc57"
+      },
+      "alteracao": "apenas seleção de linhas; meta.xml e eml.xml inteiros",
+      "selecao": {
+        "todos_com_prefixo": [
+          "ipe-roxo",
+          "pequi",
+          "tuiuiu",
+          "lambari"
+        ],
+        "primeiros_com_nome_exato": {
+          "desconhecido": 3,
+          "eucalipto": 3
+        },
+        "primeiros_com_palavra_no_meio": {
+          "roxo": 3
+        },
+        "taxons_explicitos": [
+          "21701",
+          "86838",
+          "624126",
+          "623952"
+        ],
+        "regra": "táxons ordenados pelo taxonID numérico; entram também os nomes aceitos dos sinônimos escolhidos"
+      },
+      "taxons_selecionados": [
+        "343",
+        "6688",
+        "6777",
+        "6871",
+        "6917",
+        "6920",
+        "7095",
+        "8360",
+        "16719",
+        "16721",
+        "17062",
+        "21701",
+        "22409",
+        "86838",
+        "92728",
+        "92784",
+        "95358",
+        "114085",
+        "114086",
+        "114285",
+        "114290",
+        "123098",
+        "126861",
+        "603595",
+        "611638",
+        "611641",
+        "611882",
+        "614472",
+        "614478",
+        "614479",
+        "623952",
+        "624126",
+        "633784"
+      ]
+    },
+    {
+      "papel": "fauna: classificação atribuída pelo GBIF (referência provisória, sem nomes populares)",
+      "nome": "GBIF Backbone Taxonomy",
+      "versao": "2023-08-28",
+      "doi": "10.15468/39omei",
+      "licenca": "CC-BY-4.0",
+      "citacao": "GBIF Secretariat (2023). GBIF Backbone Taxonomy. Checklist dataset https://doi.org/10.15468/39omei",
+      "obtido_em": "2026-11-16T20:16:15.611Z",
+      "original": {
+        "url": "https://api.gbif.org/v1/occurrence/download/request/0010861-261110092616502.zip",
+        "doi": "10.15468/dl.msfnuh",
+        "sha256": "4f58628198a9ede7b5fcb34468c5de27dd512a5f71476d35b6ec65548b450cf7"
+      },
+      "alteracao": "só os campos species, speciesKey, kingdom, phylum, class, order, family, genus da ocorrência de menor gbifID de cada espécie; nenhum dado da ocorrência",
+      "especies": [
+        "Astyanax bimaculatus",
+        "Hoplias malabaricus"
+      ]
+    }
+  ],
+  "arquivos": {
+    "fauna-gbif-taxonomia.tsv": "9dec54a12ec025d20b690156dd59640ede4624100665001f043d203d7e954dfe",
+    "flora-funga/distribution.txt": "1d991c299d8541b604d7fac8c3ddd56c59429e7d6039e19a905f7d5bc3e5f785",
+    "flora-funga/eml.xml": "fcdd0d2078ead115aca2e5e5f1687ff3b1e64565d9552f01fee68a873b5442d7",
+    "flora-funga/meta.xml": "81d4a4936cca92009107cea66a7f51076c88a31b0082e068a90da4175ed940a1",
+    "flora-funga/reference.txt": "3010f379b8b6456c1f51a43dfc20007cf1048edca6075bd0b7c22b706d3d61eb",
+    "flora-funga/resourcerelationship.txt": "58e9201e8afea63943d1fcfcbd0dd289ea36f340df65caab01f096b90b93e71e",
+    "flora-funga/speciesprofile.txt": "207a297f7a296d74b0be1fc02278d554fbee500b9903c9d36238726a56fa78d0",
+    "flora-funga/taxon.txt": "a2c9180e75ccf4e4095f06f05738f2ee9812f760e6111d027894ff00cb764d13",
+    "flora-funga/typesandspecimen.txt": "fd3780b41c31f169fc621eb9588b4a50ad817c12b09817984a2716f0fc4a22bb",
+    "flora-funga/vernacularname.txt": "e1e63995bbe76ff9d359c86ca8e12b8129c9803158291d0d5beb994ef4369197"
+  }
+}

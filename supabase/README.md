@@ -2,18 +2,18 @@
 
 PostgreSQL + PostGIS. Modelo e decisões: `docs/arquitetura/ADR-0001-arquitetura-do-piloto.md`.
 
-**Situação (23/11/2026):**
+**Situação (09/12/2026; estado remoto = último conhecido, de 02/12, não reconferido):**
 - **Supabase** (`bem-te-vi`, Free, `sa-east-1`):
-  - migrações 1 a 8 aplicadas; a 9 (`leitura_sem_schema_extensions`) ainda não, por bloqueio de rede em 23/11;
-  - referências publicadas (malha municipal do IBGE 2025 e Flora e Funga do Brasil v393.433);
-  - ocorrências publicadas em 18/11/2026 (Cenário B, só conjuntos aprovados): 119 conjuntos, 37.959 registros
-    públicos (flora 27.495, fauna 10.464); cerca de 281 MB de 500 MB;
+  - migrações 1 a 8 aplicadas; **9 a 19 não aplicadas** (o código atual exige 1 a 17 para a busca e o perfil);
+  - referências (malha municipal do IBGE 2025, Flora e Funga do Brasil v393.433) e ocorrências de 18/11/2026 (Cenário B,
+    só conjuntos aprovados): 119 conjuntos, 37.959 registros públicos (flora 27.495, fauna 10.464); 268 MB de 500 MB;
   - papel de login do site `bemtevi_site` (só herda `bemtevi_leitura`, somente leitura).
-- **Banco local:** arquivo completo (originais, rejeitados e pendentes), com as migrações 1 a 9.
-- **API pública** (`/api/v1`): validada com os dados reais pelo servidor local em 18/11/2026. Em produção (Vercel)
-  responde 503 até `BANCO_LEITURA_URL` ser configurada lá (`docs/api/API_PUBLICA_V1.md`).
-- **Publicação de ocorrências:** escrita remota de novo bloqueada no código (`PUBLICACAO_REMOTA_LIBERADA = false`);
-  ver `docs/operacao/PUBLICACAO_DE_OCORRENCIAS.md`.
+- **Banco local:** arquivo completo (originais, rejeitados e pendentes), com as migrações 1 a 19 e os lotes 1 a 12.
+- **Preparação da atualização remota (Etapa 4, só local):** sequência 9 → 19 e publicação do bloco C ensaiadas no
+  PostgreSQL descartável; plano em `docs/operacao/PLANO_OPERACIONAL.md`; relatório em
+  `docs/infra/ETAPA4_PREPARACAO_LOCAL.md`. Nada remoto autorizado.
+- **Publicação:** escrita remota bloqueada no código (`EXECUCAO_REMOTA_LIBERADA = false` no adaptador;
+  `PUBLICACAO_REMOTA_LIBERADA = false` no publicador de ocorrências).
 
 ## Estrutura
 

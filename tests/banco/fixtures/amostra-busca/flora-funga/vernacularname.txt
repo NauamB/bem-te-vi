@@ -1,0 +1,108 @@
+id	vernacularName	language	locality
+343	embira	PORTUGUES	
+343	farinha-seca	PORTUGUES	
+343	gramixinga	PORTUGUES	
+343	guamixinga	PORTUGUES	
+343	guamuxinga	PORTUGUES	
+343	guarataia	PORTUGUES	
+343	guataia	PORTUGUES	
+343	guatambu	PORTUGUES	
+343	marfim	PORTUGUES	
+343	pau-cetim	PORTUGUES	
+343	pau-liso	PORTUGUES	
+343	pau-marfim	PORTUGUES	
+343	pequiá-mamona	PORTUGUES	
+6777	bacuparí-de-cipó	PORTUGUES	
+6777	fruta-de-macaco	PORTUGUES	
+6777	bacuparí-cipó-roxo	PORTUGUES	sul
+6871	pau-mandioca	PORTUGUES	
+6871	pequiá-amarelo	PORTUGUES	
+6688	pequi	PORTUGUES	Centro-Oeste
+7095	corda-de-viola	PORTUGUES	
+7095	jetirana	PORTUGUES	
+7095	jetirana-cabeluda	PORTUGUES	
+7095	jetirana-de-batata	PORTUGUES	
+7095	batatão-roxo	PORTUGUES	
+8360	trevo-roxo	PORTUGUES	Acre
+6917	pequi	PORTUGUES	ES, BA
+6917	cerne-amarelo	PORTUGUES	SP
+6917	maria-preta	PORTUGUES	Goiás, Minas Gerais
+6917	merindiba	PORTUGUES	Ceará, Goiás
+6917	garrote	PORTUGUES	MG
+6917	pau-sangue	PORTUGUES	MG
+6920	mameluco	PORTUGUES	Pernambuco
+6920	araçá-d‘água	PORTUGUES	Bahia
+6920	capitão-do-campo	PORTUGUES	Bahia
+6920	pelada	PORTUGUES	Espírirto Santo (Sudeste), Minas Gerais (Sudeste)
+6920	pequi-doce	PORTUGUES	Espírirto Santo (Sudeste), Minas Gerais (Sudeste)
+16719	pequi-branco	PORTUGUES	Nordeste
+16721	pequi	PORTUGUES	Norte
+16721	pequia	PORTUGUES	Norte
+17062	tayuiá-de-pimenta	PORTUGUES	BA
+17062	abobora-do-mato	PORTUGUES	BA
+17062	tuiriru	PORTUGUES	
+17062	tuiuiu	PORTUGUES	PE
+17062	tajujá	PORTUGUES	PE
+17062	abobrinha-do-mato	PORTUGUES	RJ
+17062	tayuya-de-fruta-encarnada	PORTUGUES	RJ
+17062	tayuya	PORTUGUES	
+17062	cabeça-de-negro	PORTUGUES	PE, BA
+17062	gerimum--bravo	PORTUGUES	PE
+17062	batata-de-teiu	PORTUGUES	BA
+17062	guardião	PORTUGUES	BA
+17062	raíz-de-bugre	PORTUGUES	BA
+21701	camarão-amarelo	PORTUGUES	
+21701	camarã0	PORTUGUES	
+21701	planta-camarão	PORTUGUES	
+22409	pequí	PORTUGUES	Acre
+22409	piquiarana	PORTUGUES	Acre
+22409	piquirana	PORTUGUES	Acre
+86838	maronilla	ESPANHOL	Peru
+86838	num-chí-(dialeto-ticuna)	ESPANHOL	Brasil e Colômbia
+92728	desconhecido	PORTUGUES	
+92784	desconhecido	PORTUGUES	
+95358	desconhecido	PORTUGUES	
+114285	ipe-cabroe	PORTUGUES	
+114285	ipe-roxo	PORTUGUES	
+114285	pau-d'arco-roxo	PORTUGUES	
+114290	ipe-preto	PORTUGUES	
+114290	ipe-rosa	PORTUGUES	
+114290	ipe-roxo	PORTUGUES	
+123098	pequi-mirindiba	PORTUGUES	ES
+123098	amarelinho	PORTUGUES	SP
+126861	lambari	PORTUGUES	Brasil
+126861	lambari-roxo	PORTUGUES	Brasil
+126861	trapoeraba-zebra	PORTUGUES	Brasil
+126861	judeu-errante	PORTUGUES	Brasil
+126861	onda-do-mar	PORTUGUES	Brasil
+611882	pequi-mirindiba	PORTUGUES	Espírito Santo
+611882	tanimbuca	PORTUGUES	Amazonas
+611882	cinzeiro	PORTUGUES	Amapá
+611638	pequi-izaias	PORTUGUES	Espírito Santo
+611638	piquí-doce	PORTUGUES	Bahia
+611638	piuna	PORTUGUES	Rio de Janeiro
+611641	guarajuva	PORTUGUES	Santa Catarina
+611641	pequi-gigante	PORTUGUES	Espírito Santo
+611641	pindahyba	PORTUGUES	Rio de Janeiro
+611641	garajuva	PORTUGUES	Santa Catarina
+614472	lemon-scented-spotted-gum	INGLES	Austrália
+614472	lemon-scented-gum-tree	INGLES	Austrália
+614472	spotted-gum	INGLES	Austrália
+614472	eucalipto-limão	PORTUGUES	
+614472	lemon-scented-gum	INGLES	Austrália
+614472	eucalipto	PORTUGUES	
+614472	eucalipto-citriodora	PORTUGUES	
+614478	badja-gum	INGLES	Austrália
+614478	big-badja-gum	INGLES	Austrália
+614478	eucalipto	PORTUGUES	
+614479	ridge-gum	INGLES	Austrália
+614479	motled-gum	INGLES	Austrália
+614479	eucalipto-branco	PORTUGUES	
+614479	timor-white-gum	INGLES	Timor
+614479	white-gum-tree	INGLES	Austrália
+614479	white-gum	INGLES	Austrália
+614479	khaki-gum	INGLES	Austrália
+614479	poplar-gum	INGLES	Austrália
+614479	eucalipto	PORTUGUES	
+624126	Mororó (B. Pickel 221)	PORTUGUES	Nordeste
+623952	Pé-de-cabra (L.A. Mattos-Silva et al. 505)	PORTUGUES	Bahia

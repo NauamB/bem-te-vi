@@ -310,6 +310,8 @@ export async function carregarDownload(db, { zip, download, loteDef, fonteFlora 
          from protegido.nome_recebido n join protegido.especie e on e.lote_id = n.lote_id and e.taxon_id = n.taxon_id
          where n.lote_id = $1`, [loteTax]);
       for (const n of (await tx.query("select id, taxon_id from protegido.nome_cientifico where lote_id = $1", [loteTax])).rows) nomePorChave.set(n.taxon_id, n.id);
+      // Índice de busca (derivado): refeito com as espécies de fauna desta carga.
+      await tx.query("select protegido.reconstruir_indice_busca()");
     }
 
     // Ocorrências tratadas.

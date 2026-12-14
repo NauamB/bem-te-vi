@@ -8,6 +8,8 @@ export type FiltroOcorrencias = {
   anoDe?: number;
   anoAte?: number;
   conjunto?: number;
+  // Só para uso interno (ex.: fatos enviados a um provedor externo); não é parâmetro da API pública.
+  licencas?: string[];
 };
 
 export function condicoesDoFiltro(f: FiltroOcorrencias, parametros: unknown[]): string[] {
@@ -22,6 +24,7 @@ export function condicoesDoFiltro(f: FiltroOcorrencias, parametros: unknown[]): 
   if (f.anoDe !== undefined) condicoes.push(`o.ano >= ${p(f.anoDe)}::int`);
   if (f.anoAte !== undefined) condicoes.push(`o.ano <= ${p(f.anoAte)}::int`);
   if (f.conjunto !== undefined) condicoes.push(`o.conjunto_id = ${p(f.conjunto)}::bigint`);
+  if (f.licencas !== undefined) condicoes.push(`o.licenca_efetiva = any(${p(f.licencas)}::text[])`);
   return condicoes;
 }
 

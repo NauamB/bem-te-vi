@@ -1,0 +1,86 @@
+{
+  "descricao": "Tratamentos de nomes populares (dado tratado) e as decisões humanas sobre eles. Aplicados por scripts/banco/tratamentos-nome-popular.mjs. O registro original em protegido.nome_popular_recebido nunca é alterado: o nome tratado só substitui o original na camada pública e na busca, e o original continua em nome_recebido. Reverter = acrescentar uma decisão \"revogada\" e rodar o script.",
+  "tratamentos": [
+    {
+      "codigo": "num-chi-guadua-macrospiculata",
+      "original": {
+        "nome_popular_id": 10031,
+        "fonte_codigo": "flora-funga-brasil",
+        "versao_fonte": "v393.433",
+        "taxon_id": "86838",
+        "nome": "num-chí-(dialeto-ticuna)",
+        "idioma": "ESPANHOL",
+        "localidade": "Brasil e Colômbia"
+      },
+      "tipos": ["separacao_de_anotacao_linguistica"],
+      "nomes": [{ "nome": "num-chí", "anotacao_linguistica": "dialeto-ticuna" }],
+      "justificativa": "O texto entre parênteses indica a língua do nome (ticuna) e não faz parte dele. A obra de descrição da espécie, listada pela própria Flora e Funga do Brasil, registra o nome como \"Num-chí in Ticuna dialect (Brazil, Colombia)\". O nome publicado passa a ser \"num-chí\"; a anotação \"dialeto-ticuna\" fica na proveniência. Idioma e região continuam os informados pela fonte.",
+      "fonte_documental": "Londoño, X. & Clark, L.G. (2002). Three New Taxa of Guadua (Poaceae: Bambusoideae) from South America. Novon 12(1): 64–76. Trecho conferido em 01/12/2026: \"Common name. Num-chí in Ticuna dialect (Brazil, Colombia), and maronilla (Peru).\"",
+      "referencia_url": "https://archive.org/stream/biostor-64299/biostor-64299_djvu.txt",
+      "proposta_por": "Claude Code (proposta técnica e auditoria de 30/11/2026; registro em 01/12/2026)",
+      "proposta_em": "2026-12-01T16:45:00Z",
+      "decisoes": [
+        {
+          "situacao": "aprovada",
+          "decidido_por": "Responsável pelo projeto Bem-te-vi",
+          "decidido_em": "2026-12-01T16:46:00Z",
+          "justificativa": "Instrução do responsável em 01/12/2026: \"10031: publicar 'num-chí', preservando a indicação linguística na proveniência.\""
+        }
+      ]
+    },
+    {
+      "codigo": "mororo-bauhinia-andrade-limae",
+      "original": {
+        "nome_popular_id": 17105,
+        "fonte_codigo": "flora-funga-brasil",
+        "versao_fonte": "v393.433",
+        "taxon_id": "624126",
+        "nome": "Mororó (B. Pickel 221)",
+        "idioma": "PORTUGUES",
+        "localidade": "Nordeste"
+      },
+      "tipos": ["separacao_de_citacao"],
+      "nomes": [{ "nome": "Mororó", "especime_testemunho": "B. Pickel 221" }],
+      "justificativa": "O texto entre parênteses é o espécime de herbário que testemunha o nome popular (coletor e número), copiado da obra de descrição da espécie; não faz parte do nome e não é o tipo. O nome publicado passa a ser \"Mororó\"; \"B. Pickel 221\" fica como espécime-testemunho na proveniência.",
+      "fonte_documental": "Santos, A.C.B. dos; Vaz, A.M.S.F.; Silva, M.A.P. da; Paula, A.P.O.; Feitoza, L.L.; Carvalho, R. de (2022). A new species of Bauhinia (Cercidoideae, Leguminosae) from the states of Pernambuco and Alagoas, Brazil. Phytotaxa 576(3): 289–296. doi:10.11646/phytotaxa.576.3.5. Trecho conferido em 01/12/2026: \"Vernacular name: —Mororó (B. Pickel 221, IPA).\"",
+      "referencia_url": "https://tb.plazi.org/GgServer/xml/03CD987EFFB3FFEDFF7AFA8FFAEDFC00",
+      "proposta_por": "Claude Code (proposta técnica e auditoria de 30/11/2026; registro em 01/12/2026)",
+      "proposta_em": "2026-12-01T16:45:00Z",
+      "decisoes": [
+        {
+          "situacao": "aprovada",
+          "decidido_por": "Responsável pelo projeto Bem-te-vi",
+          "decidido_em": "2026-12-01T16:46:00Z",
+          "justificativa": "Instrução do responsável em 01/12/2026: \"17105: publicar 'Mororó', preservando B. Pickel 221 como espécime-testemunho.\""
+        }
+      ]
+    },
+    {
+      "codigo": "pe-de-cabra-bauhinia-arleneae",
+      "original": {
+        "nome_popular_id": 17893,
+        "fonte_codigo": "flora-funga-brasil",
+        "versao_fonte": "v393.433",
+        "taxon_id": "623952",
+        "nome": "Pé-de-cabra (L.A. Mattos-Silva et al. 505)",
+        "idioma": "PORTUGUES",
+        "localidade": "Bahia"
+      },
+      "tipos": ["separacao_de_citacao"],
+      "nomes": [{ "nome": "Pé-de-cabra", "especime_testemunho": "L.A. Mattos-Silva et al. 505" }],
+      "justificativa": "O texto entre parênteses é o espécime de herbário citado junto ao nome popular (coletor e número), copiado da obra de descrição da espécie; não faz parte do nome e não é o tipo. O nome publicado passa a ser \"Pé-de-cabra\"; \"L.A. Mattos-Silva et al. 505\" fica como espécime-testemunho na proveniência.",
+      "fonte_documental": "Santos, A.C.B. dos; Queiroz, L.P. de; Paula, A.P.O.; Carvalho, R. de (2022). A new species of Bauhinia ser. Cansenia (Cercidoideae, Leguminosae) endemic to the Atlantic Forest in the state of Bahia, Brazil. Phytotaxa 568(2): 213–220. doi:10.11646/phytotaxa.568.2.6. Trechos conferidos em 01/12/2026: \"Vernacular name: —Pé-de-cabra (L.A. Mattos-Silva et al. 505).\" e, no material examinado, \"L.A. MattosSilva et al. 505 (CEPEC!, US)\".",
+      "referencia_url": "https://tb.plazi.org/GgServer/xml/03E57546FF9F622F7096BC067A6BFA61",
+      "proposta_por": "Claude Code (proposta técnica e auditoria de 30/11/2026; registro em 01/12/2026)",
+      "proposta_em": "2026-12-01T16:45:00Z",
+      "decisoes": [
+        {
+          "situacao": "aprovada",
+          "decidido_por": "Responsável pelo projeto Bem-te-vi",
+          "decidido_em": "2026-12-01T16:46:00Z",
+          "justificativa": "Instrução do responsável em 01/12/2026: \"17893: publicar 'Pé-de-cabra', preservando L.A. Mattos-Silva et al. 505 como espécime-testemunho.\""
+        }
+      ]
+    }
+  ]
+}

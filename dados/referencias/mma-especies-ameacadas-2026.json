@@ -1,0 +1,91 @@
+{
+  "descricao": "Listas Nacionais Oficiais de Espécies Ameaçadas de Extinção vigentes em 2026 (fauna aquática, demais fauna, flora e funga), do portal de dados abertos do MMA. Carregadas por scripts/ingestao/mma-ameacadas.mjs.",
+  "fonte": {
+    "codigo": "mma-especies-ameacadas",
+    "nome": "Ministério do Meio Ambiente e Mudança do Clima — Listas Nacionais Oficiais de Espécies Ameaçadas de Extinção",
+    "url": "https://dados.mma.gov.br/pt_BR/dataset/especies-ameacadas",
+    "papel": "conservacao"
+  },
+  "versao": "2026 (Portarias GM/MMA nº 1.667/2026, MMA nº 1.704/2026, GM/MMA nº 1.783/2026 e GM/MMA nº 1.696/2026)",
+  "licenca": "CC-BY-4.0",
+  "licenca_evidencia": "API CKAN do portal (package_show?id=especies-ameacadas, consultada em 01/12/2026): license_id \"cc-by\", license_title \"Creative Commons Atribuição\", license_url http://www.opendefinition.org/licenses/cc-by (sem versão). A ficha de catalogação PDA anexada ao conjunto (Ficha_PDA_Bases_Nao_Geograficas_DCBioout2026, lida pela pesquisa de 01/12/2026) informa \"Creative Commons Atribuição 4.0 (CC BY 4.0)\".",
+  "citacao": "Ministério do Meio Ambiente e Mudança do Clima. Espécies Ameaçadas (Listas Nacionais Oficiais de 2026). Portal de Dados Abertos do MMA, https://dados.mma.gov.br/pt_BR/dataset/especies-ameacadas. Acesso em 01/12/2026.",
+  "obtido_em": "2026-12-01T17:04:00Z",
+  "observacoes": [
+    "Os arquivos usam separador ';', fim de linha CRLF e codificação ISO-8859-1 (Latin-1); o dicionário de dados está em UTF-8 com BOM.",
+    "Nenhum arquivo traz a portaria numa coluna: ela vem do dicionário de dados (coluna Observacao) e do DOU.",
+    "A Portaria GM/MMA nº 1.783/2026 revoga a Portaria MMA nº 148/2022: as listas anteriores (2014, 2022) não são carregadas.",
+    "O Anexo II da Portaria MMA nº 1.704/2026 (espécies da fauna extintas, EX/RE) só existe no PDF do DOU e não é carregado.",
+    "Data de publicação no DOU: conferida no cabeçalho do PDF da Portaria 1.696/2026 em 01/12/2026; as das Portarias 1.667, 1.704 e 1.783 foram lidas no cabeçalho dos PDFs do DOU pela pesquisa de 01/12/2026 (os PDFs estão listados abaixo, com SHA-256)."
+  ],
+  "arquivos": [
+    {
+      "nome": "Lista de espécies aquáticas (peixes e invertebrados) ameaçadas-2026",
+      "papel": "lista",
+      "grupo": "fauna",
+      "url": "https://dados.mma.gov.br/dataset/41a79b71-445f-4a6a-8c70-d46af991292a/resource/29975acc-a4f3-47d8-86c2-281b37aca5ab/download/lista-de-especies-aquaticas-peixes-e-invertebrados-ameacadas-2026.csv",
+      "caminho_local": "dados/originais/mma-especies-ameacadas-2026/lista-de-especies-aquaticas-peixes-e-invertebrados-ameacadas-2026.csv",
+      "tamanho_bytes": 45516,
+      "sha256": "d45b116f28df0cb6c03f13bf65cf7c0688a393103eb0f63506bdc30b9b2beb6b",
+      "last_modified_servidor": "Tue, 03 Nov 2026 13:01:51 GMT",
+      "colunas": { "linha": 0, "nova_inclusao": 1, "grupo_taxonomico": 2, "classe": 3, "ordem": 4, "familia": 5, "nome": 6, "categoria": 7 },
+      "ato_normativo": "Portaria GM/MMA nº 1.667, de 27 de abril de 2026",
+      "ato_publicado_em": "2026-04-28",
+      "ato_url": "https://www.in.gov.br/web/dou/-/portaria-gm/mma-n-1.667-de-27-de-abril-de-2026-702075623"
+    },
+    {
+      "nome": "Lista de Espécies da fauna ameaçadas_Não peixes-2026",
+      "papel": "lista",
+      "grupo": "fauna",
+      "url": "https://dados.mma.gov.br/dataset/41a79b71-445f-4a6a-8c70-d46af991292a/resource/f83bd2d4-fcb0-4804-ab8c-3697e7594fb3/download/lista-de-especies-da-fauna-ameacadas_nao-peixes-2026.csv",
+      "caminho_local": "dados/originais/mma-especies-ameacadas-2026/lista-de-especies-da-fauna-ameacadas_nao-peixes-2026.csv",
+      "tamanho_bytes": 60178,
+      "sha256": "39c97f8ed92bc58afe927552f2aaf86affa24ad903ea0792225dffb46adf6115",
+      "last_modified_servidor": "Tue, 03 Nov 2026 13:02:17 GMT",
+      "colunas": { "linha": 0, "nova_inclusao": 1, "grupo_taxonomico": 2, "classe": 3, "ordem": 4, "familia": 5, "nome": 6, "categoria": 7 },
+      "ato_normativo": "Portaria MMA nº 1.704, de 16 de junho de 2026 (Anexo I; altera a Portaria MMA nº 444/2014)",
+      "ato_publicado_em": "2026-06-17",
+      "ato_url": "https://www.in.gov.br/en/web/dou/-/portaria-mma-n-1.704-de-16-de-junho-de-2026-712968917"
+    },
+    {
+      "nome": "Lista de Espécies da Flora Ameaçadas-Portaria1783_2026",
+      "papel": "lista",
+      "grupo": "flora",
+      "url": "https://dados.mma.gov.br/dataset/41a79b71-445f-4a6a-8c70-d46af991292a/resource/4e80c194-8ef8-4ef4-9731-48afb5c1aeef/download/lista-de-especies-da-flora-ameacadas-portaria1783_2026.csv",
+      "caminho_local": "dados/originais/mma-especies-ameacadas-2026/lista-de-especies-da-flora-ameacadas-portaria1783_2026.csv",
+      "tamanho_bytes": 161129,
+      "sha256": "03875c98c17f6966fa84306a5b32c4f2e0b096b1fb54221ea6a0c07503f56cf8",
+      "last_modified_servidor": "Tue, 03 Nov 2026 13:02:48 GMT",
+      "colunas": { "linha": 0, "nova_inclusao": 1, "familia": 2, "nome": 3, "categoria": 4 },
+      "ato_normativo": "Portaria GM/MMA nº 1.783, de 26 de outubro de 2026 (altera a Portaria MMA nº 443/2014 e revoga a Portaria MMA nº 148/2022)",
+      "ato_publicado_em": "2026-10-28",
+      "ato_url": null
+    },
+    {
+      "nome": "Lista de Fungos Ameaçados de Extinção-2026",
+      "papel": "lista",
+      "grupo": "fungos",
+      "url": "https://dados.mma.gov.br/dataset/41a79b71-445f-4a6a-8c70-d46af991292a/resource/3d548cbf-1309-4424-80e4-8d4459b167c2/download/lista-de-fungos-ameacados-de-extincao-2026.csv",
+      "caminho_local": "dados/originais/mma-especies-ameacadas-2026/lista-de-fungos-ameacados-de-extincao-2026.csv",
+      "tamanho_bytes": 1077,
+      "sha256": "041d23c18f773ae6ecc1231f00a44b165372fb477af6827d3381eff3e23d9a64",
+      "last_modified_servidor": "Tue, 03 Nov 2026 13:03:27 GMT",
+      "colunas": { "linha": 0, "familia": 1, "nome": 2, "categoria": 3 },
+      "ato_normativo": "Portaria GM/MMA nº 1.696, de 28 de maio de 2026",
+      "ato_publicado_em": "2026-06-01",
+      "ato_url": "https://in.gov.br/en/web/dou/-/portaria-gm/mma-n-1.696-de-28-de-maio-de-2026-709521738"
+    },
+    {
+      "nome": "Dicionario_de_dados_Especies_Ameacadas",
+      "papel": "dicionario",
+      "url": "https://dados.mma.gov.br/dataset/41a79b71-445f-4a6a-8c70-d46af991292a/resource/a8ec0c76-13be-43d8-926f-aa7b643569b7/download/dicionario_de_dados_especies_ameacadas.csv",
+      "caminho_local": "dados/originais/mma-especies-ameacadas-2026/dicionario_de_dados_especies_ameacadas.csv",
+      "tamanho_bytes": 4318,
+      "sha256": "64027a9dace9b125462e22f39e34056eeb915050eff83c93a63df3c71d944de6"
+    },
+    { "nome": "Portaria_GM_MMA_1667_2026_DOU", "papel": "ato", "url": "https://dados.mma.gov.br/dataset/41a79b71-445f-4a6a-8c70-d46af991292a/resource/bbcfecff-45df-44d7-a64b-956f5341e4db/download/portaria_gm_mma_1667_2026_dou.pdf", "caminho_local": "dados/originais/mma-especies-ameacadas-2026/portaria_gm_mma_1667_2026_dou.pdf", "tamanho_bytes": 1666102, "sha256": "08020c02535a13add8f7295817922dcfa5a7594be9b22a2dd97469a76a429870" },
+    { "nome": "Portaria_GM_MMA_1696_2026_DOU", "papel": "ato", "url": "https://dados.mma.gov.br/dataset/41a79b71-445f-4a6a-8c70-d46af991292a/resource/fb8365dd-740a-457a-88e2-eaa3a37dcf95/download/portaria_gm_mma_1696_2026_dou.pdf", "caminho_local": "dados/originais/mma-especies-ameacadas-2026/portaria_gm_mma_1696_2026_dou.pdf", "tamanho_bytes": 154999, "sha256": "6ae7a2a518fe7abb7d8da8fe6b10bc7490b8faadaff5dd227b08432836e6b664" },
+    { "nome": "Portaria_GM_MMA_1783_2026_DOU", "papel": "ato", "url": "https://dados.mma.gov.br/dataset/41a79b71-445f-4a6a-8c70-d46af991292a/resource/c724ad59-cf6d-4cf8-a513-997e927260e2/download/portaria_gm_mma_1783_2026_dou.pdf", "caminho_local": "dados/originais/mma-especies-ameacadas-2026/portaria_gm_mma_1783_2026_dou.pdf", "tamanho_bytes": 511885, "sha256": "6c9fee675d33766ae63f1c393eaa3baa35301f5034a9ed97d52f66e3ea3075a0" },
+    { "nome": "Portaria_MMA_1704_2026_DOU", "papel": "ato", "url": "https://dados.mma.gov.br/dataset/41a79b71-445f-4a6a-8c70-d46af991292a/resource/d7cde527-4892-4e0f-8543-b074c1e78463/download/portaria_mma_1704_2026_dou.pdf", "caminho_local": "dados/originais/mma-especies-ameacadas-2026/portaria_mma_1704_2026_dou.pdf", "tamanho_bytes": 5168219, "sha256": "5b8b2e10846b890c96d7db7166e345e067457ca6235813da921f323f4053493b" }
+  ]
+}

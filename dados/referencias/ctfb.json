@@ -1,0 +1,32 @@
+{
+  "descricao": "Catálogo Taxonômico da Fauna do Brasil — nomes populares (Darwin Core Archive do IPT do JBRJ)",
+  "fonte": {
+    "nome": "Catálogo Taxonômico da Fauna do Brasil (Instituto de Pesquisas Jardim Botânico do Rio de Janeiro)",
+    "url": "https://ipt.jbrj.gov.br/jbrj/resource?r=catalogo_taxonomico_da_fauna_do_brasil"
+  },
+  "papel": "taxonomia",
+  "versao": "v1.59",
+  "doi": "10.15468/c4cauy",
+  "licenca": "CC-BY-4.0",
+  "licenca_evidencia": "eml.xml do pacote v1.59: \"licensed under a Creative Commons Attribution (CC-BY) 4.0 License\" (http://creativecommons.org/licenses/by/4.0/legalcode; licenseName \"Creative Commons Attribution 4.0 International\"); registro do GBIF do mesmo conjunto (chave 811d48a6-fd04-4a34-81f2-7605492e54b8, DOI 10.15468/c4cauy, versão 1.59) com licença http://creativecommons.org/licenses/by/4.0/legalcode, conferido em 04/12/2026.",
+  "citacao": "Brazilian Zoology Group (2026). Catálogo Taxonômico da Fauna do Brasil. Version 1.59. Instituto de Pesquisas Jardim Botânico do Rio de Janeiro. Checklist dataset. doi:10.15468/c4cauy",
+  "citacao_nota": "O eml.xml do pacote v1.59 ainda traz a citação da v1.2 (2023); a citação acima segue o registro do GBIF para a v1.59, com o nome do grupo por extenso.",
+  "obtido_em": "2026-12-04T18:35:00Z",
+  "recorte": {
+    "nomes_populares": "todos os registros da extensão VernacularName, como recebidos (sem dividir listas de nomes num mesmo campo)",
+    "nomes": "do núcleo (Taxon), só os táxons citados por algum nome popular e os de rank espécie de Animalia com o mesmo binômio de uma espécie da fauna já existente (evidência da associação)",
+    "associacao": "binomio_identico_aceito_unico: binômio idêntico a um único táxon aceito de rank espécie, sem outro táxon aceito com o mesmo binômio (inclusive por sinônimo); sem autoria, que a referência da fauna (classificação do GBIF) não traz",
+    "fora_do_recorte": "distribuição, perfil de espécie e relações entre táxons (resourcerelationship) não são carregados"
+  },
+  "arquivos": [
+    {
+      "papel": "dwca",
+      "nome": "dwca-catalogo_taxonomico_da_fauna_do_brasil-v1.59.zip",
+      "url": "https://ipt.jbrj.gov.br/jbrj/archive.do?r=catalogo_taxonomico_da_fauna_do_brasil&v=1.59",
+      "caminho_local": "dados/originais/ctfb/catalogo_taxonomico_da_fauna_do_brasil.zip",
+      "tamanho_bytes": 18963596,
+      "sha256": "552713239360a1a101e51899be1b53343cd39ae712e59c5320f80e390e0c9c51",
+      "last_modified_servidor": "Tue, 01 Dec 2026 03:02:36 GMT"
+    }
+  ]
+}

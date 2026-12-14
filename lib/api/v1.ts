@@ -8,7 +8,7 @@ import { distribuicaoPorCelula, distribuicaoPorMunicipio, malhaMunicipal } from 
 import { listarOcorrencias } from "../modulos/ocorrencias/consulta.ts";
 import type { FiltroOcorrencias } from "../modulos/ocorrencias/filtro.ts";
 import { citarDownloadsPublicados, citarOcorrencias, citarReferencias, listarFontes } from "../modulos/proveniencia/fontes.ts";
-import { buscarEspecies, TERMO_MINIMO } from "../modulos/taxonomia/busca.ts";
+import { buscarEspecies, coberturaNomesPopulares, ehCursorBusca, letrasDoTermo, TERMO_MINIMO } from "../modulos/taxonomia/busca.ts";
 import { perfilEspecie } from "../modulos/taxonomia/especie.ts";
 import {
   codificarCursor, codigoMunicipio, decodificarCursor, ErroNaoEncontrado, ErroParametro, grupo, identificador, inteiro, lerParametros, limite,
@@ -30,8 +30,7 @@ function lerFiltro(p: Map<string, string>): FiltroOcorrencias {
   return f;
 }
 
-const ehCursorEspecie = (v: unknown): v is [string, number] =>
-  Array.isArray(v) && v.length === 2 && typeof v[0] === "string" && Number.isSafeInteger(v[1]) && v[1] > 0;
+// Cursor da busca: [correspondência (0 exata, 1 início do nome, 2 início de palavra), nome, id].
 const ehCursorId = (v: unknown): v is number => Number.isSafeInteger(v) && (v as number) > 0;
 
 // GET /api/v1/especies?q=&grupo=&limite=&apos=
@@ -39,12 +38,16 @@ export const rotaEspecies = (busca: URLSearchParams, consultar: Consultar) =>
   responder(async () => {
     const p = lerParametros(busca, ["q", "grupo", "limite", "apos"]);
     const termo = p.get("q");
-    if (!termo || termo.replace(/\s/g, "").length < TERMO_MINIMO) throw new ErroParametro("q", `q deve ter pelo menos ${TERMO_MINIMO} letras`);
+    if (!termo || letrasDoTermo(termo) < TERMO_MINIMO) throw new ErroParametro("q", `q deve ter pelo menos ${TERMO_MINIMO} letras`);
     const tamanho = limite(p.get("limite"), 20, 50);
-    const r = await buscarEspecies(consultar, { termo, grupo: grupo(p.get("grupo")), limite: tamanho, apos: decodificarCursor(p.get("apos"), ehCursorEspecie) });
+    const g = grupo(p.get("grupo"));
+    const r = await buscarEspecies(consultar, { termo, grupo: g, limite: tamanho, apos: decodificarCursor(p.get("apos"), ehCursorBusca) });
     const fontes = await citarReferencias(consultar, [...new Set(r.especies.map((e) => e.referencia))]);
+    // Espécies com nome popular por grupo, só quando ajuda a explicar o resultado (nada encontrado, ou filtro de grupo):
+    // a interface diz, a partir dos dados, quando um grupo não tem nomes populares na base.
+    const cobertura = r.total === 0 || (g && r.total !== null) ? await coberturaNomesPopulares(consultar) : undefined;
     return respostaOk({
-      dados: { termo: r.termo_normalizado, total: r.total, especies: r.especies },
+      dados: { termo: r.termo_normalizado, total: r.total, especies: r.especies, ...(cobertura ? { nomes_populares_por_grupo: cobertura } : {}) },
       paginacao: { limite: tamanho, proximo: r.proximo ? codificarCursor(r.proximo) : null },
       metadados: metadados({
         natureza: ["normalizado", "derivado"],

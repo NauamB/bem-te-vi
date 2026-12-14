@@ -1,0 +1,21 @@
+{
+  "passos": {
+    "regra": {
+      "sensiveis": 3827,
+      "listas": 4,
+      "regras": 2
+    },
+    "recorte": {
+      "correspondencias": 12035,
+      "distribuicoes": 11207,
+      "nomes_cientificos": 13434,
+      "especies": 10010,
+      "nomes_recebidos": 13434,
+      "arquivos": 1,
+      "licencas": 1,
+      "lote": 1
+    }
+  },
+  "diferencas": [],
+  "igual": true
+}

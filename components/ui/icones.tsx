@@ -68,3 +68,32 @@ export function IconeMapa({ className = "h-6 w-6" }: IconeProps) {
     </svg>
   );
 }
+
+export function IconeFungo({ className = "h-6 w-6" }: IconeProps) {
+  return (
+    <svg {...base} className={className} aria-hidden="true">
+      <path d="M3.5 12.5C3.5 7.8 7.3 4.5 12 4.5s8.5 3.3 8.5 8Z" />
+      <path d="M9.5 12.5 9 19.5h6l-.5-7" />
+      <circle cx="9" cy="8.5" r=".9" fill="currentColor" stroke="none" />
+      <circle cx="14.5" cy="7.8" r=".9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function IconeEscudo({ className = "h-6 w-6" }: IconeProps) {
+  return (
+    <svg {...base} className={className} aria-hidden="true">
+      <path d="M12 3.5 19 6v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6Z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  );
+}
+
+export function IconeAssistente({ className = "h-6 w-6" }: IconeProps) {
+  return (
+    <svg {...base} className={className} aria-hidden="true">
+      <path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5h0a2 2 0 0 1-2-2Z" />
+      <path d="M8.5 9.5h7M8.5 12.5h4.5" />
+    </svg>
+  );
+}

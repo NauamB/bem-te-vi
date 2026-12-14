@@ -1,0 +1,254 @@
+id	typeStatus	collectionCode	catalogNumber	locality	recordedBy	source
+7095				DF	H.S. Irwin 15863	
+6871					A.P. Duarte 5448	
+22409	typus			AM	B.A. Krukoff 7011	
+21701					J.G. Kuhlmann 728	
+6920				BA	Ganev, W. 1128	
+8360					K. Kainer 123	
+8360					P.A. Benevides 24a	
+95358				SC	Funez, L.A. 6698	
+6920				ES	G. Hatschbach 71472	
+16721					G.T. Prance 3945	
+7095				MS	G.M. Barroso 6	
+16719	typus			CE	G. Gardner 1494	
+92784				RN		
+6920				ES	G. Hatschbach 71472	
+92728				PE	Cavalcanti, L.H. 302	
+92728				SP	C. Lado & R. Maimoni-Rodella 17308	
+6920				PE	J.C. de Moraes 1338	
+6920				CE	A.S.F. Castro 1621	
+16719	typus			BA	A. Blanchet 2876	
+114085					J.G. Kuhlmann 337	
+611638				BA	R. P. Belém 3280	
+123098				SP	J.R. Mattos 13570	
+7095				MG	Simão-Bianchini, R. 248	
+611882	typus				A. Ducke 17686	
+86838					G.T. Prance 24202	
+623952	typus			BA	A.C.B. Santos & L. Daneu 59	
+7095				BA	Oliveira, E.L.P.G. 723	
+7095				CE		
+7095				PE	J.R. Maciel 535	
+7095				RN	R.T. Queiroz 413	
+7095				AP	B.V. Rabelo 3259	
+611638	typus			SP	Hoehne, FC; Gehrt, A s.n.	
+611641	typus			SC	R.M. Klein 22	
+611641				PR	G. Hatschbach 18512	
+6917				PR	G. Hatschbach 16986	
+6917				BA	R.M. Harley 25380	
+6917				DF	Roberto Fontes Vieira 502	
+6917				RN		
+6917				RJ	Araujo, D. 92	
+6917				SP	Barreto, K.D. et al. 1472	
+6917				GO	G. C. P. Pinto 190	
+6917						
+6917				SP	Bertoncini, A.P. 896	
+16719	typus			CE	G. Gardner 1495	
+114086					H.S. Irwin 17607	
+114086	typus			PI	C.F.P. Martius 2446	
+614479				MA		
+6920				CE	Fernandes, A. s.n.	
+624126	typus			PE	Santos, A.C.B. 76	
+603595				BA	Guedes, ML 30497	
+603595				DF	José Floriano Barêa Pastore 590	
+603595				MS	Soares, AC 25	
+614472				ES	A.D.Firmino & G.C.O.Silvares 1380	
+614472				MG	C.A.Filomeno 1112	
+614479				CE	P.M.A.Craveiro-Filho s.n.	
+126861				RJ	I.R. Carvalho 704	
+6688				GO	H.S. Irwin 9841	
+6688	typus			MG	A. Saint-Hilaire 1938	
+6688	typus			MG	A. Saint-Hilaire C-625	
+6688				SP		
+8360				AC	K. A. Kainer 123	
+17062					W.J. Burchell 892A	
+17062					R. Marquete 2564	
+17062				RJ	V.L. Gomes-Klein 3574	
+17062					V.L. Gomes-Klein 420	
+343				SP	Baitello, J.B. 679	
+343				PR	G. Hatschbach 30958	
+92784						
+614479				BA	D.E.Cole s.n.	
+614479				RS	S.J.Longhi 1331	
+614479				SP		
+6777				SP	L. Biral & P.A. Freitas 3209	
+6777				SP	J.A. Lombardi 7015	
+6777				BA	A.M. Carvalho 4604	
+6777	typus			PR	G. Hatschbach 10990	
+6777				RJ	G. Martinelli 4034	
+6777				SC	S. Dreveck & F.E. Carneiro 1313	
+614472				PA	J.Murça-Pires 191	
+614472				RJ		
+614472				SP	F.B.Mendonça & G.Müller 226	
+614472				CE	Matos & Maporunga s.n.	
+614472				SP	T.B.Flores 178	
+614472				BA	T.B.Flores 478	
+95358				PB	Costa, A.A.A. et al 695	
+95358				SC		
+633784				RN	A.C.C. Bezerra 378	
+343		UEC	UEC060216	SP	Baitello, J.B. 679	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/UEC060216
+343		MBM		PR	G. Hatschbach 30958	
+343		SPSF		SP	Baitello, J.B. 679	
+343		UEC	UEC070923	PR	G. Hatschbach 30958	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/UEC070923
+6688		US	US01879739	GO	H.S. Irwin 9841	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/US01879739
+6688		NY	NY00972819	GO	H.S. Irwin 9841	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/NY00972819
+6688		US	US01879757	SP		http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/US01879757
+6688	typus	P	P01900573	MG	A. Saint-Hilaire C-625	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/P01900573
+6688	typus	P	P04692965	MG	A. Saint-Hilaire 1938	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/P04692965
+6688		UB		GO	H.S. Irwin 9841	
+6688		NY	NY00393434	SP		http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/NY00393434
+6688	typus	P	P01900574	MG	A. Saint-Hilaire C-625	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/P01900574
+6688		INPA		GO	H.S. Irwin 9841	
+6688	typus	P	P04692964	MG	A. Saint-Hilaire 1938	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/P04692964
+6777		CTES		SP	J.A. Lombardi 7015	
+6777	typus	MBM	MBM0034217	PR	G. Hatschbach 10990	
+6777		HRCB		SP	J.A. Lombardi 7015	
+6777		RB	RB00123705	RJ	G. Martinelli 4034	
+6777		SAMES		SC	S. Dreveck & F.E. Carneiro 1313	
+6777		NY	NY00686691	BA	A.M. Carvalho 4604	
+6777		SHPR		SP	L. Biral & P.A. Freitas 3209	
+6777		ESA		SP	J.A. Lombardi 7015	
+6777		RB	RB01503856	SP	L. Biral & P.A. Freitas 3209	
+6777		FURB	FURB22038	SC	S. Dreveck & F.E. Carneiro 1313	
+6871		SP			A.P. Duarte 5448	
+6871		HB			A.P. Duarte 5448	
+6871		RB			A.P. Duarte 5448	
+6917		EAC		RN		
+6917		CEN	CEN00014080	DF	Roberto Fontes Vieira 502	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/CEN00014080
+6917		ESA		SP	Barreto, K.D. et al. 1472	
+6917		RB		RJ	Araujo, D. 92	
+6917		CEPEC		GO	G. C. P. Pinto 190	
+6917		NY		PR	G. Hatschbach 16986	
+6917		CEPEC	CEPEC00046656	BA	R.M. Harley 25380	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/CEPEC00046656
+6917		ESA	ESA102124	SP	Bertoncini, A.P. 896	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/ESA102124
+6917		P	P04717181			http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/P04717181
+6920		CEPEC	CEPEC00094608	ES	G. Hatschbach 71472	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/CEPEC00094608
+6920		EAC		CE	A.S.F. Castro 1621	
+6920		RB		PE	J.C. de Moraes 1338	
+6920		HUEFS	HUEFS012192	BA	Ganev, W. 1128	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/HUEFS012192
+6920		EAC	EAC0032295	CE	Fernandes, A. s.n.	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/EAC0032295
+6920		CEPEC		ES	G. Hatschbach 71472	
+7095		RB	RB00595797	PE	J.R. Maciel 535	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/RB00595797
+7095		NY	NY01014259	DF	H.S. Irwin 15863	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/NY01014259
+7095		HUEFS		BA	Oliveira, E.L.P.G. 723	
+7095		UFRN		RN	R.T. Queiroz 413	
+7095		RB	RB00264259	MS	G.M. Barroso 6	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/RB00264259
+7095		NY	NY01922973	AP	B.V. Rabelo 3259	
+7095		RB	RB00264306	CE		http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/RB00264306
+7095		SP		RN	R.T. Queiroz 413	
+7095		UB		DF	H.S. Irwin 15863	
+7095		SPF		MG	Simão-Bianchini, R. 248	
+8360		K			P.A. Benevides 24a	
+8360		NY	NY00709462	AC	K. A. Kainer 123	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/NY00709462
+8360		K			K. Kainer 123	
+16719	typus	S	S10-7827	CE	G. Gardner 1494	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/S10-7827
+16719	typus	NY	NY00429011	CE	G. Gardner 1494	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/NY00429011
+16719	typus	P	P04692974	BA	A. Blanchet 2876	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/P04692974
+16719	typus	K	K000432507	BA	A. Blanchet 2876	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/K000432507
+16719	typus	K	K000432506	BA	A. Blanchet 2876	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/K000432506
+16719	typus	K	K000432509	CE	G. Gardner 1495	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/K000432509
+16719	typus	US	US01049834	CE	G. Gardner 1495	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/US01049834
+16719	typus	K	K000432510	CE	G. Gardner 1494	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/K000432510
+16719	typus	GH	GH00062679	CE	G. Gardner 1494	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/GH00062679
+16719	typus	NY	NY00429010	CE	G. Gardner 1494	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/NY00429010
+16719	typus	P	P01900571	CE	G. Gardner 1494	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/P01900571
+16719	typus	K	K000432508	CE	G. Gardner 1495	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/K000432508
+16719	typus	GH	GH00062680	CE	G. Gardner 1494	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/GH00062680
+16719	typus	K	K000741716	CE	G. Gardner 1494	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/K000741716
+16719	typus	P	P04692972	CE	G. Gardner 1495	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/P04692972
+16719	typus	W	W18890121059	BA	A. Blanchet 2876	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/W18890121059
+16719	typus	W	W0047712	CE	G. Gardner 1495	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/W0047712
+16721		US	US01879937		G.T. Prance 3945	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/US01879937
+16721		NY	NY02206058		G.T. Prance 3945	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/NY02206058
+16721		MG	MG034384		G.T. Prance 3945	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/MG034384
+16721		INPA			G.T. Prance 3945	
+17062		RB	RB00073400	RJ	V.L. Gomes-Klein 3574	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/RB00073400
+17062		RB			R. Marquete 2564	
+17062		RB			V.L. Gomes-Klein 420	
+17062		K	K000424087		W.J. Burchell 892A	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/K000424087
+21701		RB			J.G. Kuhlmann 728	
+22409	typus	K	K000432516	AM	B.A. Krukoff 7011	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/K000432516
+22409	typus	LE		AM	B.A. Krukoff 7011	
+22409	typus	NY	NY00429025	AM	B.A. Krukoff 7011	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/NY00429025
+22409	typus	MO		AM	B.A. Krukoff 7011	
+22409	typus	RB		AM	B.A. Krukoff 7011	
+22409	typus	BM		AM	B.A. Krukoff 7011	
+22409	typus	U		AM	B.A. Krukoff 7011	
+22409	typus	F		AM	B.A. Krukoff 7011	
+22409	typus	K	K000432517	AM	B.A. Krukoff 7011	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/K000432517
+22409	typus	S		AM	B.A. Krukoff 7011	
+22409	typus	A		AM	B.A. Krukoff 7011	
+92728		UFP		PE	Cavalcanti, L.H. 302	
+92728		MA		SP	C. Lado & R. Maimoni-Rodella 17308	
+92784		UFP		RN		
+92784		TEU	RB01028932			http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/RB01028932
+95358		FH		SC		
+95358		UFP		PB	Costa, A.A.A. et al 695	
+95358		FURB	FURB56748	SC	Funez, L.A. 6698	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/FURB56748
+114085		MO			J.G. Kuhlmann 337	
+114085		RB	RB00057955		J.G. Kuhlmann 337	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/RB00057955
+114086	typus	G		PI	C.F.P. Martius 2446	
+114086		NY	NY00948692		H.S. Irwin 17607	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/NY00948692
+114086					H.S. Irwin 17607	
+123098		SP		SP	J.R. Mattos 13570	
+126861		RB	RB00478992	RJ	I.R. Carvalho 704	http://reflora.cria.org.br/inct/exsiccatae/viewer/style/inct/format/slide/lang/pt/barcode/RB00478992
+95358		FURB	FURB56748	SC	Funez, L.A. 6698	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227054567
+16719	typus	K	K000432508	CE	G. Gardner 1495	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227605775
+16719	typus	K	K000432509	CE	G. Gardner 1495	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227605777
+16719	typus	P	P04692972	CE	G. Gardner 1495	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227868719
+16719	typus	US	US01049834	CE	G. Gardner 1495	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=100287913
+16719	typus	W	W0047712	CE	G. Gardner 1495	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=230338342
+6777		RB	RB00123705	RJ	G. Martinelli 4034	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=283755730
+92784		TEU	RB01028932			http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=285057928
+114086		NY	NY00948692		H.S. Irwin 17607	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228856448
+16721		MG	MG034384		G.T. Prance 3945	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=272009606
+7095		NY	NY01014259	DF	H.S. Irwin 15863	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228847139
+16721		NY	NY02206058		G.T. Prance 3945	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228240407
+16721		US	US01879937		G.T. Prance 3945	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=100179807
+17062		RB	RB00073400	RJ	V.L. Gomes-Klein 3574	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=284754476
+17062		RB	RB00073400	RJ	V.L. Gomes-Klein 3574	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=284754478
+6920		EAC	EAC0032295	CE	Fernandes, A. s.n.	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=226653531
+6917		CEPEC	CEPEC00046656	BA	R.M. Harley 25380	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=226454107
+7095		RB	RB00264306	CE		http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=283961304
+6688		NY	NY00972819	GO	H.S. Irwin 9841	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228213933
+6688		US	US01879739	GO	H.S. Irwin 9841	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=100179411
+7095		RB	RB00264259	MS	G.M. Barroso 6	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=283961072
+6688		NY	NY00393434	SP		http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228182685
+6688		US	US01879757	SP		http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=100179447
+6777		FURB	FURB22038	SC	S. Dreveck & F.E. Carneiro 1313	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=226984173
+16719	typus	GH	GH00062679	CE	G. Gardner 1494	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=97119541
+16719	typus	GH	GH00062680	CE	G. Gardner 1494	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=97119543
+16719	typus	K	K000432510	CE	G. Gardner 1494	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227605779
+16719	typus	K	K000741716	CE	G. Gardner 1494	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227597673
+16719	typus	NY	NY00429010	CE	G. Gardner 1494	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228100287
+16719	typus	NY	NY00429011	CE	G. Gardner 1494	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228100289
+16719	typus	P	P01900571	CE	G. Gardner 1494	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=197468295
+16719	typus	S	S10-7827	CE	G. Gardner 1494	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=99816975
+16719	typus	S	S10-7827	CE	G. Gardner 1494	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=99816973
+6777		RB	RB01503856	SP	L. Biral & P.A. Freitas 3209	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=308303023
+22409	typus	K	K000432516	AM	B.A. Krukoff 7011	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227605793
+22409	typus	K	K000432517	AM	B.A. Krukoff 7011	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227605795
+22409	typus	NY	NY00429025	AM	B.A. Krukoff 7011	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228100309
+22409	typus	NY	NY00429025	AM	B.A. Krukoff 7011	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228100307
+22409	typus	NY	NY00429025	AM	B.A. Krukoff 7011	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228100305
+17062		K	K000424087		W.J. Burchell 892A	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227604883
+7095		NY	NY01922973	AP	B.V. Rabelo 3259	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228173591
+6917		CEN	CEN00014080	DF	Roberto Fontes Vieira 502	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=226157301
+6917		P	P04717181			http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227921047
+6920		HUEFS	HUEFS012192	BA	Ganev, W. 1128	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=271265703
+6917		ESA	ESA102124	SP	Bertoncini, A.P. 896	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=226818183
+6688	typus	P	P04692964	MG	A. Saint-Hilaire 1938	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227868703
+6688	typus	P	P04692965	MG	A. Saint-Hilaire 1938	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227868705
+16719	typus	K	K000432506	BA	A. Blanchet 2876	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227605771
+16719	typus	K	K000432507	BA	A. Blanchet 2876	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227605773
+16719	typus	P	P04692974	BA	A. Blanchet 2876	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=227868723
+16719	typus	W	W18890121059	BA	A. Blanchet 2876	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=230339120
+6920		CEPEC	CEPEC00094608	ES	G. Hatschbach 71472	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=226454381
+8360		NY	NY00709462	AC	K. A. Kainer 123	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228848629
+6688	typus	P	P01900573	MG	A. Saint-Hilaire C-625	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=197468299
+6688	typus	P	P01900574	MG	A. Saint-Hilaire C-625	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=197468301
+7095		RB	RB00595797	PE	J.R. Maciel 535	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=284502882
+126861		RB	RB00478992	RJ	I.R. Carvalho 704	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=284305520
+126861		RB	RB00478992	RJ	I.R. Carvalho 704	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=284305522
+114085		RB	RB00057955		J.G. Kuhlmann 337	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=284469464
+114085		RB	RB00057955		J.G. Kuhlmann 337	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=284469466
+6777		NY	NY00686691	BA	A.M. Carvalho 4604	http://reflora.jbrj.gov.br/reflora/geral/ExibeFiguraFSIUC/ExibeFiguraFSIUC.do?idFigura=228199331

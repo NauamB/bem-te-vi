@@ -52,6 +52,8 @@ export { expect };
 //   404    código da página não encontrada
 // "4.0": versão da licença CC BY-SA 4.0 nos créditos das fotografias; "0": nome da licença CC0 na seção de fontes;
 // "001": parte do título de duas obras no Wikimedia Commons, citado nos créditos.
-export const NUMEROS_PERMITIDOS = new Set(["01", "02", "03", "04", "05", "142", "0.1.0", "10", "404", "4.0", "0", "001"]);
+// Números da página inicial que não são dados ambientais: passos numerados, municípios do IBGE, versão do site, licenças,
+// célula de 0,1° (cerca de 11 km), edição 2025 da malha de biomas, títulos de obras e o caminho /api/v1/fontes.
+export const NUMEROS_PERMITIDOS = new Set(["01", "02", "03", "04", "05", "142", "0.2.0", "10", "404", "4.0", "0", "001", "0,1", "11", "2025", "1"]);
 
 export const extrairNumeros = (texto: string) => [...new Set(texto.match(/\d+(?:[.,]\d+)*/g) ?? [])];

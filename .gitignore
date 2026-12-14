@@ -53,3 +53,17 @@ next-env.d.ts
 # certificado raiz do Supabase usado pelos scripts locais (público, mas mantido fora do Git; o site usa a cópia
 # embutida em lib/banco/certificado-supabase.ts)
 /prod-ca-2021.crt
+
+# backups e cópias de banco (Etapa 4, decisão D11): contêm coordenadas precisas de espécies sensíveis e NUNCA vão para
+# o Git. Devem ficar fora do repositório; estes padrões só barram um caminho errado. Não atingem testes nem scripts
+# (tests/banco/fixtures/*/manifesto.json e scripts/banco/backup.mjs continuam versionados).
+*.dump
+*.backup
+*.ndjson
+*.ndjson.gz
+papeis.sql
+.pgpass
+pgpass.conf
+bem-te-vi-backups*/
+backup-*/
+supabase-*/

@@ -1,0 +1,245 @@
+{
+  "existentes_que_mudaram": [
+    "especie",
+    "nome_cientifico",
+    "v_nome_popular",
+    "busca_existentes"
+  ],
+  "registros_de_ocorrencia_mudaram": false,
+  "especies": [
+    {
+      "grupo": "fauna",
+      "referencia": "ctfb",
+      "n": 10010
+    },
+    {
+      "grupo": "fauna",
+      "referencia": "gbif-taxonomia",
+      "n": 2194
+    },
+    {
+      "grupo": "flora",
+      "referencia": "flora-funga-brasil",
+      "n": 49540
+    },
+    {
+      "grupo": "fungos",
+      "referencia": "flora-funga-brasil",
+      "n": 8466
+    }
+  ],
+  "classificacao_fauna": [
+    {
+      "referencia": "ctfb",
+      "provisoria": false,
+      "n": 11900
+    },
+    {
+      "referencia": "gbif-taxonomia",
+      "provisoria": true,
+      "n": 304
+    }
+  ],
+  "correspondencias": [
+    {
+      "situacao": "candidata",
+      "criterio": "col_xr_aceito_unico_no_ctfb",
+      "n": 49
+    },
+    {
+      "situacao": "candidata",
+      "criterio": "sinonimo_no_ctfb",
+      "n": 61
+    },
+    {
+      "situacao": "candidata",
+      "criterio": "sinonimo_no_ctfb_confirmado_col_xr",
+      "n": 25
+    },
+    {
+      "situacao": "efetiva",
+      "criterio": "binomio_identico_aceito_unico",
+      "n": 1890
+    },
+    {
+      "situacao": "efetiva",
+      "criterio": "taxon_id_da_referencia",
+      "n": 10010
+    }
+  ],
+  "candidatas_com_efeito": 0,
+  "distribuicao": {
+    "linhas": 11207,
+    "especies": 11207,
+    "fora_de_mt": 0
+  },
+  "novas_com_ocorrencia": 0,
+  "protecao": {
+    "especies_sensiveis": 3897,
+    "por_escopo": [
+      {
+        "escopo": "global",
+        "categoria_nacional": null,
+        "n": 143
+      },
+      {
+        "escopo": "nacional",
+        "categoria_nacional": "CR",
+        "n": 733
+      },
+      {
+        "escopo": "nacional",
+        "categoria_nacional": "CR (PE)",
+        "n": 2
+      },
+      {
+        "escopo": "nacional",
+        "categoria_nacional": "EN",
+        "n": 2182
+      },
+      {
+        "escopo": "nacional",
+        "categoria_nacional": "VU",
+        "n": 910
+      }
+    ],
+    "ocorrencias_por_protecao_antes_e_depois": {
+      "antes": [
+        {
+          "protecao": "celula_0_1_grau",
+          "n": 37539
+        },
+        {
+          "protecao": "municipio",
+          "n": 420
+        }
+      ],
+      "depois": [
+        {
+          "protecao": "celula_0_1_grau",
+          "n": 37539
+        },
+        {
+          "protecao": "municipio",
+          "n": 420
+        }
+      ]
+    },
+    "ameacadas_nacionais_com_celula": 0
+  },
+  "buscas": {
+    "onça-pintada": [
+      "Panthera onca (popular)"
+    ],
+    "Panthera onca": [
+      "Panthera onca (cientifico)"
+    ],
+    "lobo-guará": [
+      "Chrysocyon brachyurus (popular)"
+    ],
+    "pequi": [
+      "Caryocar brasiliense (popular)",
+      "Caryocar villosum (popular)",
+      "Terminalia glabrescens (popular)",
+      "Caryocar pallidum (popular)",
+      "Balfourodendron riedelianum (popular)"
+    ],
+    "traíra": [
+      "Hoplias misionera (popular)",
+      "Hoplias argentinensis (popular)",
+      "Hoplias curupira (popular)",
+      "Hoplias aimara (popular)",
+      "Hoplias malabaricus (popular)"
+    ],
+    "Hoplias malabaricus": [
+      "Hoplias malabaricus (cientifico)"
+    ]
+  },
+  "panthera_onca": {
+    "id": 63133,
+    "referencia": "ctfb",
+    "familia": "Felidae",
+    "autoria": "(Linnaeus, 1758)",
+    "nomes_populares": [
+      "Canguçu",
+      "Jaguar",
+      "Jaguaretê",
+      "Onça-pintada",
+      "Onça-verdadeira",
+      "Yaguar",
+      "Yaguareté"
+    ],
+    "nacional": [
+      "VU"
+    ],
+    "sensivel": true,
+    "distribuicao": [
+      {
+        "uf": "BR-MT",
+        "natureza": "declarada"
+      }
+    ],
+    "ocorrencias": 0,
+    "celulas": 0,
+    "protecao": [
+      {
+        "escopo": "nacional",
+        "categoria_nacional": "VU",
+        "nivel_divulgacao": "municipio"
+      }
+    ]
+  },
+  "ameacadas_66": {
+    "na_base": 66,
+    "com_categoria": 66,
+    "declaradas_mt": 66,
+    "sensiveis": 66,
+    "com_ocorrencia": 0
+  },
+  "auditoria": {
+    "falhas": 0,
+    "totais": {
+      "T01": 0,
+      "T02": 0,
+      "T03": 0,
+      "T04": 0,
+      "T05": 0,
+      "T06": 207,
+      "T07": 106,
+      "T08": 8,
+      "T09": 155,
+      "T10": 271,
+      "N01": 0,
+      "N02": 0,
+      "N03": 0,
+      "N04": 0,
+      "N05": 0,
+      "N06": 0,
+      "N07": 82,
+      "C01": 0,
+      "C02": 0,
+      "C03": 0,
+      "C04": 0,
+      "C05": 0,
+      "C06": 10,
+      "C07": 205,
+      "C08": 1201,
+      "O01": 1,
+      "O02": 1
+    }
+  },
+  "volume": {
+    "banco_antes": 504184955,
+    "banco_depois": 504553595,
+    "acrescimo": 368640,
+    "por_tabela": {
+      "atualizacao_referencia": 65536,
+      "especie": 8192,
+      "especie_substituida": 16384,
+      "indice_busca": 32768,
+      "lote": 8192,
+      "nome_cientifico": 196608,
+      "nome_recebido": 32768
+    }
+  }
+}

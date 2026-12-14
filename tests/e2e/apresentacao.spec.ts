@@ -1,98 +1,104 @@
 import { site } from "@/lib/config/site";
 import { expect, extrairNumeros, NUMEROS_PERMITIDOS, test } from "../support/fixtures";
 
-test.describe("página de apresentação", () => {
-  test("título, H1, assinatura e subtítulo", async ({ page }) => {
+const H1_INICIO = "A biodiversidade de Mato Grosso, espécie por espécie.";
+
+// Página única: abertura (fotografia, título, busca e sugestões) e, logo abaixo, a exploração (pesquisa, filtros e
+// mapa). Sem banco nos testes, a API responde 503 ao mapa e à pesquisa: resposta esperada, que a interface comunica
+// sem simular nada.
+test.use({ respostasPermitidas: [/\/api\/v1\//] });
+
+test.describe("abertura da página única", () => {
+  test("título, H1, assinatura e apresentação curta", async ({ page }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle("Bem-te-vi — Plataforma de Inteligência da Biodiversidade");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Conhecer a biodiversidade é compreender o território.");
+    await expect(page).toHaveTitle(site.titulo);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(H1_INICIO);
     await expect(page.getByRole("main").getByText(site.assinatura, { exact: true })).toBeVisible();
-    await expect(page.getByRole("main").getByText(site.descricao, { exact: true })).toBeVisible();
+    await expect(page.getByRole("main").getByText("Busque uma planta, um animal ou um fungo pelo nome científico ou popular", { exact: false })).toBeVisible();
   });
 
-  test("seções e conteúdo essencial", async ({ page }) => {
+  test("busca, sugestões e botão para descer até a exploração", async ({ page }) => {
     await page.goto("/");
-    const main = page.getByRole("main");
-    for (const titulo of ["Biodiversidade integrada", "Inteligência baseada em dados", "Mato Grosso, onde três biomas se encontram", "De onde vêm os dados", "Em que ponto estamos"]) {
-      await expect(main.getByRole("heading", { level: 2, name: titulo })).toBeVisible();
-    }
-    for (const dimensao of ["Flora", "Fauna", "Território"]) await expect(main.locator("#plataforma").getByRole("heading", { level: 3, name: dimensao })).toBeVisible();
-    for (const principio of ["Fontes identificadas", "Rastreabilidade", "Informação geográfica", "Transparência metodológica", "Atualização controlada"]) {
-      await expect(main.locator("#principios").getByRole("heading", { level: 3, name: principio })).toBeVisible();
-    }
-    for (const bioma of ["Amazônia", "Cerrado", "Pantanal"]) await expect(main.locator("#mato-grosso").getByRole("heading", { level: 3, name: bioma })).toBeVisible();
+    const abertura = page.getByRole("region", { name: H1_INICIO });
+    await expect(abertura.getByRole("searchbox", { name: "Buscar espécie" })).toBeInViewport();
+    await expect(abertura.getByRole("button", { name: "Buscar", exact: true })).toBeVisible();
+    for (const sugestao of ["pequi", "ipê-roxo", "Astyanax bimaculatus"]) await expect(abertura.getByRole("button", { name: sugestao })).toBeVisible();
+    await expect(abertura.getByRole("link", { name: "Explorar espécies" })).toHaveAttribute("href", "#exploracao");
   });
 
-  test("botões principais apontam para os destinos corretos", async ({ page }) => {
+  test("a exploração com o mapa vem logo abaixo da abertura, na mesma página", async ({ page }) => {
     await page.goto("/");
-    const hero = page.locator("section[aria-labelledby='hero-titulo']");
-    await expect(hero.getByRole("link", { name: "Explorar biodiversidade" })).toHaveAttribute("href", "/explorar");
-    await expect(hero.getByRole("link", { name: "Conhecer a plataforma" })).toHaveAttribute("href", "/#plataforma");
-    const cabecalho = page.getByRole("banner");
-    await expect(cabecalho.getByRole("link", { name: "Explorar biodiversidade" })).toHaveAttribute("href", "/explorar");
-    await expect(cabecalho.getByRole("link", { name: "Acesso interno" })).toHaveAttribute("href", "/acesso");
+    const exploracao = page.getByRole("region", { name: "Exploração: espécies e mapa" });
+    await expect(exploracao).toHaveAttribute("id", "exploracao");
+    // Nada entre a abertura e a exploração.
+    const ordem = await page.locator("main > section").evaluateAll((s) => s.map((e) => e.id || e.getAttribute("aria-labelledby")));
+    expect(ordem).toEqual(["inicio-titulo", "exploracao"]);
+    await exploracao.scrollIntoViewIfNeeded();
+    await expect(exploracao.getByRole("searchbox", { name: "Pesquisar espécie" })).toBeVisible();
+    await expect(exploracao.getByRole("heading", { level: 2, name: "Registros públicos em Mato Grosso" })).toBeVisible();
+    for (const g of ["Todos", "Flora", "Fauna"]) await expect(exploracao.getByRole("radio", { name: g })).toBeVisible();
+    await expect(exploracao.getByRole("radio", { name: "Municípios" })).toBeVisible();
+    await expect(exploracao.getByRole("radio", { name: "Células de 0,1°" })).toBeVisible();
   });
 
-  test("avisos institucionais e de estado do projeto estão visíveis", async ({ page }) => {
+  test("sem seções institucionais nem link para página de dados", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByText("Fase de fundação: os dados de biodiversidade ainda estão sendo preparados.")).toBeVisible();
-    await expect(page.getByText("Composição gráfica com curvas de nível ao fundo. Não é mapa e não representa dados.")).toBeVisible();
-    // O aviso de natureza do projeto (não oficial, sem dados publicados) aparece na seção de estado e no rodapé.
-    await expect(page.getByText(site.aviso, { exact: true })).toHaveCount(2);
+    await expect(page.getByRole("heading", { name: "De onde vêm os dados" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /sobre os dados/i })).toHaveCount(0);
+    await expect(page.locator("a[href='/dados'], a[href^='/dados?'], a[href^='/dados#']")).toHaveCount(0);
+  });
+
+  test("aviso institucional e versão no rodapé", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("contentinfo").getByText(site.aviso, { exact: true })).toBeVisible();
     await expect(page.getByRole("contentinfo").getByText(`v${site.versao} · ${site.fase}`)).toBeVisible();
   });
 
   test("não apresenta números ambientais inventados", async ({ page }) => {
     await page.goto("/");
+    await expect(page.getByText("Mapa temporariamente indisponível.")).toBeVisible();
     const texto = await page.locator("body").innerText();
     const numeros = extrairNumeros(texto);
     expect(numeros.filter((n) => !NUMEROS_PERMITIDOS.has(n)), `números fora da lista permitida: ${numeros.join(", ")}`).toEqual([]);
-    // Nenhuma contagem ou medida associada a dados ambientais.
     expect(texto).not.toMatch(/\d[\d.,]*\s*(%|km²|km2|hectares?|ha\b|espécies|registros|ocorrências|focos)/i);
   });
 
-  test("imagens e decoração vêm do próprio site, com descrição e crédito de licença", async ({ page }) => {
+  test("fotografia da abertura vem do próprio site, com descrição e crédito de licença", async ({ page }) => {
     const externas: string[] = [];
     page.on("request", (r) => {
       if (!r.url().startsWith("http://127.0.0.1:")) externas.push(r.url());
     });
     await page.goto("/");
-    // Curvas de nível: composição gráfica, puramente decorativa.
-    await expect(page.locator("[aria-hidden='true'][style*='/decoracao/']")).toHaveCount(1);
-    expect((await page.request.get("/decoracao/curvas-hero.svg")).headers()["content-type"]).toContain("image/svg+xml");
-    // Fotografias: só de /imagens/paisagens (servidas pelo otimizador do próprio Next.js), todas com texto alternativo.
     const imagens = page.locator("main img");
-    await expect(imagens).toHaveCount(4);
-    for (const img of await imagens.all()) {
-      expect(await img.getAttribute("alt")).toBeTruthy();
-      expect(decodeURIComponent((await img.getAttribute("src")) ?? "")).toContain("/imagens/paisagens/");
-    }
-    // Cada fotografia é identificada como ilustrativa e traz autor (fonte) e licença.
-    await expect(page.getByText(/^Imagem ilustrativa de paisagem/)).toHaveCount(4);
+    await expect(imagens).toHaveCount(1);
+    expect(await imagens.getAttribute("alt")).toBeTruthy();
+    expect(decodeURIComponent((await imagens.getAttribute("src")) ?? "")).toContain("/imagens/paisagens/chapada-dos-guimaraes.webp");
+    await expect(page.getByText(/^Imagem ilustrativa de paisagem/)).toHaveCount(1);
     // Atribuição CC BY-SA: obra (link para a fonte original no Commons), autor, licença (link) e alterações.
-    await expect(page.locator("main a[href^='https://commons.wikimedia.org/wiki/File:']")).toHaveCount(4);
-    for (const obra of ["PARNA da Chapada dos Guimarães", "Parque Estadual do Cristalino", "PE Serra Ricardo Franco", "Cambara (Vochysia divergens Pohl)"]) {
-      await expect(page.locator("main a[href^='https://commons.wikimedia.org/wiki/File:']", { hasText: obra })).toHaveCount(1);
-    }
-    for (const autor of ["RodrigoDZ", "Aline Gama Baptista", "Jean Taques Explorador Aventureiro", "Gabyschuck"]) {
-      await expect(page.getByText(`de ${autor}, via Wikimedia Commons, licença`)).toHaveCount(1);
-    }
-    await expect(page.getByText(/^Alterações: redimensionada, convertida de JPEG para WebP e recortada/)).toHaveCount(4);
-    await expect(page.getByRole("link", { name: "CC BY-SA 4.0" })).toHaveCount(4);
+    await expect(page.locator("main a[href^='https://commons.wikimedia.org/wiki/File:']", { hasText: "PARNA da Chapada dos Guimarães" })).toHaveCount(1);
+    await expect(page.getByText("de RodrigoDZ, via Wikimedia Commons, licença")).toHaveCount(1);
+    await expect(page.getByRole("link", { name: "CC BY-SA 4.0" })).toHaveCount(1);
+    await expect(page.getByText(/^Alterações: /)).toHaveCount(1);
     expect(externas).toEqual([]);
   });
 });
 
-test.describe("busca do início", () => {
-  // Sem banco nos testes, o explorador recebe 503 da API ao chegar com o termo: resposta esperada.
-  test.use({ respostasPermitidas: [/\/api\/v1\/especies/] });
+test.describe("endereços removidos e antigos", () => {
+  test.use({ respostasPermitidas: [/\/dados$|\/api\/v1\//] });
 
-  test("busca de espécies do início leva ao explorador com o termo", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("searchbox", { name: "Buscar espécie" }).fill("jatoba");
-    await page.getByRole("button", { name: "Buscar" }).click();
-    await expect(page).toHaveURL(/\/explorar\?q=jatoba$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Explorar biodiversidade");
-    await expect(page.getByText("A base pública está temporariamente indisponível.")).toBeVisible();
+  test("a página institucional /dados não existe mais (404)", async ({ page }) => {
+    const resposta = await page.goto("/dados");
+    expect(resposta?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Página não encontrada");
+  });
+
+  test("/explorar e /mapa levam à exploração com os mesmos parâmetros", async ({ page }) => {
+    await page.goto("/explorar?q=jatoba&grupo=flora");
+    await expect(page).toHaveURL(/\/\?q=jatoba&grupo=flora$/);
+    await expect(page.getByRole("searchbox", { name: "Pesquisar espécie" })).toHaveValue("jatoba");
+    await expect(page.getByRole("searchbox", { name: "Buscar espécie" })).toHaveValue("jatoba");
+    await page.goto("/mapa?camada=celulas");
+    await expect(page).toHaveURL(/\/\?camada=celulas$/);
+    await expect(page.getByRole("radio", { name: "Células de 0,1°" })).toBeChecked();
   });
 });
