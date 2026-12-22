@@ -40,7 +40,10 @@
       "caminho_local": "dados/originais/ibge/malha-municipal-2025/MT_Municipios_2025.zip",
       "tamanho_bytes": 9476597,
       "sha256": "86f3cc662ff63c9742f095ba60fa201721f8faf1d9dc4cd3f59c20028cc9b7a0",
-      "last_modified_servidor": "Thu, 26 Feb 2026 20:02:50 GMT"
+      "last_modified_servidor": "Thu, 26 Feb 2026 20:02:50 GMT",
+      "espelho": {
+        "url": "https://github.com/NauamB/bem-te-vi/releases/download/referencia-ibge-malha-municipal-2025-mt/MT_Municipios_2025.zip"
+      }
     },
     {
       "papel": "uf",
@@ -49,8 +52,18 @@
       "caminho_local": "dados/originais/ibge/malha-municipal-2025/MT_UF_2025.zip",
       "tamanho_bytes": 307065,
       "sha256": "7b36f2e9661ccf45fdefb31266c7ea9039059af8c78d6fb4db44b7d2ffa2bdc1",
-      "last_modified_servidor": "Thu, 26 Feb 2026 20:02:50 GMT"
+      "last_modified_servidor": "Thu, 26 Feb 2026 20:02:50 GMT",
+      "espelho": {
+        "url": "https://github.com/NauamB/bem-te-vi/releases/download/referencia-ibge-malha-municipal-2025-mt/MT_UF_2025.zip"
+      }
     }
   ],
-  "nota_publica": "Limites municipais aproximados (IBGE, Malha Municipal Digital 2025, licença compatível com CC BY 4.0); não constituem demarcação oficial. Para exibição no mapa, os limites podem ser simplificados, o que altera suas características originais."
+  "nota_publica": "Limites municipais aproximados (IBGE, Malha Municipal Digital 2025, licença compatível com CC BY 4.0); não constituem demarcação oficial. Para exibição no mapa, os limites podem ser simplificados, o que altera suas características originais.",
+  "espelho": {
+    "release": "https://github.com/NauamB/bem-te-vi/releases/tag/referencia-ibge-malha-municipal-2025-mt",
+    "publicado_em": "2026-12-22",
+    "motivo": "Os servidores do GitHub Actions não conseguem abrir conexão com geoftp.ibge.gov.br (UND_ERR_CONNECT_TIMEOUT, 22/12/2026); o servidor responde a outras origens.",
+    "uso": "Só quando a fonte oficial falha (conexão, tempo esgotado ou HTTP de erro). Cópia idêntica, sem alteração: o arquivo só é aceito com o tamanho e o SHA-256 deste manifesto, qualquer que seja a origem. A fonte dos dados continua sendo o IBGE.",
+    "licenca": "CC BY 4.0, conforme a Nota Metodológica 01/2026 do IBGE (\"O IBGE disponibiliza a MMD e todos produtos e informações dela derivados sob Creative Commons BY 4.0\"); créditos ao IBGE na página do release."
+  }
 }

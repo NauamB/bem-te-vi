@@ -78,10 +78,27 @@ export function conferir(arquivo, dados) {
   return hash === arquivo.sha256 ? null : `SHA-256 ${hash} difere do manifesto (${arquivo.sha256})`;
 }
 
-// Só um arquivo conferido vai para o disco (gravado num temporário e renomeado: nunca fica um arquivo pela metade).
-// Um arquivo local que não confere (cache ou cópia corrompida) é baixado de novo uma vez; se o novo também não
-// conferir, é erro: a fonte mudou, e a nova versão exige revisão e manifesto novo.
-export async function baixarArquivos(manifesto, { forcar = false, buscar, destinoDe = caminhoLocal } = {}) {
+// Fonte oficial primeiro; se ela não responder (conexão, tempo esgotado, HTTP de erro) e o manifesto registrar um
+// espelho (cópia idêntica, ex.: GitHub Release do projeto), tenta o espelho. Um download da fonte oficial que chega
+// mas não confere NÃO cai no espelho: é sinal de que a fonte mudou e precisa de revisão.
+async function obterComEspelho(arquivo, buscar, espera) {
+  try {
+    return { dados: await obter(arquivo.url, { nome: arquivo.nome, buscar, espera }), origem: "fonte oficial" };
+  } catch (falhaOficial) {
+    if (!arquivo.espelho?.url) throw falhaOficial;
+    console.error(`${arquivo.nome}: fonte oficial indisponível; tentando o espelho registrado no manifesto (${arquivo.espelho.url})`);
+    try {
+      return { dados: await obter(arquivo.espelho.url, { nome: `${arquivo.nome} (espelho)`, buscar, espera }), origem: "espelho" };
+    } catch (falhaEspelho) {
+      throw new Error(`${falhaOficial.message}; espelho: ${falhaEspelho.message}`);
+    }
+  }
+}
+
+// Só um arquivo conferido vai para o disco (gravado num temporário e renomeado: nunca fica um arquivo pela metade),
+// venha da fonte oficial ou do espelho. Um arquivo local que não confere (cache ou cópia corrompida) é baixado de novo
+// uma vez; se o novo também não conferir, é erro: a fonte mudou, e a nova versão exige revisão e manifesto novo.
+export async function baixarArquivos(manifesto, { forcar = false, buscar, espera, destinoDe = caminhoLocal } = {}) {
   for (const arquivo of manifesto.arquivos) {
     const destino = destinoDe(arquivo);
     const local = forcar ? null : await readFile(destino).catch(() => null);
@@ -93,12 +110,13 @@ export async function baixarArquivos(manifesto, { forcar = false, buscar, destin
       }
       console.error(`${arquivo.nome}: o arquivo local não confere (${problema}); baixando de novo`);
     }
-    const dados = await obter(arquivo.url, { nome: arquivo.nome, buscar });
+    const { dados, origem } = await obterComEspelho(arquivo, buscar, espera);
     const problema = conferir(arquivo, dados);
-    if (problema) throw new Error(`${arquivo.nome}: ${problema}. A fonte mudou ou o download veio corrompido; nada foi gravado.`);
+    if (problema) throw new Error(`${arquivo.nome} (${origem}): ${problema}. A fonte mudou ou o download veio corrompido; nada foi gravado.`);
     await mkdir(dirname(destino), { recursive: true });
     await writeFile(`${destino}.parcial`, dados);
     await rename(`${destino}.parcial`, destino);
+    console.error(`${arquivo.nome}: conferido (tamanho e SHA-256 do manifesto) e gravado; origem: ${origem}`);
   }
   return manifesto;
 }

@@ -58,7 +58,7 @@ let pasta;
 before(async () => { pasta = await mkdtemp(join(tmpdir(), "bemtevi-manifesto-")); });
 after(async () => { await rm(pasta, { recursive: true, force: true }); });
 const manifesto = (nome, conteudo) => ({ arquivos: [{ nome, url: `https://exemplo.invalid/${nome}`, caminho_local: nome, tamanho_bytes: Buffer.byteLength(conteudo), sha256: sha(conteudo) }] });
-const opcoes = (buscar) => ({ buscar, destinoDe: (a) => join(pasta, a.caminho_local) });
+const opcoes = (buscar) => ({ buscar, espera: 1, destinoDe: (a) => join(pasta, a.caminho_local) });
 
 test("conferir: tamanho e SHA-256 do manifesto", () => {
   const m = manifesto("x.zip", "conteudo").arquivos[0];
@@ -68,8 +68,54 @@ test("conferir: tamanho e SHA-256 do manifesto", () => {
 });
 
 test("download que não confere (página de bloqueio com HTTP 200): erro e NADA gravado", async () => {
-  await assert.rejects(baixarArquivos(manifesto("g.zip", "conteudo certo"), opcoes(async () => resposta(200, "<html>bloqueado</html>", "text/html"))), /g\.zip: .*difere.*nada foi gravado/);
+  await assert.rejects(baixarArquivos(manifesto("g.zip", "conteudo certo"), opcoes(async () => resposta(200, "<html>bloqueado</html>", "text/html"))), /g\.zip \(fonte oficial\): .*difere.*nada foi gravado/);
   assert.deepEqual((await readdir(pasta)).filter((f) => f.startsWith("g.zip")), []);
+});
+
+// Espelho (cópia idêntica registrada no manifesto): só quando a fonte oficial não responde; nunca dispensa a conferência.
+const comEspelho = (nome, conteudo) => {
+  const m = manifesto(nome, conteudo);
+  m.arquivos[0].espelho = { url: `https://espelho.invalid/${nome}` };
+  return m;
+};
+const roteador = (porHost) => async (url) => porHost[new URL(url).host]();
+const semConexao = () => Promise.reject(new TypeError("fetch failed", { cause: { code: "UND_ERR_CONNECT_TIMEOUT" } }));
+
+test("fonte oficial sem conexão: usa o espelho, confere tamanho e SHA-256 e grava", async () => {
+  const hosts = [];
+  await baixarArquivos(comEspelho("i.zip", "conteudo oficial"), {
+    ...opcoes(async (url) => (hosts.push(new URL(url).host), roteador({ "exemplo.invalid": semConexao, "espelho.invalid": async () => resposta(200, "conteudo oficial") })(url))),
+  });
+  assert.equal(await readFile(join(pasta, "i.zip"), "utf8"), "conteudo oficial");
+  assert.deepEqual([...new Set(hosts)], ["exemplo.invalid", "espelho.invalid"], "oficial primeiro, espelho depois");
+});
+
+test("fonte oficial respondendo: o espelho não é usado", async () => {
+  const hosts = [];
+  await baixarArquivos(comEspelho("j.zip", "conteudo oficial"), opcoes(async (url) => (hosts.push(new URL(url).host), resposta(200, "conteudo oficial"))));
+  assert.deepEqual(hosts, ["exemplo.invalid"]);
+});
+
+test("fonte oficial entrega arquivo diferente: erro, sem cair no espelho (a fonte mudou e precisa de revisão)", async () => {
+  const hosts = [];
+  await assert.rejects(
+    baixarArquivos(comEspelho("k.zip", "conteudo oficial"), opcoes(async (url) => (hosts.push(new URL(url).host), resposta(200, "versao nova!!!!")))),
+    /k\.zip \(fonte oficial\): .*difere.*nada foi gravado/,
+  );
+  assert.deepEqual(hosts, ["exemplo.invalid"]);
+  assert.deepEqual((await readdir(pasta)).filter((f) => f.startsWith("k.zip")), []);
+});
+
+test("espelho com arquivo divergente: recusado e nada gravado; os dois fora do ar: erro com as duas causas", async () => {
+  await assert.rejects(
+    baixarArquivos(comEspelho("l.zip", "conteudo oficial"), opcoes(roteador({ "exemplo.invalid": semConexao, "espelho.invalid": async () => resposta(200, "outra coisa") }))),
+    /l\.zip \(espelho\): .*difere.*nada foi gravado/,
+  );
+  assert.deepEqual((await readdir(pasta)).filter((f) => f.startsWith("l.zip")), []);
+  await assert.rejects(
+    baixarArquivos(comEspelho("n.zip", "conteudo oficial"), opcoes(roteador({ "exemplo.invalid": semConexao, "espelho.invalid": async () => resposta(404, "", "text/html") }))),
+    /n\.zip: não foi possível baixar https:\/\/exemplo\.invalid\/n\.zip .*UND_ERR_CONNECT_TIMEOUT.*; espelho: n\.zip \(espelho\): não foi possível baixar .*HTTP 404/,
+  );
 });
 
 test("arquivo local (cache) que confere: não baixa; corrompido: baixa de novo e grava o certo", async () => {

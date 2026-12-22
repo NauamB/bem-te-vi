@@ -59,7 +59,9 @@ jobs:
 
       # Malha municipal oficial do IBGE (pública); a carga falha se o SHA-256 divergir do manifesto versionado.
       # Sem cache: até 3 tentativas por arquivo; cada uma cai se ficar 60 s sem receber dados (ou após 15 min), e a causa
-      # de cada falha fica no registro da execução. Arquivo que não confere não é gravado e interrompe a CI.
+      # de cada falha fica no registro da execução. Os servidores do GitHub não conseguem conectar ao IBGE (22/12/2026):
+      # sem resposta da fonte oficial, os arquivos vêm do espelho registrado no manifesto (GitHub Release do projeto,
+      # cópia idêntica). Venha de onde vier, arquivo que não confere não é gravado e interrompe a CI.
       - name: Baixar malha municipal do IBGE (confere SHA-256)
         timeout-minutes: 30
         run: npm run territorio:baixar
