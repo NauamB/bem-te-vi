@@ -225,7 +225,7 @@ export function FichaTaxonomica({ resultado, perfilHref }: { resultado: Resultad
           ) : null}
           {dominios.length > 0 && (
             <p className="mt-1">
-              Domínios fitogeográficos declarados pela {nomeReferencia} (Brasil, não registros): {dominios.join(", ")}. Natureza:{" "}
+              Domínios fitogeográficos declarados no Brasil (fonte: {nomeReferencia}; não são registros): {dominios.join(", ")}. Natureza:{" "}
               {rotuloNatureza("original")}; não aparece no mapa.
             </p>
           )}

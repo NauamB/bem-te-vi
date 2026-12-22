@@ -13,6 +13,7 @@
 import { chaveBusca } from "../../../scripts/ingestao/texto.mjs";
 import type { Consultar } from "../../banco/tipos.ts";
 import { numero } from "../valores.ts";
+import { temViewsDaReferencia } from "./especie.ts";
 
 // Cursor: [correspondência, tipo, sem registro (0 ou 1), nome, id], na ordem da lista.
 export type CursorBusca = [number, number, number, string, number];
@@ -47,6 +48,9 @@ export async function coberturaNomesPopulares(consultar: Consultar) {
 
 export async function buscarEspecies(consultar: Consultar, f: FiltroBusca) {
   const termo = chaveBusca(f.termo);
+  // Família da classificação VIGENTE (a mesma da ficha e do perfil); a de publico.especie é a da referência anterior
+  // (ex.: Astyanax, Characidae × Acestrorhamphidae). Onde a view não existe, fica a de publico.especie.
+  const vigente = await temViewsDaReferencia(consultar);
   const linhas = await consultar(
     // Registros públicos contados UMA vez, só para as espécies encontradas (agregado de publico.ocorrencia). A coluna
     // publico.especie.ocorrencias é uma subconsulta por espécie: usada na ordem, custava ~70 ms por espécie encontrada
@@ -70,7 +74,7 @@ export async function buscarEspecies(consultar: Consultar, f: FiltroBusca) {
             popular.fonte_codigo as popular_fonte, popular.licenca as popular_licenca,
             origem_popular.fonte_codigo as origem_fonte, origem_popular.versao_fonte as origem_versao
      from (
-       select e.id::int8 as id, e.nome, e.familia, e.grupo, e.referencia, e.referencia_versao, e.sensivel, coalesce(r.n, 0) as ocorrencias_publicas,
+       select e.id::int8 as id, e.nome, ${vigente ? "coalesce((select cv.familia from publico.classificacao_vigente cv where cv.especie_id = e.id limit 1), e.familia)" : "e.familia"} as familia, e.grupo, e.referencia, e.referencia_versao, e.sensivel, coalesce(r.n, 0) as ocorrencias_publicas,
               a.texto as nome_encontrado, a.tipo as tipo_encontrado, a.correspondencia, a.ordem_tipo, (coalesce(r.n, 0) = 0)::int as sem_registro
        from encontrados a
        join publico.especie e on e.id = a.especie_id

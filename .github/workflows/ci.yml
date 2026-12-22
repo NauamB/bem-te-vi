@@ -20,7 +20,9 @@ jobs:
   qualidade:
     name: Lint, build e testes
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Folga para o primeiro download dos arquivos oficiais (sem cache, cada passo de download tem o próprio limite);
+    # com cache, a execução leva o mesmo de antes.
+    timeout-minutes: 75
     env:
       CI: "true"
       NEXT_TELEMETRY_DISABLED: "1"
@@ -42,13 +44,41 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # actions/cache/restore v6.1.0 — arquivos oficiais já conferidos (IBGE e Flora), guardados entre execuções: o
+      # servidor do IBGE é lento para quem acessa de fora do Brasil, e a CI falhava ao baixá-lo (desde 14/12/2026). A
+      # chave muda quando um manifesto muda, e os scripts abaixo conferem o SHA-256 de novo: o cache nunca dispensa a
+      # conferência.
+      - name: Restaurar arquivos oficiais do cache
+        id: originais
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            dados/originais/ibge/malha-municipal-2025
+            dados/originais/flora-funga
+          key: originais-${{ hashFiles('dados/referencias/ibge-malha-municipal-2025.json', 'dados/referencias/flora-funga-brasil.json') }}
+
       # Malha municipal oficial do IBGE (pública); a carga falha se o SHA-256 divergir do manifesto versionado.
+      # Sem cache: até 3 tentativas por arquivo; cada uma cai se ficar 60 s sem receber dados (ou após 15 min), e a causa
+      # de cada falha fica no registro da execução. Arquivo que não confere não é gravado e interrompe a CI.
       - name: Baixar malha municipal do IBGE (confere SHA-256)
+        timeout-minutes: 30
         run: npm run territorio:baixar
 
       # Flora e Funga do Brasil (CC BY 4.0, DOI 10.15468/1mtkaw); a carga falha se o SHA-256 divergir do manifesto.
       - name: Baixar Flora e Funga do Brasil (confere SHA-256)
+        timeout-minutes: 30
         run: npm run taxonomia:baixar
+
+      # actions/cache/save v6.1.0 — grava logo depois da conferência (e não só no fim), para que uma falha nos testes
+      # não obrigue a baixar tudo de novo na próxima execução.
+      - name: Guardar arquivos oficiais no cache
+        if: ${{ steps.originais.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            dados/originais/ibge/malha-municipal-2025
+            dados/originais/flora-funga
+          key: ${{ steps.originais.outputs.cache-primary-key }}
 
       # Banco em memória (PGlite + PostGIS): dados sintéticos nos testes de regras e a malha oficial nos de território.
       # Sem segredos e sem Supabase.

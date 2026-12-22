@@ -14,7 +14,7 @@ export const categoriaIucnPublicada = () => process.env.PUBLICAR_CATEGORIA_IUCN?
 // inventar nada: a interface diz que a informação não está disponível. Conferido uma vez por função de consulta (no
 // site, uma só; nos testes, cada banco tem a sua).
 const viewsDaReferencia = new WeakMap<Consultar, Promise<boolean>>();
-function temViewsDaReferencia(consultar: Consultar) {
+export function temViewsDaReferencia(consultar: Consultar) {
   let r = viewsDaReferencia.get(consultar);
   if (!r) {
     r = consultar("select to_regclass('publico.classificacao_vigente') is not null as existe").then((l) => Boolean(l[0]?.existe));

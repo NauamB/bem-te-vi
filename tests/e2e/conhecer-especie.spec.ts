@@ -33,7 +33,8 @@ for (const [descricao, opcoes] of [
       await expect(foto(page)).toHaveAttribute("alt", /Sinteticus communis|Bicho-de-teste/);
       const credito = secao(page).locator("[data-credito-foto]");
       await expect(credito).toContainText("[SINTÉTICO] Autora A");
-      await expect(credito).toContainText("via Wikimedia Commons, licença CC BY 4.0");
+      await expect(credito).toContainText("via Wikimedia Commons");
+      await expect(credito).toContainText("Licença: CC BY 4.0");
       await expect(credito.getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/deed.pt-br");
       await expect(secao(page).getByRole("heading", { name: "[SINTÉTICO] Bicho-de-teste", level: 2 })).toBeVisible();
       await expect(secao(page)).toContainText("Sinteticus communis");
@@ -85,7 +86,8 @@ for (const [descricao, opcoes] of [
       await expect(cartao(page, "Hábitat")).toContainText("Cerrado (lato sensu)");
       await expect(cartao(page, "Hábitat")).toContainText("Paisagem ilustrativa");
       await expect(cartao(page, "Hábitat")).toContainText("não registro da espécie");
-      await expect(cartao(page, "Distribuição")).toContainText("Declarada para Mato Grosso pela");
+      await expect(cartao(page, "Distribuição")).toContainText("Declarada para Mato Grosso (fonte: [SINTÉTICO] Referência, versão 1).");
+      await expect(cartao(page, "Distribuição")).not.toContainText(" pela ");
       // Sem descrição: a ausência é explicada, sem texto inventado.
       await expect(cartao(page, "Descrição")).toContainText("Descrição ainda não disponível nas fontes consultadas");
     });

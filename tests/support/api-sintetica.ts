@@ -153,6 +153,28 @@ Object.assign(PERFIL_CTFB_SEM_REGISTRO, { conhecer: { ...CONHECER, imagens: [{
   curadoria: { cativeiro: true, local: "[SINTÉTICO] Zoológico de teste", aprovada_em: "2026-12-22" },
 }] } });
 
+// Lote 2 (22/12/2026): espécie do CTFB com nomes populares numa lista só ("Caxinguelê, serelepe, esquilo") e termos de
+// uso longos como os reais (licença + registro da conferência, com endereço sem espaços), que alargavam o perfil no celular.
+export const TERMOS_LONGOS =
+  'CC-BY-4.0. eml.xml do pacote v1.59: "licensed under a Creative Commons Attribution (CC-BY) 4.0 License" (http://creativecommons.org/licenses/by/4.0/legalcode; licenseName "Creative Commons Attribution 4.0 International"); registro do GBIF do mesmo conjunto (chave 811d48a6-fd04-4a34-81f2-7605492e54b8, DOI 10.15468/c4cauy, versão 1.59) com licença http://creativecommons.org/licenses/by/4.0/legalcode, conferido em 04/12/2026.';
+const NOME_EM_LISTA = "[SINTÉTICO] Caxinguelê, serelepe, esquilo-de-teste";
+export const PERFIL_LISTA_CTFB = {
+  ...PERFIL_CTFB_SEM_REGISTRO,
+  especie: {
+    ...PERFIL_CTFB_SEM_REGISTRO.especie, id: 21, nome: "Sinteticus sciurus", taxon_id: "2121", sensivel: false,
+    nomes_populares: [{ ...PERFIL_CTFB_SEM_REGISTRO.especie.nomes_populares[0], nome: NOME_EM_LISTA, nome_recebido: NOME_EM_LISTA }],
+    classificacao_vigente: VIGENTE({ nome: "Sinteticus sciurus", referencia: "ctfb", referencia_nome: "Catálogo Taxonômico da Fauna do Brasil (JBRJ)", referencia_versao: "v1.59", taxon_id: "2121", provisoria: false }),
+    protecao: [],
+  },
+  referencia: { ...PERFIL_CTFB_SEM_REGISTRO.referencia, termos_de_uso: TERMOS_LONGOS },
+  conhecer: {
+    ...CONHECER, imagens: [FOTO("#7c3aed", "Autoria D")],
+    // A abertura do artigo cita "esquilo-de-teste": é o nome principal, embora "Caxinguelê" venha antes na lista.
+    descricao: { texto: "[SINTÉTICO] O esquilo-de-teste é um roedor sintético usado só nos testes, com mais de oitenta caracteres no texto.", titulo: "[SINTÉTICO] Artigo", url: "https://example.org/sintetico/artigo", revisao: "1", data: "2026-01-01", licenca: "CC BY-SA 4.0", licenca_url: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" },
+    fauna: { habitats: ["ARBOREO"], modos_de_vida: ["HERBIVORO"], taxon_id: "2121", fonte: "Catálogo Taxonômico da Fauna do Brasil (JBRJ)", versao: "v1.59", licenca: "CC BY 4.0", doi: "10.15468/c4cauy", citacao: "[SINTÉTICO] Citação do CTFB" },
+  },
+};
+
 export const OCORRENCIA = (id: number) => ({
   id, especie: { id: 1, nome: "Sinteticus communis" }, nome_recebido: "Sinteticus communis", ano: 2020, data_evento: "2020-01-01",
   municipio: { codigo: "9900001", nome: "[SINTÉTICO] Município A" }, protecao: "celula_0_1_grau", base_do_registro: "HUMAN_OBSERVATION",
@@ -182,6 +204,12 @@ export async function apiSintetica(page: Page) {
       if (["onça-de-teste", "onca de teste", "onça de teste"].includes(url.searchParams.get("q") ?? "")) {
         return json({ termo: url.searchParams.get("q"), total: 1, especies: [{ ...ESPECIE, id: 7, nome: "Sinteticus pardus", autoria: "(Teste, 1758)", sensivel: true, ocorrencias_publicas: 0, tipo_encontrado: "popular", nome_encontrado: "[SINTÉTICO] onça-de-teste", correspondencia: "inicio", origem_nome: { fonte: "ctfb", versao: "v1.59" } }] }, { limite: 12, proximo: null });
       }
+      if (url.searchParams.get("q") === "esquilo de teste") {
+        return json({ termo: "esquilo de teste", total: 1, especies: [{ ...ESPECIE, id: 21, nome: "Sinteticus sciurus", referencia: "ctfb", ocorrencias_publicas: 0, tipo_encontrado: "popular", nome_encontrado: NOME_EM_LISTA, correspondencia: "palavra", origem_nome: { fonte: "ctfb", versao: "v1.59" } }] }, { limite: 12, proximo: null });
+      }
+      if (url.searchParams.get("q") === "Sinteticus sciurus") {
+        return json({ termo: "sinteticus sciurus", total: 1, especies: [{ ...ESPECIE, id: 21, nome: "Sinteticus sciurus", referencia: "ctfb", ocorrencias_publicas: 0, tipo_encontrado: "cientifico", nome_encontrado: "Sinteticus sciurus", correspondencia: "exata", origem_nome: { fonte: "ctfb", versao: "v1.59" }, nome_popular: { nome: NOME_EM_LISTA, idioma: "pt", fonte: "ctfb", licenca: "CC-BY-4.0" } }] }, { limite: 12, proximo: null });
+      }
       if (url.searchParams.get("q") === "Sinteticus antiquatus") {
         return json({ termo: "sinteticus antiquatus", total: 1, especies: [{ ...ESPECIE, id: 9, nome: "Novogenus antiquatus", autoria: "(Velho) Novo", grupo: "flora", tipo_encontrado: "sinonimo", nome_encontrado: "Sinteticus antiquatus", correspondencia: "exata", origem_nome: { fonte: "flora-funga-brasil", versao: "v-sintetica-2" } }] }, { limite: 12, proximo: null });
       }
@@ -207,6 +235,7 @@ export async function apiSintetica(page: Page) {
     if (p === "/api/v1/especies/2") return json(PERFIL_TRATADO);
     if (p === "/api/v1/especies/3") return json(PERFIL_SENSIVEL);
     if (p === "/api/v1/especies/7") return json(PERFIL_CTFB_SEM_REGISTRO);
+    if (p === "/api/v1/especies/21") return json(PERFIL_LISTA_CTFB);
     if (p === "/api/v1/especies/8") return json(PERFIL_SUBSTITUIDA);
     if (p === "/api/v1/especies/9") return json(PERFIL_SUBSTITUTA);
     if (p === "/api/v1/especies/10") return json(PERFIL_FAMILIA_TROCADA);

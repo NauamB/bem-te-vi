@@ -11,11 +11,15 @@ import { UF } from "@/components/especies/situacao-taxonomica";
 import { SimboloGrupo, visualDoGrupo } from "@/components/ui/grupo";
 import { formatoNumero, valorInformado } from "@/lib/cliente/api-publica";
 import { imagens as paisagens, type ImagemPaisagem } from "@/lib/conteudo/imagens";
+import { nomeParaExibir, partesDoNome } from "@/lib/conteudo/nomes-populares";
 import type { ImagemEspecie } from "@/types/conhecer";
 
 const ROTULO = "font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em]";
-// Links com 44 px de altura para toque, mesmo no meio do texto (como nos créditos das paisagens).
+// Links com 44 px de altura para toque. Nos créditos, os dados (obra, autoria e fonte, licença) ficam cada um numa linha
+// de mesma altura (LINHA_COM_LINK), em vez de links no meio do texto, que abriam espaços irregulares entre as linhas.
 const LINK = "inline-flex min-h-11 items-center font-semibold text-verde-800 underline underline-offset-2 hover:text-verde-950";
+const LINHA_COM_LINK = "flex min-h-11 flex-wrap items-center gap-x-1";
+const LINK_LONGO = `${LINK} min-w-0 break-words [overflow-wrap:anywhere]`;
 
 const NOME_FONTE_IMAGEM: Record<ImagemEspecie["fonte"], string> = { "wikimedia-commons": "Wikimedia Commons", inaturalist: "iNaturalist" };
 
@@ -41,17 +45,21 @@ const PAISAGEM_DO_DOMINIO: Record<string, ImagemPaisagem> = { Amazônia: paisage
 
 const endemismo = (v: string) => (/^n[aã]o/i.test(v) ? "Não endêmica do Brasil" : /^endemica|^endêmica/i.test(v) ? "Endêmica do Brasil" : v);
 
-// Nome popular em destaque: entre os nomes que a REFERÊNCIA traz, o que aparece primeiro na abertura do
-// artigo da Wikipédia da MESMA espécie (o mais conhecido, quando há artigo); senão, o primeiro em português da
-// referência. O texto da enciclopédia só escolhe entre nomes já documentados; nunca cria um.
+// Nome popular em destaque: entre os nomes que a REFERÊNCIA traz (cada parte de uma lista do CTFB conta como um
+// nome), o que aparece primeiro na abertura do artigo da Wikipédia da MESMA espécie (o mais conhecido, quando há
+// artigo); senão, o primeiro em português da referência. O texto da enciclopédia só escolhe entre nomes já
+// documentados; nunca cria um. Exibido com inicial maiúscula e, se a fonte traz as duas grafias, com acento.
 const comparavel = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]+/g, " ").trim();
 export function nomePopularPrincipal(perfil: Perfil) {
   const e = perfil.especie;
   const d = perfil.conhecer?.descricao;
   const abertura = d ? ` ${comparavel(d.texto.slice(0, 160))} ` : "";
   const posicao = (nome: string) => (comparavel(nome).length >= 3 ? abertura.indexOf(` ${comparavel(nome)} `) : -1);
-  const pelaEnciclopedia = e.nomes_populares.filter((n) => posicao(n.nome) >= 0).sort((a, b) => posicao(a.nome) - posicao(b.nome))[0];
-  return (pelaEnciclopedia ?? e.nomes_populares.find((n) => n.idioma_iso === "pt") ?? e.nomes_populares[0])?.nome ?? null;
+  const todos = e.nomes_populares.map((n) => n.nome);
+  const partes = e.nomes_populares.flatMap((n) => partesDoNome(n.nome));
+  const pelaEnciclopedia = partes.filter((p) => posicao(p) >= 0).sort((a, b) => posicao(a) - posicao(b))[0];
+  const escolhido = pelaEnciclopedia ?? (e.nomes_populares.find((n) => n.idioma_iso === "pt") ?? e.nomes_populares[0])?.nome;
+  return escolhido ? nomeParaExibir(escolhido, { alternativas: todos }) : null;
 }
 
 function Cartao({ titulo, children, className = "" }: { titulo: string; children: React.ReactNode; className?: string }) {
@@ -88,17 +96,22 @@ function Caracteristica({ titulo, valor, detalhe }: { titulo: string; valor: str
 function CreditoFoto({ imagem }: { imagem: ImagemEspecie }) {
   return (
     <div className="mt-2 text-xs leading-relaxed text-tinta-600" data-credito-foto>
-      <p>
-        {imagem.tipo === "ilustracao" ? "Ilustração" : "Foto"}:{" "}
-        <a href={imagem.pagina} rel="noopener" target="_blank" className={LINK}>
+      <p className={LINHA_COM_LINK}>
+        <span>{imagem.tipo === "ilustracao" ? "Ilustração" : "Foto"}:</span>{" "}
+        <a href={imagem.pagina} rel="noopener" target="_blank" className={LINK_LONGO}>
           {imagem.titulo ? `“${imagem.titulo}”` : "ver na fonte"}
         </a>
-        , de {imagem.autor}, via {NOME_FONTE_IMAGEM[imagem.fonte]}, licença{" "}
+      </p>
+      <p className={LINHA_COM_LINK}>
+        de {imagem.autor}, via {NOME_FONTE_IMAGEM[imagem.fonte]}
+      </p>
+      <p className={LINHA_COM_LINK}>
+        <span>Licença:</span>{" "}
         <a href={imagem.licenca_url} rel="license noopener" target="_blank" className={LINK}>
           {imagem.licenca}
         </a>
-        . Exibida inteira, sem cortes nem outras alterações, na miniatura fornecida pela própria fonte.
       </p>
+      <p>Exibida inteira, sem cortes nem outras alterações, na miniatura fornecida pela própria fonte.</p>
       {imagem.curadoria?.cativeiro && (
         <p className="mt-0.5 font-medium text-tinta-700" data-cativeiro>
           Animal em cativeiro{imagem.curadoria.local ? ` (${imagem.curadoria.local})` : ""}: a foto não indica onde a espécie vive na natureza.
@@ -121,7 +134,7 @@ export function FotoEspecie({ perfil, nome }: { perfil: Perfil; nome: string }) 
   const e = perfil.especie;
   if (!imagem) {
     const motivo = e.sensivel
-      ? "Espécie com localização protegida: só entram fotografias sem localização no arquivo e sem menção a lugares de Mato Grosso, e nenhuma com licença aberta foi encontrada nas fontes consultadas."
+      ? "Espécie com localização protegida: só entram fotografias sem coordenadas e sem nenhum lugar citado mais preciso que o país, e nenhuma com licença aberta foi encontrada nas fontes consultadas."
       : perfil.conhecer?.disponivel === false
         ? "As fontes de fotografia ainda não foram consultadas para esta espécie."
         : "Nenhuma fotografia com licença aberta e identificação confirmada pelo identificador do táxon foi encontrada nas fontes consultadas (Wikimedia Commons, via Wikidata, e iNaturalist, via GBIF).";
@@ -175,17 +188,22 @@ export function FotoEspecie({ perfil, nome }: { perfil: Perfil; nome: string }) 
 
 function CreditoPaisagem({ imagem }: { imagem: ImagemPaisagem }) {
   return (
-    <p className="mt-1.5 text-[0.7rem] leading-snug text-tinta-600">
-      Paisagem ilustrativa ({imagem.local}), não registro da espécie.{" "}
-      <a href={imagem.fonte} rel="noopener" target="_blank" className={LINK}>
-        “{imagem.obra}”
-      </a>
-      , de {imagem.autor}, via Wikimedia Commons,{" "}
-      <a href={imagem.urlLicenca} rel="license noopener" target="_blank" className={LINK}>
-        {imagem.licenca}
-      </a>
-      ; {imagem.alteracoes}.
-    </p>
+    <div className="mt-1.5 text-[0.7rem] leading-snug text-tinta-600">
+      <p>Paisagem ilustrativa ({imagem.local}), não registro da espécie.</p>
+      <p className={LINHA_COM_LINK}>
+        <a href={imagem.fonte} rel="noopener" target="_blank" className={LINK_LONGO}>
+          “{imagem.obra}”
+        </a>
+      </p>
+      <p className={LINHA_COM_LINK}>de {imagem.autor}, via Wikimedia Commons</p>
+      <p className={LINHA_COM_LINK}>
+        <span>Licença:</span>{" "}
+        <a href={imagem.urlLicenca} rel="license noopener" target="_blank" className={LINK}>
+          {imagem.licenca}
+        </a>
+      </p>
+      <p>{imagem.alteracoes}.</p>
+    </div>
   );
 }
 
@@ -237,7 +255,7 @@ export function BlocosConhecer({ perfil, mapaHref }: { perfil: Perfil; mapaHref?
             {flora
               ? `A ${referencia} não informa forma de vida, substrato, origem nem endemismo desta espécie.`
               : fauna === null
-                ? "Nenhuma característica disponível nas fontes consultadas: a espécie não tem correspondência com perfil no Catálogo Taxonômico da Fauna do Brasil, e a referência da fauna (taxonomia do GBIF) não traz características."
+                ? `Nenhuma característica disponível nas fontes consultadas: a espécie não tem perfil no Catálogo Taxonômico da Fauna do Brasil, e a referência taxonômica desta espécie (${perfil.referencia.nome ?? perfil.referencia.codigo}) não traz características.`
                 : "O Catálogo Taxonômico da Fauna do Brasil não informa o modo de vida desta espécie."}{" "}
             Medidas e aparência só aparecem aqui quando uma fonte identificável as traz.
           </Ausente>
@@ -323,7 +341,8 @@ export function BlocosConhecer({ perfil, mapaHref }: { perfil: Perfil; mapaHref?
                 por isso não se contam estados: ausência de outros estados aqui não quer dizer que a espécie não ocorra neles. */}
             {ufs.length ? (
               <>
-                {ufs.includes("BR-MT") ? "Declarada para Mato Grosso" : `Declarada para ${ufs.map((u) => UF[u] ?? u).join(", ")}`} pela {fonteUfs}.
+                {ufs.includes("BR-MT") ? "Declarada para Mato Grosso" : `Declarada para ${ufs.map((u) => UF[u] ?? u).join(", ")}`}
+                {fonteUfs ? ` (fonte: ${fonteUfs}).` : "."}
                 <span className="block text-xs text-tinta-600">
                   Natureza: distribuição declarada (dado original), não registro. O Bem-te-vi traz da referência só a declaração para Mato Grosso; a
                   distribuição nos outros estados está na própria fonte.
@@ -337,18 +356,14 @@ export function BlocosConhecer({ perfil, mapaHref }: { perfil: Perfil; mapaHref?
             {e.ocorrencias_publicas > 0 ? (
               <>
                 Em Mato Grosso: {formatoNumero.format(e.ocorrencias_publicas)} {e.ocorrencias_publicas === 1 ? "registro público" : "registros públicos"} em{" "}
-                {formatoNumero.format(e.municipios_com_registro)} {e.municipios_com_registro === 1 ? "município" : "municípios"}
+                {formatoNumero.format(e.municipios_com_registro)} {e.municipios_com_registro === 1 ? "município" : "municípios"}.
                 {mapaHref && (
-                  <>
-                    {" "}
-                    (
+                  <span className="block">
                     <a href={mapaHref} className={LINK}>
                       mapa dos registros
                     </a>
-                    )
-                  </>
+                  </span>
                 )}
-                .
               </>
             ) : (
               "Em Mato Grosso: nenhum registro público desta espécie na base do Bem-te-vi (o que não significa que ela não ocorra no estado)."
@@ -362,18 +377,30 @@ export function BlocosConhecer({ perfil, mapaHref }: { perfil: Perfil; mapaHref?
         {c?.descricao ? (
           <>
             <blockquote className="border-l-4 border-verde-200 pl-3 text-sm leading-relaxed text-tinta-800">{c.descricao.texto}</blockquote>
-            <Fonte>
-              Fonte: Wikipédia em português, artigo{" "}
-              <a href={c.descricao.url} rel="noopener" target="_blank" className={LINK}>
-                “{c.descricao.titulo}”
-              </a>
-              {c.descricao.revisao ? ` (revisão ${c.descricao.revisao}${c.descricao.data ? `, ${c.descricao.data.split("-").reverse().join("/")}` : ""})` : ""}, licença{" "}
-              <a href={c.descricao.licenca_url} rel="license noopener" target="_blank" className={LINK}>
-                {c.descricao.licenca}
-              </a>
-              . Natureza: texto de enciclopédia colaborativa, reproduzido sem alteração; não é referência científica revisada nem foi
-              conferido pelo Bem-te-vi. Ligado à espécie pelo item do Wikidata ({c.wikidata}).
-            </Fonte>
+            <div className="mt-3 text-xs leading-relaxed text-tinta-600">
+              <p className={LINHA_COM_LINK}>
+                <span>Fonte: Wikipédia em português, artigo</span>{" "}
+                <a href={c.descricao.url} rel="noopener" target="_blank" className={LINK_LONGO}>
+                  “{c.descricao.titulo}”
+                </a>
+              </p>
+              {c.descricao.revisao && (
+                <p className={LINHA_COM_LINK}>
+                  Revisão {c.descricao.revisao}
+                  {c.descricao.data ? `, de ${c.descricao.data.split("-").reverse().join("/")}` : ""}
+                </p>
+              )}
+              <p className={LINHA_COM_LINK}>
+                <span>Licença:</span>{" "}
+                <a href={c.descricao.licenca_url} rel="license noopener" target="_blank" className={LINK}>
+                  {c.descricao.licenca}
+                </a>
+              </p>
+              <p>
+                Natureza: texto de enciclopédia colaborativa, reproduzido sem alteração; não é referência científica revisada nem foi conferido
+                pelo Bem-te-vi. Ligado à espécie pelo item do Wikidata ({c.wikidata}).
+              </p>
+            </div>
           </>
         ) : (
           <Ausente>
@@ -386,14 +413,20 @@ export function BlocosConhecer({ perfil, mapaHref }: { perfil: Perfil; mapaHref?
   );
 }
 
-// Fontes de tudo o que a seção mostra, numa lista só.
+// Fontes de tudo o que a seção mostra, numa lista só e uma linha por fonte: o CTFB, quando é também a referência
+// taxonômica, não se repete, e as licenças das fotos de uma mesma fonte ficam juntas.
 function FontesConhecer({ perfil }: { perfil: Perfil }) {
   const c = perfil.conhecer;
   const r = perfil.referencia;
+  const imagens = c?.imagens ?? [];
+  const licencas = (fonte: ImagemEspecie["fonte"]) => [...new Set(imagens.filter((i) => i.fonte === fonte).map((i) => i.licenca))].join(", ");
+  const viaCommons = [imagens.some((i) => i.fonte === "wikimedia-commons" && !i.curadoria) && "via Wikidata", imagens.some((i) => i.curadoria) && "aprovação humana individual"].filter(Boolean).join(" e ");
+  const faunaNaReferencia = Boolean(c?.fauna) && r.codigo === "ctfb";
   const fontes = [
-    `${r.nome ?? r.codigo}${r.versao ? `, versão ${r.versao}` : ""}${r.termos_de_uso ? ` (${r.termos_de_uso.split(". ")[0]})` : ""}: nomes, classificação, características e distribuição declarada.`,
-    ...(c?.fauna ? [`${c.fauna.citacao} (${c.fauna.licenca}): hábitat e modo de vida.`] : []),
-    ...[...new Set((c?.imagens ?? []).map((i) => `${NOME_FONTE_IMAGEM[i.fonte]}: fotografias (${i.licenca}${i.fonte === "inaturalist" ? ", observações com grau de pesquisa, via GBIF" : ", via Wikidata"}).`))],
+    `${r.nome ?? r.codigo}${r.versao ? `, versão ${r.versao}` : ""}${r.termos_de_uso ? ` (${r.termos_de_uso.split(". ")[0]})` : ""}: nomes, classificação, características${faunaNaReferencia ? ", hábitat, modo de vida" : ""} e distribuição declarada.${faunaNaReferencia ? ` ${c!.fauna!.citacao}` : ""}`,
+    ...(c?.fauna && !faunaNaReferencia ? [`${c.fauna.citacao} (${c.fauna.licenca}): hábitat e modo de vida.`] : []),
+    ...(licencas("wikimedia-commons") ? [`Wikimedia Commons: fotografias (${licencas("wikimedia-commons")}, ${viaCommons}).`] : []),
+    ...(licencas("inaturalist") ? [`iNaturalist: fotografias (${licencas("inaturalist")}, observações com grau de pesquisa, via GBIF).`] : []),
     ...(c?.descricao ? ["Wikipédia em português (CC BY-SA 4.0): descrição."] : []),
     "GBIF: registros de ocorrência em Mato Grosso (downloads com DOI).",
   ];
@@ -416,7 +449,8 @@ function FontesConhecer({ perfil }: { perfil: Perfil }) {
 // Seção completa da exploração: foto em destaque e identificação lado a lado, depois os blocos.
 export function ConhecendoEspecie({ perfil, popular, mapaHref, perfilHref }: { perfil: Perfil; popular?: string | null; mapaHref?: string; perfilHref?: string }) {
   const e = perfil.especie;
-  const nomePopular = popular ?? nomePopularPrincipal(perfil);
+  // O nome que casou com a pesquisa (já tratado para exibição) ou o principal da espécie; com acento se a fonte o traz.
+  const nomePopular = popular ? nomeParaExibir(popular, { alternativas: e.nomes_populares.map((n) => n.nome) }) : nomePopularPrincipal(perfil);
   const aceito = e.nomes_cientificos.find((n) => n.status === "aceito");
   const nome = e.classificacao_vigente?.nome ?? e.nome;
   const v = visualDoGrupo(e.grupo);
