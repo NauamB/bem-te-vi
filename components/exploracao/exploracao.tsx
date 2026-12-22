@@ -14,6 +14,7 @@ import { type Camada, type EspecieDoMapa, type EstadoDoMapa, ExploradorMapa } fr
 import { Apresentacao } from "./apresentacao";
 import { AssistenteDaExploracao, FichaTaxonomica } from "./especie-selecionada";
 import { ConhecendoCarregando, ConhecendoEspecie, nomePopularPrincipal } from "@/components/especies/conhecendo-especie";
+import { algumaParteComeca, nomeParaExibir } from "@/lib/conteudo/nomes-populares";
 import { textoProtecao } from "@/components/especies/situacao-taxonomica";
 import { nomeDaFonte } from "@/lib/assistente/taxonomia";
 import type { Perfil } from "@/components/especies/perfil-especie";
@@ -83,8 +84,12 @@ function enderecoDaExploracao(e: Endereco) {
 }
 
 // Nome popular a mostrar para um resultado: o que casou com a busca ou, se a busca foi pelo nome científico, o nome
-// popular documentado da espécie (fonte e licença na API e no perfil). Sem associação documentada, nenhum.
-const popularDe = (e: Encontrada) => (e.tipo_encontrado === "popular" ? e.nome_encontrado : (e.nome_popular?.nome ?? null));
+// popular documentado da espécie (fonte e licença na API e no perfil). Sem associação documentada, nenhum. Exibição
+// (lib/conteudo/nomes-populares.ts): de uma lista do CTFB, só a parte que casou; inicial maiúscula.
+const popularDe = (e: Encontrada, termo?: string | null) => {
+  const nome = e.tipo_encontrado === "popular" ? e.nome_encontrado : (e.nome_popular?.nome ?? null);
+  return nome ? nomeParaExibir(nome, { termo: e.tipo_encontrado === "popular" ? termo : null }) : null;
+};
 
 // Estado da exploração lido de uma URL (valores inválidos ignorados).
 function lerEndereco(p: URLSearchParams) {
@@ -170,8 +175,9 @@ export function Exploracao() {
           const e = r.resposta.dados.especie;
           const popular = nomePopularPrincipal(r.resposta.dados);
           const autoria = e.nomes_cientificos.find((n) => n.status === "aceito")?.autoria ?? null;
-          // Vindo de um resultado da pesquisa, o cartão já tem o nome popular que casou com ela: fica.
-          setEscolhida((atual) => (atual?.id === e.id ? { ...atual, grupo: e.grupo } : { id: e.id, nome: e.nome, grupo: e.grupo, autoria, popular }));
+          // Vindo de um resultado da pesquisa, o cartão já tem o nome popular que casou com ela: fica. Sem ele (pesquisa
+          // pelo nome científico), entra o nome principal da espécie, o mesmo da ficha e do perfil.
+          setEscolhida((atual) => (atual?.id === e.id ? { ...atual, grupo: e.grupo, popular: atual.popular ?? popular } : { id: e.id, nome: e.nome, grupo: e.grupo, autoria, popular }));
         } else if (r.tipo === "nao_encontrado") {
           setInexistente(idEspecie);
           setIdEspecie(undefined);
@@ -253,7 +259,10 @@ export function Exploracao() {
   const escolher = (e: Encontrada) => {
     setInexistente(null);
     setIdEspecie(e.id);
-    setEscolhida({ id: e.id, nome: e.nome, grupo: e.grupo, autoria: e.autoria, popular: popularDe(e) });
+    // Achada pelo nome popular, a ficha mostra esse nome; achada pelo científico ou por sinônimo, a ficha escolhe o nome
+    // principal da espécie (nomePopularPrincipal, o mesmo do perfil), e não o primeiro nome em ordem alfabética.
+    const popular = e.tipo_encontrado === "popular" ? popularDe(e, busca?.tipo === "ok" ? busca.termo : null) : null;
+    setEscolhida({ id: e.id, nome: e.nome, grupo: e.grupo, autoria: e.autoria, popular });
     setMostrarEscolhida((n) => n + 1);
   };
   const limparEspecie = () => {
@@ -462,13 +471,15 @@ function Resultados({ busca, grupo, selecionada, origem, onEscolher, onMais }: P
         <strong className="font-semibold text-tinta-950">{formatoNumero.format(busca.total)}</strong> {busca.total === 1 ? "espécie encontrada" : "espécies encontradas"}
         {busca.total > busca.especies.length && ` · mostrando ${formatoNumero.format(busca.especies.length)}`}
       </p>
-      {busca.especies[0].correspondencia === "palavra" && (
+      {/* Uma lista de nomes do CTFB ("Caxinguelê, serelepe, esquilo") conta como nomes separados: se uma parte começa
+          com o termo, não se diz que nenhum nome começa com ele. */}
+      {busca.especies[0].correspondencia === "palavra" && !(busca.especies[0].tipo_encontrado === "popular" && algumaParteComeca(busca.especies[0].nome_encontrado, busca.termo)) && (
         <p className="mb-2 rounded-xl bg-agua-50 px-3 py-2 text-xs leading-relaxed text-tinta-800">Nenhum nome começa com “{busca.termo}”: estes resultados têm a palavra dentro de outro nome.</p>
       )}
       {avisoFauna && <div className="mb-2">{avisoFauna}</div>}
       <ul className="divide-y divide-linha overflow-hidden rounded-xl border border-linha">
         {busca.especies.map((e) => (
-          <ItemResultado key={e.id} especie={e} selecionada={e.id === selecionada} homonimo={repetidos.has(e.nome)} origem={origem} onEscolher={onEscolher} />
+          <ItemResultado key={e.id} especie={e} termo={busca.termo} selecionada={e.id === selecionada} homonimo={repetidos.has(e.nome)} origem={origem} onEscolher={onEscolher} />
         ))}
       </ul>
       {busca.proximo && (
@@ -485,8 +496,8 @@ function Resultados({ busca, grupo, selecionada, origem, onEscolher, onMais }: P
   );
 }
 
-function ItemResultado({ especie: e, selecionada, homonimo, origem, onEscolher }: { especie: Encontrada; selecionada: boolean; homonimo: boolean; origem: string; onEscolher: (e: Encontrada) => void }) {
-  const popular = popularDe(e);
+function ItemResultado({ especie: e, termo, selecionada, homonimo, origem, onEscolher }: { especie: Encontrada; termo: string; selecionada: boolean; homonimo: boolean; origem: string; onEscolher: (e: Encontrada) => void }) {
+  const popular = popularDe(e, termo);
   const v = visualDoGrupo(e.grupo);
   return (
     <li className={selecionada ? "bg-verde-50" : "bg-white"}>

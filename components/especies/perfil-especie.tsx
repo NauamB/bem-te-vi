@@ -95,6 +95,16 @@ const SECOES = [
   ["fontes-especie", "Fontes"],
 ] as const;
 
+// Termos de uso da referência como a base os registra: a licença no primeiro trecho ("CC-BY-4.0") e, depois, o registro
+// de como ela foi conferida (texto do pacote e do GBIF). Na página, a licença aparece direto e o registro fica recolhido.
+export function separarTermos(t: string | null) {
+  if (!t?.trim()) return null;
+  const i = t.indexOf(". ");
+  const licenca = (i > 0 ? t.slice(0, i) : t).trim().replace(/\.$/, "");
+  const conferencia = i > 0 ? t.slice(i + 2).trim() : "";
+  return { licenca, conferencia: conferencia || null };
+}
+
 export function PerfilEspecie({ id }: { id: string }) {
   const [r, setR] = useState<{ id: string; resultado: Resultado<Perfil> } | null>(null);
   useEffect(() => {
@@ -153,6 +163,7 @@ function Conteudo({ dados }: { dados: Perfil }) {
   const dominios = useMemo(() => [...new Set(especie.distribuicao.flatMap((d) => d.dominios))], [especie.distribuicao]);
   const v = visualDoGrupo(especie.grupo);
   const conservacao = especie.conservacao ?? CONSERVACAO_VAZIA;
+  const termos = separarTermos(referencia.termos_de_uso);
   const globalUnica = conservacao.global.length === 1 ? conservacao.global[0] : null;
   const contexto = useMemo<ContextoEspecie>(
     () => ({
@@ -180,7 +191,10 @@ function Conteudo({ dados }: { dados: Perfil }) {
                 <v.Icone className="h-3.5 w-3.5" />
                 {v.rotulo}
               </Selo>
-              {valorInformado(especie.classificacao.familia) && <Selo tom="neutro">{especie.classificacao.familia}</Selo>}
+              {/* Família da classificação vigente, a mesma da ficha (a de "classificacao" é a da referência anterior). */}
+              {valorInformado(especie.classificacao_vigente?.classificacao.familia ?? especie.classificacao.familia) && (
+                <Selo tom="neutro">{especie.classificacao_vigente?.classificacao.familia ?? especie.classificacao.familia}</Selo>
+              )}
               {especie.sensivel && <Selo tom="laranja">espécie sensível</Selo>}
               {conservacao.nacional.map((n) => (
                 n.metodo_associacao === "nome_exato_infraespecifico" ? (
@@ -410,8 +424,10 @@ function Conteudo({ dados }: { dados: Perfil }) {
         </div>
       </section>
 
+      {/* min-w-0 e quebra de palavra: sem isso, um endereço longo alargava a grade além da tela no celular e cortava o
+          texto ao lado ("Ausência de registro não é ausência da espécie" aparecia sem o "não"). */}
       <section id="fontes-especie" aria-labelledby="fontes-especie-titulo" className="mt-14 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-painel border border-linha bg-white p-6 sm:p-7">
+        <div className="min-w-0 break-words rounded-painel border border-linha bg-white p-6 sm:p-7">
           <h2 id="fontes-especie-titulo" className="font-display text-xl font-bold text-verde-950">
             Fontes e procedência
           </h2>
@@ -419,8 +435,15 @@ function Conteudo({ dados }: { dados: Perfil }) {
             <p>
               <span className="font-semibold text-tinta-800">Referência taxonômica:</span> {referencia.nome ?? "não informada"}
               {referencia.versao ? `, versão ${referencia.versao}` : ""}
-              {referencia.termos_de_uso ? ` — ${referencia.termos_de_uso}` : " — termos de uso não registrados no Bem-te-vi"}.
+              {termos ? ` — licença ${termos.licenca}` : " — termos de uso não registrados no Bem-te-vi"}.
             </p>
+            {/* O registro de como a licença foi conferida (arquivo do pacote e registro no GBIF) fica disponível, recolhido. */}
+            {termos?.conferencia && (
+              <details className="text-xs">
+                <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-verde-800 underline underline-offset-2">Como a licença foi conferida</summary>
+                <p className="mt-1 [overflow-wrap:anywhere]">{termos.conferencia}</p>
+              </details>
+            )}
             {referencia.citacao && <p className="text-xs">{referencia.citacao}</p>}
             {referencia.doi && (
               <p className="text-xs">
@@ -444,7 +467,7 @@ function Conteudo({ dados }: { dados: Perfil }) {
             </p>
           </div>
         </div>
-        <div className="rounded-painel border border-linha bg-papel-100 p-6 sm:p-7">
+        <div className="min-w-0 break-words rounded-painel border border-linha bg-papel-100 p-6 sm:p-7">
           <h2 className="font-display text-xl font-bold text-verde-950">Limitações destes dados</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-tinta-600">
             <li>Só entram registros de conjuntos de dados aprovados para publicação. Ausência de registro não é ausência da espécie.</li>

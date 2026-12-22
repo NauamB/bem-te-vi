@@ -6,10 +6,10 @@
 // O manifesto versionado (dados/referencias/ibge-malha-municipal-2025.json) registra URL, tamanho, SHA-256,
 // data de obtenção e as condições de uso conhecidas. Os ZIPs ficam em dados/originais/ (ignorado pelo Git).
 // Nenhuma geometria é corrigida, simplificada ou substituída: se algo não validar, a carga falha.
-import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { unzipSync } from "fflate";
+import { baixarArquivos } from "./manifesto.mjs";
 import { lerDbf, lerShp } from "./shapefile.mjs";
 
 const RAIZ = join(import.meta.dirname, "..", "..");
@@ -25,29 +25,12 @@ export async function lerManifesto() {
   return JSON.parse(await readFile(MANIFESTO, "utf8"));
 }
 
-const sha256 = (dados) => createHash("sha256").update(dados).digest("hex");
 const caminhoLocal = (arquivo) => join(RAIZ, arquivo.caminho_local);
 
-// Baixa (se necessário) e confere cada arquivo do manifesto. Divergência de SHA-256 é erro: a fonte mudou.
+// Baixa (se necessário, com limite de tempo e novas tentativas) e confere cada arquivo do manifesto.
+// Divergência de SHA-256 é erro: a fonte mudou.
 export async function baixar({ forcar = false } = {}) {
-  const manifesto = await lerManifesto();
-  for (const arquivo of manifesto.arquivos) {
-    const destino = caminhoLocal(arquivo);
-    let dados = await readFile(destino).catch(() => null);
-    if (!dados || forcar) {
-      const resposta = await fetch(arquivo.url);
-      if (!resposta.ok) throw new Error(`${arquivo.url}: HTTP ${resposta.status}`);
-      dados = Buffer.from(await resposta.arrayBuffer());
-      await mkdir(dirname(destino), { recursive: true });
-      await writeFile(destino, dados);
-    }
-    const hash = sha256(dados);
-    if (hash !== arquivo.sha256) {
-      throw new Error(`${arquivo.nome}: SHA-256 ${hash} difere do manifesto (${arquivo.sha256}). A fonte mudou ou o arquivo está corrompido.`);
-    }
-    if (dados.byteLength !== arquivo.tamanho_bytes) throw new Error(`${arquivo.nome}: tamanho difere do manifesto`);
-  }
-  return manifesto;
+  return baixarArquivos(await lerManifesto(), { forcar });
 }
 
 // Lê e valida os atributos e a estrutura dos arquivos oficiais (sem banco).

@@ -1,0 +1,37 @@
+# Verificação diária do site público: página inicial, pesquisa real (fora do cache da CDN, chegando ao banco),
+# perfil e indicadores. Somente leitura, sem segredos, sem deploy. Se falhar (por exemplo, banco pausado), o GitHub
+# avisa por e-mail quem configurou esta rotina. A consulta diária reduz o risco de o Supabase gratuito pausar o projeto
+# por inatividade, mas não é garantia: ver scripts/operacao/verificar-disponibilidade.mjs.
+name: Disponibilidade
+
+on:
+  schedule:
+    # Todo dia às 10h17 UTC (6h17 em Cuiabá); minuto fora da hora cheia, quando a fila do GitHub é menor.
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: disponibilidade
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    name: Site público e banco respondendo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # actions/checkout v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      # actions/setup-node v7.1.0 — Node da linha definida em .nvmrc (26); sem dependências a instalar
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+
+      - name: Verificar disponibilidade
+        run: node scripts/operacao/verificar-disponibilidade.mjs https://bem-te-vi-zeta.vercel.app

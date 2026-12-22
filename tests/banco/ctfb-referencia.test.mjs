@@ -203,6 +203,11 @@ describe("carga do ensaio e reversão", () => {
     for (const n of ["Velhus nomen", "Duplex nomen", "Orfao nomen", "Aproximado nomen", "Outrus antiquus"]) assert.equal(c[n].provisoria, true, n);
   });
 
+  test("lista de resultados mostra a família da classificação vigente (a mesma da ficha), não a da referência anterior", async () => {
+    const r = await (await v1.rotaEspecies(new URLSearchParams({ q: "Piscis communis" }), consultar)).json();
+    assert.deepEqual(r.dados.especies.map((e) => [e.nome, e.familia]), [["Piscis communis", "Piscidae"]]);
+  });
+
   test("correspondências: efetivas só por critério exato; candidatas registradas com evidência e sem efeito", async () => {
     const r = await consultar("select e.nome, c.situacao, c.criterio from protegido.correspondencia_taxonomica c join protegido.especie e on e.id = c.especie_id order by e.nome, c.criterio");
     assert.deepEqual(r.map((x) => `${x.nome}|${x.situacao}|${x.criterio}`), [
