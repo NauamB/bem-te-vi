@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ExploradorMapa } from "@/components/mapa/explorador-mapa";
-import { SimboloGrupo, visualDoGrupo } from "@/components/ui/grupo";
+import { visualDoGrupo } from "@/components/ui/grupo";
 import { IconeAssistente, IconeEscudo, IconeMapa } from "@/components/ui/icones";
 import { Selo } from "@/components/ui/selo";
 import { sensivelPelaGlobal, situacaoConservacao } from "@/lib/assistente/conservacao";
@@ -16,7 +16,11 @@ import { ASSOCIACAO_POR_NOME, nomeDaFonte, taxonomiaDoPerfil, TEXTO_ASSOCIACAO_P
 import type { ConservacaoPublicada, ContextoEspecie } from "@/lib/assistente/tipos";
 import { formatoNumero, MENSAGEM_INDISPONIVEL, obterApi, type Resultado, valorInformado } from "@/lib/cliente/api-publica";
 import { enderecoExploracao } from "@/lib/config/site";
+import { nomeComAutoria } from "@/lib/conteudo/autoria";
+import { AUSENCIA_NAO_E_AUSENCIA, COBERTURA_FAUNA, ehFauna, RESTRICAO_SEM_REGISTROS, SEM_REGISTROS } from "@/lib/conteudo/mensagens-registros";
+import type { Conhecer } from "@/types/conhecer";
 import { Assistente } from "./assistente";
+import { BlocosConhecer, FotoEspecie, nomePopularPrincipal } from "./conhecendo-especie";
 import { AvisoNomeAnterior, AvisoProvisoria, AvisoSubstituicao, MotivoProtecao, type ReferenciaVigente, TextoDistribuicaoDeclarada, textoProtecao } from "./situacao-taxonomica";
 
 type NomePopular = {
@@ -56,6 +60,8 @@ export type Perfil = {
     // Migração 20261207120000 (Etapa 3). Ausentes ou nulos numa API sem essa migração: a ficha não os mostra.
   } & Partial<ReferenciaVigente>;
   referencia: { codigo: string; nome: string | null; versao: string | null; nota: string | null; url: string | null; termos_de_uso: string | null; doi: string | null; citacao: string | null };
+  // Fotografias, descrição e modo de vida de fontes abertas (arquivo de enriquecimento do servidor). Ausente numa API anterior.
+  conhecer?: Conhecer;
 };
 type Ocorrencia = {
   id: number;
@@ -88,8 +94,6 @@ const SECOES = [
   ["conservacao", "Conservação"],
   ["fontes-especie", "Fontes"],
 ] as const;
-// Cores dos domínios fitogeográficos declarados pela referência (as mesmas dos biomas na página inicial).
-const COR_DOMINIO: Record<string, string> = { Amazônia: "bg-verde-400", Cerrado: "bg-terra-400", Pantanal: "bg-agua-400" };
 
 export function PerfilEspecie({ id }: { id: string }) {
   const [r, setR] = useState<{ id: string; resultado: Resultado<Perfil> } | null>(null);
@@ -134,7 +138,8 @@ function Estado({ resultado }: { resultado: Resultado<Perfil> | null }) {
   return <Conteudo dados={resultado.resposta.dados} />;
 }
 
-function Conteudo({ dados: { especie, referencia } }: { dados: Perfil }) {
+function Conteudo({ dados }: { dados: Perfil }) {
+  const { especie, referencia } = dados;
   const municipios = useMunicipios(especie.id, especie.ocorrencias_publicas > 0);
   const aceito = especie.nomes_cientificos.find((n) => n.status === "aceito");
   const sinonimos = especie.nomes_cientificos.filter((n) => n.status === "sinonimo");
@@ -256,10 +261,7 @@ function Conteudo({ dados: { especie, referencia } }: { dados: Perfil }) {
           </div>
 
           <div className={`flex flex-col justify-between gap-6 border-t border-linha p-6 sm:p-9 lg:border-l lg:border-t-0 bg-papel-50`}>
-            <div className="flex items-start gap-4">
-              <SimboloGrupo grupo={especie.grupo} tamanho="h-16 w-16" />
-              <p className="text-sm leading-relaxed text-tinta-600">Sem fotografia com origem e licença registradas para esta espécie. Imagens só entram com procedência verificada.</p>
-            </div>
+            <FotoEspecie key={especie.id} perfil={dados} nome={nomePopularPrincipal(dados) ?? especie.nome} />
             <dl className="grid grid-cols-2 gap-3">
               <Numero rotulo="registros públicos" valor={formatoNumero.format(especie.ocorrencias_publicas)} />
               <Numero rotulo="municípios com registro" valor={formatoNumero.format(especie.municipios_com_registro)} />
@@ -271,7 +273,13 @@ function Conteudo({ dados: { especie, referencia } }: { dados: Perfil }) {
         {especie.sensivel && (
           <p className="flex items-start gap-3 border-t border-laranja-300 bg-laranja-50 px-6 py-4 text-sm text-tinta-800 sm:px-9">
             <IconeEscudo className="mt-0.5 h-5 w-5 shrink-0 text-laranja-600" />
-            {protecao.length ? (
+            {especie.ocorrencias_publicas === 0 ? (
+              // Sem registros: a restrição no condicional, para não sugerir registros ocultos.
+              <span>
+                {RESTRICAO_SEM_REGISTROS}
+                {protecao.length ? ` Classificação: ${protecao.map((p) => textoProtecao(p, conservacao.nacional)).join("; ")}.` : ""}
+              </span>
+            ) : protecao.length ? (
               <span>Espécie sensível: os registros públicos aparecem só por município, sem células nem link para o registro individual, por: {protecao.map((p) => textoProtecao(p, conservacao.nacional)).join("; ")}.</span>
             ) : (
               "Espécie sensível: os registros públicos aparecem só por município, sem células nem link para o registro individual."
@@ -308,60 +316,12 @@ function Conteudo({ dados: { especie, referencia } }: { dados: Perfil }) {
       </nav>
 
       <div id="visao-geral" className="mt-8 grid gap-6 lg:grid-cols-2">
-        <section aria-labelledby="caracteristicas-titulo" className="rounded-painel border border-linha bg-white p-6 sm:p-7">
-          <h2 id="caracteristicas-titulo" className="font-display text-xl font-bold text-verde-950">
-            Características e hábitat
-          </h2>
-          <p className="mt-1 text-xs text-tinta-500">Informação original, como recebida da referência taxonômica.</p>
-          {especie.perfil && (
-            <dl className="mt-5 space-y-4 text-sm">
-              {([["formas_de_vida", "Formas de vida"], ["habitats", "Hábitats"], ["vegetacao", "Vegetação"]] as const).map(([k, rotulo]) =>
-                especie.perfil![k].length ? (
-                  <div key={k}>
-                    <dt className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-tinta-500">{rotulo}</dt>
-                    <dd className="mt-1.5 flex flex-wrap gap-1.5">
-                      {especie.perfil![k].map((valor) => (
-                        <span key={valor} className="rounded-full bg-papel-100 px-2.5 py-1 text-tinta-800">
-                          {valor}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ) : null,
-              )}
-            </dl>
-          )}
-          {dominios.length > 0 && (
-            <div className="mt-5">
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-tinta-500">Domínios fitogeográficos declarados</p>
-              <ul className="mt-1.5 flex flex-wrap gap-1.5 text-sm">
-                {dominios.map((d) => (
-                  <li key={d} className="inline-flex items-center gap-2 rounded-full border border-linha px-2.5 py-1 text-tinta-800">
-                    <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${COR_DOMINIO[d] ?? "bg-tinta-300"}`} />
-                    {d}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2 text-xs text-tinta-500">Distribuição declarada pela referência para o Brasil; não é contagem de registros.</p>
-            </div>
-          )}
-          {especie.distribuicao.length > 0 && (
-            <div className="mt-5 text-sm">
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-tinta-500">Distribuição segundo a referência</p>
-              <ul className="mt-1.5 space-y-1 text-tinta-600">
-                {especie.distribuicao.slice(0, 12).map((d) => (
-                  <li key={d.local}>
-                    {d.local}
-                    {[d.origem, d.endemismo].filter(Boolean).length > 0 && ` — ${[d.origem, d.endemismo].filter(Boolean).join("; ")}`}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {!especie.perfil && !especie.distribuicao.length && <p className="mt-4 text-sm text-tinta-500">A referência não traz perfil nem distribuição para esta espécie.</p>}
-        </section>
+        {/* Características, hábitat, distribuição e descrição: os mesmos blocos da exploração (fonte em cada um). */}
+        <div className="lg:col-span-2">
+          <BlocosConhecer perfil={dados} mapaHref="#distribuicao" />
+        </div>
 
-        <section aria-labelledby="classificacao-titulo" className="rounded-painel border border-linha bg-white p-6 sm:p-7">
+        <section aria-labelledby="classificacao-titulo" className="rounded-painel border border-linha bg-white p-6 sm:p-7 lg:col-span-2">
           <h2 id="classificacao-titulo" className="font-display text-xl font-bold text-verde-950">
             Classificação taxonômica
           </h2>
@@ -399,7 +359,7 @@ function Conteudo({ dados: { especie, referencia } }: { dados: Perfil }) {
         </section>
       </div>
 
-      <NomesDaEspecie nomes={especie.nomes_populares} sinonimos={sinonimos.map((n) => n.nome)} aceito={aceito ? `${aceito.nome}${aceito.autoria ? ` ${aceito.autoria}` : ""}` : especie.nome} provisoria={provisoria} />
+      <NomesDaEspecie nomes={especie.nomes_populares} sinonimos={sinonimos.map((n) => n.nome)} aceito={aceito ? nomeComAutoria(aceito.nome, aceito.autoria) : especie.nome} provisoria={provisoria} />
 
       <section id="distribuicao" aria-labelledby="distribuicao-titulo" className="mt-14">
         <TituloSecao id="distribuicao-titulo" rotulo="Território" titulo="Distribuição e registros em Mato Grosso" />
@@ -417,7 +377,7 @@ function Conteudo({ dados: { especie, referencia } }: { dados: Perfil }) {
         )}
         {protecao.length > 0 && (
           <div className="mt-4 max-w-3xl rounded-cartao border border-laranja-300 bg-laranja-50 p-4 text-sm leading-relaxed text-tinta-800">
-            <MotivoProtecao protecao={protecao} nacional={conservacao.nacional} />
+            <MotivoProtecao protecao={protecao} nacional={conservacao.nacional} semRegistros={especie.ocorrencias_publicas === 0} />
           </div>
         )}
         {especie.ocorrencias_publicas > 0 ? (
@@ -430,7 +390,14 @@ function Conteudo({ dados: { especie, referencia } }: { dados: Perfil }) {
           </div>
         ) : (
           <div className="mt-6">
-            <Aviso titulo="Nenhum registro público desta espécie." texto="A espécie consta na referência taxonômica, mas nenhum registro dos conjuntos de dados aprovados foi conciliado com ela. Isso não significa que ela não ocorra em Mato Grosso." />
+            <Aviso
+              titulo={SEM_REGISTROS}
+              texto={
+                ehFauna(especie.grupo)
+                  ? `${COBERTURA_FAUNA.texto} ${AUSENCIA_NAO_E_AUSENCIA} Fonte da cobertura: ${COBERTURA_FAUNA.procedencia} (conferido em ${COBERTURA_FAUNA.verificadoEm}).`
+                  : AUSENCIA_NAO_E_AUSENCIA
+              }
+            />
           </div>
         )}
       </section>

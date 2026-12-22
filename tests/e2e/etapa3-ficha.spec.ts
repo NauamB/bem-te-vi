@@ -30,9 +30,9 @@ for (const [descricao, opcoes] of [
       await expect(resultado).toContainText("[SINTÉTICO] onça-de-teste");
       await expect(page.getByText("nome popular segundo Catálogo Taxonômico da Fauna do Brasil (JBRJ) v1.59")).toBeVisible();
       await resultado.click();
-      await expect(page.locator("#especie-escolhida")).toBeInViewport();
+      await expect(page.locator("#conhecer-especie")).toBeInViewport();
       const registros = bloco(page, "Registros em Mato Grosso");
-      await expect(registros).toContainText("Nenhum registro nos conjuntos de dados carregados. Isso não significa que a espécie não ocorra no estado.");
+      await expect(registros).toContainText("Nenhum registro público desta espécie foi encontrado na base de dados do Bem-te-vi. A cobertura atual da fauna considera exemplares de coleções zoológicas coletados a partir de 2000.");
       const declarada = bloco(page, "Distribuição declarada");
       await expect(declarada).toContainText("O Catálogo Taxonômico da Fauna do Brasil (JBRJ) (v1.59) declara a espécie em Mato Grosso.");
       await expect(declarada).toContainText("Não é registro de ocorrência e não aparece no mapa.");
@@ -40,7 +40,9 @@ for (const [descricao, opcoes] of [
       await expect(declarada).not.toContainText(/\b(ocorre|registrada|presente)\b/i);
       // Mapa: nenhum registro, nenhuma célula, nenhum município com contagem.
       await expect(page.getByRole("heading", { name: "Registros públicos de Sinteticus pardus" })).toBeVisible();
-      await expect(page.getByText("Nenhum registro público com estes filtros.")).toBeVisible();
+      // Espécie sensível sem registros: um só aviso, com a restrição no condicional (correção de 14/12/2026).
+      await expect(page.locator("[data-aviso=sem-registros]")).toContainText("Caso existam registros aprovados, eles serão apresentados somente por município.");
+      await expect(page.getByText("Nenhum registro público com estes filtros.")).toHaveCount(0);
     });
 
     test("busca sem acento encontra o mesmo nome popular", async ({ page }) => {
@@ -51,10 +53,16 @@ for (const [descricao, opcoes] of [
     test("A6: proteção pela lista nacional explicada na ficha e no mapa, com portaria, data e versão da regra", async ({ page }) => {
       await page.goto("/?especie=7");
       const protecao = bloco(page, "Localização protegida");
-      await expect(protecao).toContainText("aparecem só por município, sem célula, sem data exata e sem link");
+      // Sem registros (espécie 7): a restrição é dita no condicional e o mapa não mostra "Visualização limitada".
+      await expect(protecao).toContainText("Caso existam registros aprovados desta espécie, eles serão apresentados somente por município, sem célula, sem data exata e sem link");
+      await expect(protecao).not.toContainText("aparecem só por município");
       await expect(protecao).toContainText("VU na Lista Nacional Oficial de Espécies Ameaçadas ([SINTÉTICO] Portaria nº 1/2026, publicada em 02/01/2026)");
       await expect(protecao).toContainText("Regra de divulgação geográfica v1");
+      await expect(page.getByRole("note").filter({ hasText: "Visualização limitada ao município." })).toHaveCount(0);
+      // Com registros (espécie 3), o mapa explica a visualização limitada, com o motivo.
+      await page.goto("/?especie=3");
       await expect(page.getByRole("note").filter({ hasText: "Visualização limitada ao município." })).toContainText("VU na Lista Nacional Oficial");
+      await page.goto("/?especie=7");
       // Protegida só pela lista nacional: nem a ficha nem o Assistente atribuem a proteção a registros com categoria IUCN.
       await expect(bloco(page, "Conservação")).not.toContainText("informa categoria CR, EN ou VU");
       await expect(page.locator("#assistente-exploracao").getByRole("article").first()).not.toContainText("informa categoria CR, EN ou VU");
@@ -67,7 +75,8 @@ for (const [descricao, opcoes] of [
       await page.route(/\/api\/v1\/especies\/7$/, (rota) => rota.fulfill({ json: { dados, metadados: { natureza: [], descricao: "", fontes: [], licencas: [], aviso: "", gerado_em: "2026-01-01T00:00:00Z" } } }));
       await page.goto("/?especie=7");
       await expect(bloco(page, "Localização protegida")).toContainText("VU para o táxon infraespecífico Sinteticus pardus subsp. teste (a espécie inteira não é avaliada; restrição preventiva da localização) na Lista Nacional Oficial");
-      await expect(page.getByRole("note").filter({ hasText: "Visualização limitada ao município." })).toContainText("táxon infraespecífico");
+      // Sem registros: o motivo fica na ficha; o mapa traz o aviso de ausência, não o de visualização limitada.
+      await expect(page.getByRole("note").filter({ hasText: "Visualização limitada ao município." })).toHaveCount(0);
       // Decisão 1: a espécie inteira não é apresentada como ameaçada.
       const conservacao = bloco(page, "Conservação");
       await expect(conservacao).toContainText("Nacional: A espécie não é avaliada; Sinteticus pardus subsp. teste: VU — Vulnerável (táxon infraespecífico)");
@@ -168,8 +177,18 @@ test.describe("Etapa 3: perfil completo usa os mesmos blocos", () => {
     await page.goto("/especies/7");
     await expect(page.getByText("Distribuição declarada (não é registro)")).toBeVisible();
     await expect(page.getByText("O Catálogo Taxonômico da Fauna do Brasil (JBRJ) (v1.59) declara a espécie em Mato Grosso.").first()).toBeVisible();
-    await expect(page.getByText("Nenhum registro público desta espécie.")).toBeVisible();
+    await expect(page.getByText("Nenhum registro público desta espécie foi encontrado na base de dados do Bem-te-vi.")).toBeVisible();
     await expect(page.locator("[data-bloco='protecao']")).toContainText("VU na Lista Nacional Oficial");
+    // Regressão (14/12/2026): referência que grava a autoria no nome (CTFB, Flora) não repete a autoria.
+    const nomes = page.locator("#nomes");
+    await expect(nomes).toContainText("Nome aceito: Sinteticus pardus (Teste, 1758)");
+    await expect(nomes).not.toContainText("(Teste, 1758) (Teste, 1758)");
+  });
+
+  test("perfil com nome canônico (GBIF): a autoria aparece uma vez depois do nome", async ({ page }) => {
+    await page.goto("/especies/1");
+    await expect(page.locator("#nomes")).toContainText("Nome aceito: Sinteticus communis Teste, 2000");
+    await expect(page.locator("#nomes")).not.toContainText("Teste, 2000 Teste, 2000");
   });
 
   test("perfil da espécie substituída e da provisória", async ({ page }) => {

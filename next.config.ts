@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Enriquecimento das fichas (lib/modulos/taxonomia/conhecer.ts): lido do disco pela rota do perfil.
+  outputFileTracingIncludes: {
+    "/api/v1/especies/*": ["./lib/conteudo/enriquecimento/especies.json", "./lib/conteudo/enriquecimento/curadoria.json"],
+  },
   turbopack: {
     rules: {
       "*.css": {

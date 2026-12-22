@@ -54,7 +54,7 @@ export function AvisoNomeAnterior({ anteriores, atual }: { anteriores: NomeAnter
   );
 }
 
-const UF: Record<string, string> = {
+export const UF: Record<string, string> = {
   "BR-AC": "Acre", "BR-AL": "Alagoas", "BR-AP": "Amapá", "BR-AM": "Amazonas", "BR-BA": "Bahia", "BR-CE": "Ceará", "BR-DF": "Distrito Federal",
   "BR-ES": "Espírito Santo", "BR-GO": "Goiás", "BR-MA": "Maranhão", "BR-MT": "Mato Grosso", "BR-MS": "Mato Grosso do Sul", "BR-MG": "Minas Gerais",
   "BR-PA": "Pará", "BR-PB": "Paraíba", "BR-PR": "Paraná", "BR-PE": "Pernambuco", "BR-PI": "Piauí", "BR-RJ": "Rio de Janeiro", "BR-RN": "Rio Grande do Norte",
@@ -127,15 +127,23 @@ export function textoProtecao(p: Protecao, nacional: AvaliacaoNacionalResumo[] =
   return "avaliação global com categoria de ameaça (Lista Vermelha da IUCN; a categoria não é publicada pelo Bem-te-vi)";
 }
 
-export function MotivoProtecao({ protecao, nacional = [] }: { protecao: Protecao[]; nacional?: AvaliacaoNacionalResumo[] }) {
+// semRegistros: a espécie não tem nenhum registro na base; a restrição é dita no condicional, sem sugerir registros ocultos.
+export function MotivoProtecao({ protecao, nacional = [], semRegistros = false }: { protecao: Protecao[]; nacional?: AvaliacaoNacionalResumo[]; semRegistros?: boolean }) {
   if (!protecao.length) return null;
   const regra = protecao.find((p) => p.regra_versao)?.regra_versao;
   return (
     <div className="space-y-1" data-bloco="protecao">
-      <p>
-        Os registros desta espécie aparecem <strong className="font-semibold">só por município</strong>, sem célula, sem data exata e sem link
-        para o registro de origem, porque ela tem:
-      </p>
+      {semRegistros ? (
+        <p>
+          Caso existam registros aprovados desta espécie, eles serão apresentados <strong className="font-semibold">somente por município</strong>,
+          sem célula, sem data exata e sem link para o registro de origem, porque ela tem:
+        </p>
+      ) : (
+        <p>
+          Os registros desta espécie aparecem <strong className="font-semibold">só por município</strong>, sem célula, sem data exata e sem link
+          para o registro de origem, porque ela tem:
+        </p>
+      )}
       <ul className="list-disc space-y-0.5 pl-5">
         {protecao.map((p, i) => (
           <li key={i}>{textoProtecao(p, nacional)}</li>

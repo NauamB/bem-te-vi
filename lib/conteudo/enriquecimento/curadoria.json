@@ -1,0 +1,33 @@
+{
+  "descricao": "Imagens aprovadas individualmente por revisão humana, fora da regra automática de scripts/enriquecimento/enriquecer.mjs. Cada entrada registra a espécie, a obra, a licença, o local informado na fonte, a conferência feita antes da aprovação e a aprovação. Nenhuma imagem entra aqui sem aprovação expressa. Lido por lib/modulos/taxonomia/conhecer.ts; método em docs/dados/COBERTURA_ENRIQUECIMENTO.md.",
+  "imagens": [
+    {
+      "especie": { "referencia": "ctfb", "taxon_id": "60794", "nome": "Panthera onca" },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Chapultepec_Zoo_-_Jaguar_%2802%29.jpg/960px-Chapultepec_Zoo_-_Jaguar_%2802%29.jpg",
+      "largura": 960,
+      "altura": 640,
+      "pagina": "https://commons.wikimedia.org/wiki/File:Chapultepec_Zoo_-_Jaguar_(02).jpg",
+      "titulo": "Chapultepec Zoo - Jaguar (02)",
+      "autor": "Katie Chan",
+      "licenca": "CC BY-SA 4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+      "fonte": "wikimedia-commons",
+      "tipo": "fotografia",
+      "cativeiro": true,
+      "local": "Zoológico de Chapultepec, Cidade do México, México",
+      "identificacao": "Panthera onca: legenda do arquivo (\"Jaguar (Panthera onca) in Chapultepec Zoo\") e dado estruturado do Commons P180 (retrata) = Q35694, o mesmo item do Wikidata da espécie; conferência visual: onça-pintada viva, em cativeiro.",
+      "conferencia": {
+        "em": "2026-12-22",
+        "sha1_original": "8f4f59cdd122ce8b957ce130c7c8d797ae4a2439",
+        "dimensoes_original": "5184 × 3456",
+        "coordenadas_na_pagina": false,
+        "gps_no_exif": false,
+        "coordenadas_nos_dados_estruturados": false,
+        "lugar_citado": "somente o zoológico (Cidade do México); nenhum lugar do Brasil",
+        "licenca_na_pagina": "{{self|cc-by-sa-4.0}}, obra própria (\"Own work\"), atribuição exigida, sem restrições adicionais",
+        "avaliacoes_no_commons": "imagem em destaque, imagem de qualidade e imagem do dia (29/08/2018)"
+      },
+      "aprovacao": { "em": "2026-12-22", "por": "pessoa responsável pelo projeto, que escolheu esta entre cinco candidatas apresentadas" }
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import { listarOcorrencias } from "../modulos/ocorrencias/consulta.ts";
 import type { FiltroOcorrencias } from "../modulos/ocorrencias/filtro.ts";
 import { citarDownloadsPublicados, citarOcorrencias, citarReferencias, listarFontes } from "../modulos/proveniencia/fontes.ts";
 import { buscarEspecies, coberturaNomesPopulares, ehCursorBusca, letrasDoTermo, TERMO_MINIMO } from "../modulos/taxonomia/busca.ts";
+import { conhecerEspecie } from "../modulos/taxonomia/conhecer.ts";
 import { perfilEspecie } from "../modulos/taxonomia/especie.ts";
 import {
   codificarCursor, codigoMunicipio, decodificarCursor, ErroNaoEncontrado, ErroParametro, grupo, identificador, inteiro, lerParametros, limite,
@@ -65,12 +66,17 @@ export const rotaEspecie = (id: string, busca: URLSearchParams, consultar: Consu
     const r = await perfilEspecie(consultar, identificador(id, "id") as number);
     if (!r) throw new ErroNaoEncontrado("espécie não encontrada");
     const fontes = await citarReferencias(consultar, [r.referencia.codigo]);
+    // Fotografias, descrição e modo de vida (conhecer): arquivo versionado de fontes abertas, à parte do banco, cada item
+    // com a sua fonte e licença.
+    const conhecer = await conhecerEspecie({ referencia: r.referencia.codigo, taxon_id: r.especie.taxon_id, nome: r.especie.nome, sensivel: r.especie.sensivel });
+    const licencasConhecer = [...conhecer.imagens.map((i) => i.licenca), ...(conhecer.descricao ? [conhecer.descricao.licenca] : []), ...(conhecer.fauna ? [conhecer.fauna.licenca] : [])];
     return respostaOk({
-      dados: r,
+      dados: { ...r, conhecer },
       metadados: metadados({
         natureza: ["original", "normalizado", "derivado"],
-        descricao: "Nomes, distribuição e perfil como recebidos da referência taxonômica; classificação tratada; contagens derivadas das ocorrências públicas.",
-        fontes, licencas: fontes.flatMap((f) => (f.licenca ? [f.licenca] : [])),
+        descricao: "Nomes, distribuição e perfil como recebidos da referência taxonômica; classificação tratada; contagens derivadas das ocorrências públicas. "
+          + "Em conhecer: fotografias (Wikimedia Commons, iNaturalist), descrição (Wikipédia) e modo de vida (CTFB), ligados à espécie por identificadores, cada um com fonte e licença.",
+        fontes, licencas: [...new Set([...fontes.flatMap((f) => (f.licenca ? [f.licenca] : [])), ...licencasConhecer])],
         aviso: r.especie.sensivel ? `Espécie sensível: as ocorrências públicas aparecem só por município. ${AVISO_LOCALIZACAO}` : AVISO_LOCALIZACAO,
       }),
     });

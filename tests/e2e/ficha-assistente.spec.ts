@@ -68,7 +68,7 @@ for (const [descricao, opcoes] of [
       await page.getByRole("button", { name: /\[SINTÉTICO\] Bicho-de-teste/ }).click();
       await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/\?q=bicho\+de\+teste&especie=1$/);
       const cartao = page.locator("#especie-escolhida");
-      await expect(cartao).toBeInViewport();
+      await expect(page.locator("#conhecer-especie")).toBeInViewport();
       await expect(cartao).toContainText("[SINTÉTICO] Bicho-de-teste");
       await expect(cartao).toContainText("Sinteticus communis");
       const ficha = page.getByRole("region", { name: "Ficha taxonômica" });
@@ -85,8 +85,8 @@ for (const [descricao, opcoes] of [
 
     test("ordem da experiência: ficha, mapa da espécie e, abaixo, o Assistente com o contexto dela", async ({ page }) => {
       await escolherSinteticus(page);
-      // A ficha entra acima da lista: depois da escolha, o cartão da espécie fica à vista.
-      await expect(page.locator("#especie-escolhida")).toBeInViewport();
+      // Depois da escolha, a seção "Conhecendo a espécie" (foto, nomes, características) fica à vista.
+      await expect(page.locator("#conhecer-especie")).toBeInViewport();
       const ficha = page.getByRole("region", { name: "Ficha taxonômica" });
       const mapa = page.locator("svg[role='img']").first();
       const assistente = page.locator("#assistente-exploracao");

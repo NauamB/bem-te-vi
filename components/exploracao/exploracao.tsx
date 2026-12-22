@@ -13,6 +13,7 @@ import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } fro
 import { type Camada, type EspecieDoMapa, type EstadoDoMapa, ExploradorMapa } from "@/components/mapa/explorador-mapa";
 import { Apresentacao } from "./apresentacao";
 import { AssistenteDaExploracao, FichaTaxonomica } from "./especie-selecionada";
+import { ConhecendoCarregando, ConhecendoEspecie, nomePopularPrincipal } from "@/components/especies/conhecendo-especie";
 import { textoProtecao } from "@/components/especies/situacao-taxonomica";
 import { nomeDaFonte } from "@/lib/assistente/taxonomia";
 import type { Perfil } from "@/components/especies/perfil-especie";
@@ -20,6 +21,7 @@ import { SimboloGrupo, visualDoGrupo } from "@/components/ui/grupo";
 import { IconeBusca } from "@/components/ui/icones";
 import { Selo } from "@/components/ui/selo";
 import { formatoNumero, letrasDaBusca, MENSAGEM_INDISPONIVEL, obterApi, type Resultado, ROTULO_GRUPO, valorInformado } from "@/lib/cliente/api-publica";
+import { RESTRICAO_COM_REGISTROS } from "@/lib/conteudo/mensagens-registros";
 
 type NomePopular = { nome: string; idioma: string | null; fonte: string; licenca: string | null };
 type Encontrada = {
@@ -166,10 +168,10 @@ export function Exploracao() {
         setPerfil({ id: idEspecie, resultado: r });
         if (r.tipo === "ok") {
           const e = r.resposta.dados.especie;
-          const popular = e.nomes_populares.find((n) => n.idioma_iso === "pt") ?? e.nomes_populares[0];
+          const popular = nomePopularPrincipal(r.resposta.dados);
           const autoria = e.nomes_cientificos.find((n) => n.status === "aceito")?.autoria ?? null;
           // Vindo de um resultado da pesquisa, o cartão já tem o nome popular que casou com ela: fica.
-          setEscolhida((atual) => (atual?.id === e.id ? { ...atual, grupo: e.grupo } : { id: e.id, nome: e.nome, grupo: e.grupo, autoria, popular: popular?.nome ?? null }));
+          setEscolhida((atual) => (atual?.id === e.id ? { ...atual, grupo: e.grupo } : { id: e.id, nome: e.nome, grupo: e.grupo, autoria, popular }));
         } else if (r.tipo === "nao_encontrado") {
           setInexistente(idEspecie);
           setIdEspecie(undefined);
@@ -179,13 +181,15 @@ export function Exploracao() {
     return () => controle.abort();
   }, [idEspecie]);
   const perfilAtual = idEspecie && perfil?.id === idEspecie ? perfil.resultado : null;
-  // Espécie protegida pela regra de divulgação: o mapa diz por que mostra só municípios.
+  // Espécie protegida pela regra de divulgação: o mapa diz por que mostra só municípios. Sem nenhum registro na base,
+  // o mapa usa o aviso de ausência (semRegistros), que já trata da restrição, para não sugerir registros ocultos.
   const dadosPerfil = perfilAtual?.tipo === "ok" ? perfilAtual.resposta.dados.especie : null;
-  const avisoProtecao = !dadosPerfil?.sensivel
+  const semRegistros = dadosPerfil && dadosPerfil.ocorrencias_publicas === 0 ? { grupo: dadosPerfil.grupo, sensivel: dadosPerfil.sensivel } : null;
+  const avisoProtecao = !dadosPerfil?.sensivel || semRegistros
     ? null
     : dadosPerfil.protecao?.length
-      ? `Os registros de ${dadosPerfil.nome} aparecem só por município, sem célula, sem data exata e sem link, por: ${dadosPerfil.protecao.map((p) => textoProtecao(p, dadosPerfil.conservacao?.nacional ?? [])).join("; ")}.`
-      : `Os registros de ${dadosPerfil.nome} aparecem só por município, sem célula, sem data exata e sem link.`;
+      ? `Os registros de ${dadosPerfil.nome} ${RESTRICAO_COM_REGISTROS}, por: ${dadosPerfil.protecao.map((p) => textoProtecao(p, dadosPerfil.conservacao?.nacional ?? [])).join("; ")}.`
+      : `Os registros de ${dadosPerfil.nome} ${RESTRICAO_COM_REGISTROS}.`;
 
   // Pesquisa: a resposta é gravada quando chega; "carregando" é derivado (consulta atual ainda sem resposta).
   const chave = letrasDaBusca(q) >= 3 ? `${q}|${grupo}` : null;
@@ -244,7 +248,7 @@ export function Exploracao() {
   useEffect(() => {
     if (!mostrarEscolhida) return;
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("especie-escolhida")?.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "nearest" });
+    document.getElementById("conhecer-especie")?.scrollIntoView({ behavior: reduzir ? "auto" : "smooth", block: "start" });
   }, [mostrarEscolhida]);
   const escolher = (e: Encontrada) => {
     setInexistente(null);
@@ -341,7 +345,28 @@ export function Exploracao() {
       <Apresentacao termo={termo} onTermo={setTermo} onBuscar={buscarDoInicio} aviso={aviso?.origem === "inicio" ? aviso.texto : null} />
       <section id="exploracao" aria-label="Exploração: espécies e mapa" className="scroll-mt-20 bg-papel-50 pb-12 pt-6 lg:pt-10">
         <div className="mx-auto max-w-[96rem] lg:px-8">
-          <ExploradorMapa key={versaoMapa} principal titulo={titulo} especie={especieDoMapa} grupo={grupo} painel={painel} inicial={inicial} onMudanca={mudarMapa} avisoProtecao={avisoProtecao} />
+          {/* Espécie escolhida: foto, nomes, características, hábitat e fontes, acima do mapa. Só a espécie atual:
+              enquanto o perfil novo carrega, nada da anterior fica na tela. */}
+          {especieDoMapa && (
+            <div id="conhecer-especie" className="mb-6 scroll-mt-20 px-4 lg:px-0">
+              {perfilAtual?.tipo === "ok" ? (
+                <ConhecendoEspecie
+                  key={perfilAtual.resposta.dados.especie.id}
+                  perfil={perfilAtual.resposta.dados}
+                  popular={escolhida?.id === perfilAtual.resposta.dados.especie.id ? escolhida.popular : null}
+                  mapaHref="#mapa-exploracao"
+                  perfilHref={`/especies/${especieDoMapa.id}?${new URLSearchParams({ volta: origem })}`}
+                />
+              ) : perfilAtual ? null : (
+                <ConhecendoCarregando nome={especieDoMapa.nome} />
+              )}
+              <a href="#termo-exploracao" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-verde-800 underline underline-offset-2">
+                Pesquisar outra espécie
+              </a>
+            </div>
+          )}
+          <div id="mapa-exploracao" className="scroll-mt-20" />
+          <ExploradorMapa key={versaoMapa} principal titulo={titulo} especie={especieDoMapa} grupo={grupo} painel={painel} inicial={inicial} onMudanca={mudarMapa} avisoProtecao={avisoProtecao} semRegistros={semRegistros} />
           {/* Depois do mapa, o Assistente da espécie escolhida, com o mesmo perfil da ficha. */}
           {perfilAtual?.tipo === "ok" && (
             <div id="assistente-exploracao" className="mt-6 scroll-mt-20 px-4 lg:px-0">

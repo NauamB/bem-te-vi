@@ -125,6 +125,34 @@ const PERFIL_SENSIVEL = {
 Object.assign(PERFIL_SENSIVEL.especie, { protecao: [PROTECAO_GLOBAL, PROTECAO_NACIONAL], classificacao_vigente: VIGENTE({ nome: "Sinteticus protegidus" }) });
 Object.assign(PERFIL_TRATADO.especie, { classificacao_vigente: VIGENTE({ nome: "Sinteticus rarus" }) });
 PERFIL_TRATADO.especie.conservacao = { ...PERFIL.especie.conservacao, global: [GLOBAL("LC", "Pouco Preocupante", 95, "divergente"), GLOBAL("NE", "Não Avaliada", 9, "divergente")] };
+// "Conhecendo a espécie" (conhecer): fotos SINTÉTICAS em data: URI (nenhuma requisição externa), perfil do CTFB e
+// descrição sintéticos. Sem o campo (respostas anteriores) a ficha diz que não há fotografia.
+export const FOTO = (cor: string, autor: string) => ({
+  url: `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720"><rect width="960" height="720" fill="${cor}"/></svg>`)}`,
+  largura: 960, altura: 720, pagina: "https://example.org/sintetico/foto", titulo: `[SINTÉTICO] Foto de ${autor}`, autor: `[SINTÉTICO] ${autor}`,
+  licenca: "CC BY 4.0", licenca_url: "https://creativecommons.org/licenses/by/4.0/deed.pt-br", fonte: "wikimedia-commons", tipo: "fotografia", vinculo: "[SINTÉTICO] vínculo pelo identificador",
+});
+const CONHECER = { disponivel: true, consultado_em: "2026-12-21", gbif: "000", wikidata: "Q0", imagens: [] as unknown[], descricao: null as unknown, fauna: null as unknown };
+Object.assign(PERFIL, {
+  conhecer: {
+    ...CONHECER, imagens: [FOTO("#2e8350", "Autora A"), FOTO("#247c9b", "Autora A2")],
+    descricao: { texto: "[SINTÉTICO] Descrição enciclopédica do peixe de teste, com mais de oitenta caracteres para a ficha.", titulo: "[SINTÉTICO] Artigo", url: "https://example.org/sintetico/artigo", revisao: "1", data: "2026-01-01", licenca: "CC BY-SA 4.0", licenca_url: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" },
+    fauna: { habitats: ["AGUA_DOCE"], modos_de_vida: ["PREDADOR", "VIDA_LIVRE_INDIVIDUAL"], taxon_id: "000", fonte: "Catálogo Taxonômico da Fauna do Brasil (JBRJ)", versao: "v1.59", licenca: "CC BY 4.0", doi: "10.15468/c4cauy", citacao: "[SINTÉTICO] Citação do CTFB" },
+  },
+});
+Object.assign(PERFIL_TRATADO, { conhecer: { ...CONHECER, imagens: [FOTO("#c2410c", "Autor B")] } });
+Object.assign(PERFIL_TRATADO.especie, {
+  perfil: { formas_de_vida: ["Árvore"], habitats: ["Terrícola"], vegetacao: ["Cerrado (lato sensu)"] },
+  distribuicao: [{ local: "BR-MT", origem: "Nativa", endemismo: "Não endemica", dominios: ["Cerrado", "Pantanal"] }],
+});
+Object.assign(PERFIL_SENSIVEL, { conhecer: { ...CONHECER, imagens: [] } });
+// Espécie sensível com foto aprovada pela curadoria (como a onça-pintada): animal em cativeiro, CC BY-SA.
+Object.assign(PERFIL_CTFB_SEM_REGISTRO, { conhecer: { ...CONHECER, imagens: [{
+  ...FOTO("#a16207", "Autoria C"), licenca: "CC BY-SA 4.0", licenca_url: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+  vinculo: "aprovada individualmente por revisão humana em 22/12/2026 ([SINTÉTICO] identificação)",
+  curadoria: { cativeiro: true, local: "[SINTÉTICO] Zoológico de teste", aprovada_em: "2026-12-22" },
+}] } });
+
 export const OCORRENCIA = (id: number) => ({
   id, especie: { id: 1, nome: "Sinteticus communis" }, nome_recebido: "Sinteticus communis", ano: 2020, data_evento: "2020-01-01",
   municipio: { codigo: "9900001", nome: "[SINTÉTICO] Município A" }, protecao: "celula_0_1_grau", base_do_registro: "HUMAN_OBSERVATION",

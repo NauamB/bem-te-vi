@@ -11,6 +11,7 @@ import { Selo } from "@/components/ui/selo";
 import {
   consultaDoFiltro, type FiltroPublico, type FonteCitada, formatoNumero, MENSAGEM_INDISPONIVEL, obterApi, type Resultado,
 } from "@/lib/cliente/api-publica";
+import { COBERTURA_FAUNA, ehFauna, textoSemRegistros } from "@/lib/conteudo/mensagens-registros";
 import { type CelulaDistribuicao, type ContagemMunicipio, MapaMatoGrosso, type MunicipioMalha } from "./mapa-mato-grosso";
 
 type Malha = { type: "FeatureCollection"; features: MunicipioMalha[] };
@@ -63,17 +64,31 @@ type Props = {
   // Estado inicial (vindo da URL) e aviso de cada mudança, para a página atualizar a URL.
   inicial?: Partial<EstadoDoMapa>;
   onMudanca?: (estado: EstadoDoMapa) => void;
-  // Espécie com divulgação geográfica limitada: o motivo, mostrado junto do mapa (regra de divulgação).
+  // Espécie com divulgação geográfica limitada e com registros: o motivo, mostrado junto do mapa (regra de divulgação).
   avisoProtecao?: string | null;
+  // Espécie sem nenhum registro na base (não só com os filtros atuais): grupo e sensibilidade, para o aviso de ausência.
+  semRegistros?: { grupo: string; sensivel: boolean } | null;
 };
 
-export function ExploradorMapa({ especie, titulo = "Distribuição dos registros públicos", principal = false, painel, grupo: grupoExterno = "", inicial = {}, onMudanca, avisoProtecao = null }: Props) {
+export function ExploradorMapa({ especie, titulo = "Distribuição dos registros públicos", principal = false, painel, grupo: grupoExterno = "", inicial = {}, onMudanca, avisoProtecao = null, semRegistros = null }: Props) {
   const [malha, setMalha] = useState<Resultado<Malha> | null>(null);
   const [periodo, setPeriodo] = useState<{ grupo?: string; ano_de?: number; ano_ate?: number }>({ grupo: inicial.grupo, ano_de: inicial.ano_de, ano_ate: inicial.ano_ate });
   const [rascunho, setRascunho] = useState({ grupo: inicial.grupo ?? "", anoDe: inicial.ano_de ? String(inicial.ano_de) : "", anoAte: inicial.ano_ate ? String(inicial.ano_ate) : "" });
   const [aviso, setAviso] = useState<string | null>(null);
   const [camada, setCamada] = useState<Camada>(inicial.camada ?? "municipios");
   const [selecionado, setSelecionado] = useState<string | null>(inicial.municipio ?? null);
+  // Troca de uma espécie por OUTRA: município selecionado e período da anterior saem, para o mapa não esconder
+  // registros da nova (nem mostrar "0 registros" num município escolhido para outra espécie). Escolher a primeira
+  // espécie ou voltar a todas mantém o filtro que a pessoa definiu.
+  const [especieAnterior, setEspecieAnterior] = useState(especie?.id);
+  if (especie?.id !== especieAnterior) {
+    setEspecieAnterior(especie?.id);
+    if (especie && especieAnterior !== undefined) {
+      setSelecionado(null);
+      setPeriodo((p) => ({ grupo: p.grupo }));
+      setRascunho((r) => ({ ...r, anoDe: "", anoAte: "" }));
+    }
+  }
   const grupoAtual = principal ? grupoExterno || undefined : periodo.grupo;
 
   useEffect(() => {
@@ -271,7 +286,16 @@ export function ExploradorMapa({ especie, titulo = "Distribuição dos registros
             <strong className="font-semibold">Visualização limitada ao município.</strong> {avisoProtecao}
           </p>
         )}
-        {totais?.registros === 0 && (
+        {especie && semRegistros ? (
+          <div role="status" data-aviso="sem-registros" className={`mb-4 rounded-xl border px-4 py-3 text-sm leading-relaxed text-tinta-800 ${semRegistros.sensivel ? "border-laranja-300 bg-laranja-50" : "border-linha bg-papel-50"}`}>
+            <p>{textoSemRegistros(semRegistros)}</p>
+            {ehFauna(semRegistros.grupo) && (
+              <p className="mt-1.5 text-xs text-tinta-600">
+                Fonte da cobertura: {COBERTURA_FAUNA.procedencia} (conferido em {COBERTURA_FAUNA.verificadoEm}).
+              </p>
+            )}
+          </div>
+        ) : totais?.registros === 0 && (
           <p role="status" className="mb-4 rounded-xl border border-linha bg-papel-50 px-4 py-3 text-sm leading-relaxed text-tinta-800">
             <strong className="font-semibold">Nenhum registro público com estes filtros.</strong>{" "}
             {periodo.ano_de || periodo.ano_ate ? "Amplie ou retire o período para ver mais registros. " : ""}

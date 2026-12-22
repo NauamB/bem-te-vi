@@ -25,7 +25,7 @@ export type ImagemPaisagem = {
 };
 
 const BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br";
-const ALTERACOES = "redimensionada, convertida de JPEG para WebP e recortada no enquadramento da página";
+const ALTERACOES = "redimensionada, convertida de JPEG para WebP e recortada no enquadramento da página; a versão alterada é disponibilizada sob a mesma licença (CC BY-SA 4.0)";
 
 export const imagens = {
   chapada: {

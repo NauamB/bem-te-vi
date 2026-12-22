@@ -13,6 +13,8 @@ import { contextoDoPerfil } from "@/lib/assistente/fatos";
 import { CONSERVACAO } from "@/lib/assistente/fontes-de-conservacao";
 import { ASSOCIACAO_POR_NOME, nomeDaFonte, RANKS, registroDoTaxon, TEXTO_ASSOCIACAO_POR_NOME, valorTaxonomico } from "@/lib/assistente/taxonomia";
 import { formatoNumero, MENSAGEM_INDISPONIVEL, obterApi, type Resultado } from "@/lib/cliente/api-publica";
+import { autoriaQueFalta } from "@/lib/conteudo/autoria";
+import { COBERTURA_FAUNA, ehFauna, textoSemRegistros } from "@/lib/conteudo/mensagens-registros";
 import { type NaturezaInformacao, naturezasInformacao } from "@/types/informacao";
 
 type Municipios = { municipios: { codigo: string; nome: string | null; registros: number; registros_so_por_municipio: number }[] };
@@ -139,7 +141,7 @@ export function FichaTaxonomica({ resultado, perfilHref }: { resultado: Resultad
                 <span key={s.nome}>
                   {i > 0 && "; "}
                   <i>{s.nome}</i>
-                  {s.autoria && !s.nome.endsWith(s.autoria) && <span className="text-tinta-600"> {s.autoria}</span>}
+                  {autoriaQueFalta(s.nome, s.autoria) && <span className="text-tinta-600"> {autoriaQueFalta(s.nome, s.autoria)}</span>}
                 </span>
               ))}
               {sinonimos.length > SINONIMOS_NA_FICHA && ` e mais ${formatoNumero.format(sinonimos.length - SINONIMOS_NA_FICHA)} (lista completa no perfil)`}
@@ -204,10 +206,11 @@ export function FichaTaxonomica({ resultado, perfilHref }: { resultado: Resultad
         <p>
           {especie.ocorrencias_publicas > 0
             ? `${formatoNumero.format(especie.ocorrencias_publicas)} ${especie.ocorrencias_publicas === 1 ? "registro público" : "registros públicos"} em ${formatoNumero.format(especie.municipios_com_registro)} ${especie.municipios_com_registro === 1 ? "município" : "municípios"} de Mato Grosso, no mapa.`
-            : "Nenhum registro nos conjuntos de dados carregados. Isso não significa que a espécie não ocorra no estado."}
+            : // A restrição de divulgação, se houver, fica no bloco "Localização protegida", sem repetir a ausência.
+              textoSemRegistros({ grupo: especie.grupo, sensivel: false })}
         </p>
         <Procedencia
-          fonte="registros de ocorrência do GBIF (downloads com DOI, só conjuntos de dados aprovados) e Malha Municipal Digital do IBGE."
+          fonte={`registros de ocorrência do GBIF (downloads com DOI, só conjuntos de dados aprovados) e Malha Municipal Digital do IBGE.${especie.ocorrencias_publicas === 0 && ehFauna(especie.grupo) ? ` Cobertura da fauna: ${COBERTURA_FAUNA.procedencia} (conferido em ${COBERTURA_FAUNA.verificadoEm}).` : ""}`}
           natureza={`contagem dos registros públicos (${rotuloNatureza("derivado")}).`}
         />
       </Bloco>
@@ -247,7 +250,9 @@ export function FichaTaxonomica({ resultado, perfilHref }: { resultado: Resultad
       {(protecao.length > 0 || especie.sensivel) && (
         <Bloco titulo="Localização protegida">
           {protecao.length ? (
-            <MotivoProtecao protecao={protecao} nacional={conservacao.nacional} />
+            <MotivoProtecao protecao={protecao} nacional={conservacao.nacional} semRegistros={especie.ocorrencias_publicas === 0} />
+          ) : especie.ocorrencias_publicas === 0 ? (
+            <p>Caso existam registros aprovados desta espécie, eles serão apresentados somente por município, sem célula, sem data exata e sem link para o registro de origem.</p>
           ) : (
             <p>Os registros desta espécie aparecem só por município, sem célula, sem data exata e sem link para o registro de origem.</p>
           )}
